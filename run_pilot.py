@@ -155,11 +155,14 @@ def process(row_dict, lc_root, n_inj):
     if verdict == "RECOVERED":
         from gate2 import run_gate2
 
-        g = run_gate2(t, f, e, res.best_period, res.best_t_ref, prior.duration_days, res.depth_ppm, tic_id=int(r.ticid))
+        rstar = float(r.gaia_rstar) if np.isfinite(r.gaia_rstar) and r.gaia_rstar > 0 else None
+        g = run_gate2(t, f, e, res.best_period, res.best_t_ref, prior.duration_days, res.depth_ppm,
+                      tic_id=int(r.ticid), target_rstar_rsun=rstar)
         g2 = {
-            "gate2": g.disposition, "oe_sigma": g.odd_even_sigma, "sec_snr": g.sec_snr,
+            "gate2": g.disposition, "oe_sigma": g.odd_even_sigma, "oe_frac": g.odd_even_frac_diff,
+            "n_odd": g.n_odd_clean, "n_even": g.n_even_clean, "sec_snr": g.sec_snr, "sec_fap": g.sec_fap,
             "sec_phase": g.sec_phase, "ingress_frac": g.ingress_frac, "v_dchi2": g.v_vs_u_delta_chi2,
-            "beta_boxcar": g.red_noise_beta,
+            "rp_rjup": g.implied_rp_rjup, "beta_gate2": g.red_noise_beta, "concerns": "; ".join(g.concerns),
         }
     return {
         **out, **g2, "verdict": verdict, "sectors": " ".join(map(str, secs)), "pipeline": author,

@@ -21,3 +21,13 @@ Run 2 (`results/pilot_controls_run2.csv`): 57/58 RECOVERED (98.3%), 1 KILLED (TI
 8. **Gate 2 light-curve checks** (`gate2.py`, Gemini Neon) run on every RECOVERED target: odd/even, secondary eclipse at phase 0.3-0.7, V vs U shape. Gaia neighbour and centroid checks are not yet wired in.
 
 Known limitation kept: Gate 1's `estimate_red_noise_beta` returns ~1.0 on correlated noise. Significance comes from the empirical FAP, not SNR_red. `gate2.py` uses Neon's fixed local-boxcar beta.
+
+## 2026-11-28, Gemini Neon sign-off on changes 1-8, before opening any unfollowed result
+
+Neon reviewed C1-C5 (window, depth gate, detrend, clipping/error floor, beta): ACCEPT C1-C4, MODIFY C5.
+
+9. **Gate 1 red-noise beta** replaced with Neon's local-boxcar estimator (`gate2.estimate_boxcar_red_noise_beta`), computed at the best-fit ephemeris and applied identically to the real SNR and every null. The old estimator returned ~1.0 on correlated noise.
+10. **Gate 2 v2** (Neon): continuous ephemeris/shape refinement, partial-transit rejection, empirical odd/even scatter with a 20% fractional-difference and >=2 transits/parity requirement, secondary scan with its own empirical FAP + leave-one-out, V-shape is a concern unless implied Rp > 2 RJup (Gaia R* from RAVEN).
+11. The unfollowed run made with the old beta is superseded and was never opened (`results/superseded/pilot_unfollowed_oldbeta_UNOPENED.csv`).
+
+Control run 4 (`results/pilot_controls.csv`): Gate 1 58/58 RECOVERED, min SNR_red 6.5, 56/58 completeness >= 0.9. Gate 2 v2 58/58 PASS (run 3 v1: 42/58), 2 with grazing-V concerns. Gate 2 is not yet tested on real EBs.

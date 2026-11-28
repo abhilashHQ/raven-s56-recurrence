@@ -318,7 +318,6 @@ def run_recurrence_search(
         flux_err = flux_err / abs(med_f)
 
     inv_var = 1.0 / (flux_err ** 2)
-    beta = estimate_red_noise_beta(time, flux, flux_err, prior.duration_days)
 
     t_ref_nom, sigma_t_ref, p_grid, tref_grid = build_posterior_predictive_grid(
         prior, time, n_sigma=n_sigma
@@ -334,6 +333,11 @@ def run_recurrence_search(
     snr_w = float(snrs_w[best_i])
     nt_best = int(n_trs[best_i])
     nin_best = int(tot_ins[best_i])
+
+    # Local-boxcar red-noise beta (Neon, gate2.py), masked at the best-fit ephemeris
+    from gate2 import estimate_boxcar_red_noise_beta
+
+    beta = estimate_boxcar_red_noise_beta(time, flux, flux_err, prior.duration_days, p_best, tref_best)
 
     derr_red = derr_w * beta
     snr_red = snr_w / beta
