@@ -95,12 +95,10 @@ def load_lc(tdir):
 
 
 def prior_from_row(r):
-    perr = max(r.juliet_per_uncup, r.juliet_per_uncdn)
-    terr = max(r.juliet_t0_uncup, r.juliet_t0_uncdn)
-    depth = float(r.bls_depth)
+    depth = float(r.depth_ppm)
     return CandidatePrior(
-        period=float(r.juliet_per), period_err=float(perr), t0=float(r.juliet_t0),
-        t0_err=float(terr), duration_days=float(r.juliet_tdur) / 24.0,
+        period=float(r.per), period_err=float(r.per_err), t0=float(r.t0),
+        t0_err=float(r.t0_err), duration_days=float(r.tdur_h) / 24.0,
         depth_ppm=depth, depth_err_ppm=0.2 * depth, tic_id=int(r.ticid),
     )
 
@@ -130,9 +128,10 @@ def per_target_completeness(t, f, e, prior, best, n_inj, rng):
     return rec / n_inj
 
 
-def process(row_dict, lc_root, n_inj):
+def process(row_dict, lc_root, n_inj, gaia_dir=None):
     r = pd.Series(row_dict)
-    out = {"ticid": int(r.ticid), "ntransits_s1_55": int(r.ntransits_full), "raven_snr": float(r.juliet_snr)}
+    out = {"ticid": int(r.ticid), "label": r.label, "fp_class": r.fp_class, "source": r.source,
+           "ntransits_prior": r.ntransits}
     loaded = load_lc(os.path.join(lc_root, str(int(r.ticid))))
     if loaded is None:
         return {**out, "verdict": "NO_DATA"}
@@ -155,9 +154,18 @@ def process(row_dict, lc_root, n_inj):
     if verdict == "RECOVERED":
         from gate2 import run_gate2
 
-        rstar = float(r.gaia_rstar) if np.isfinite(r.gaia_rstar) and r.gaia_rstar > 0 else None
+        from gaia_neighbours import load_neighbours
+
+        rstar = float(r.rstar) if np.isfinite(r.rstar) and r.rstar > 0 else None
+        tg, nbs = load_neighbours(gaia_dir, int(r.ticid), res.depth_ppm) if gaia_dir else (None, None)
         g = run_gate2(t, f, e, res.best_period, res.best_t_ref, prior.duration_days, res.depth_ppm,
-                      tic_id=int(r.ticid), target_rstar_rsun=rstar)
+                      tic_id=int(r.ticid), target_rstar_rsun=rstar, target_ra=float(r.ra),
+                      target_dec=float(r.dec), target_gmag=tg, neighbours=nbs)
+        nb = g.neb_result
+        out.update({"gaia_target_g": tg, "n_neighbours": nb.n_neighbours_checked if nb else None,
+                    "neb_min_req_depth": nb.min_required_depth_frac if nb else None,
+                    "neb_worst_sep": nb.worst_neighbour_sep_arcsec if nb else None,
+                    "neb_worst_dmag": nb.worst_neighbour_dmag if nb else None})
         g2 = {
             "gate2": g.disposition, "oe_sigma": g.odd_even_sigma, "oe_frac": g.odd_even_frac_diff,
             "n_odd": g.n_odd_clean, "n_even": g.n_even_clean, "sec_snr": g.sec_snr, "sec_fap": g.sec_fap,
@@ -175,18 +183,19 @@ def process(row_dict, lc_root, n_inj):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("targets")
+    ap.add_argument("priors", help="standardized priors CSV from build_priors.py")
     ap.add_argument("lc_root")
     ap.add_argument("out")
+    ap.add_argument("--gaia-dir", default=None)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--n-inj", type=int, default=20)
     a = ap.parse_args()
-    raven = pd.read_csv(RAVEN).drop_duplicates("ticid", keep="first")
-    tics = set(pd.read_csv(a.targets).ticid.astype(int))
-    rows = raven[raven.ticid.isin(tics)].to_dict("records")
+    rows = pd.read_csv(a.priors, keep_default_na=False, na_values=[""]).to_dict("records")
+    for r in rows:
+        r["fp_class"] = r["fp_class"] if isinstance(r["fp_class"], str) else ""
     results = []
     with ProcessPoolExecutor(a.workers) as ex:
-        futs = {ex.submit(process, r, a.lc_root, a.n_inj): r["ticid"] for r in rows}
+        futs = {ex.submit(process, r, a.lc_root, a.n_inj, a.gaia_dir): r["ticid"] for r in rows}
         for i, fu in enumerate(as_completed(futs), 1):
             try:
                 results.append(fu.result())
