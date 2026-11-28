@@ -44,3 +44,21 @@ Code: `raven_recurrence.py` (`run_recurrence_search`), written by Gemini Neon an
 ## What Gate 1 does not test
 
 Recurrence shows a signal is real and periodic. It does not rule out eclipsing binaries, background or nearby EBs, or blends. That is Gate 2 (centroid / difference imaging, Gaia neighbours, TRICERATOPS, odd-even, secondary), calibrated separately on negative controls, followed by an adversarial agent review of each surviving dossier. Nothing here is a planet claim.
+
+## Amendment v1.1 (2026-11-28, before any unfollowed result was opened)
+
+Agreed with Gemini Neon after control runs 1-4 (see `CHANGELOG.md` for every change and its evidence).
+
+### Gaia neighbour rule (frozen, applied identically to controls, negatives and unfollowed)
+
+- Gaia DR3 cone, radius 63 arcsec (3 TESS pixels) around the target.
+- Target = brightest Gaia source within 3 arcsec of the catalogue position.
+- Neighbours kept: G <= G_target + 6.0. If the recovered depth is < 500 ppm, G <= G_target + 7.5.
+- Passed to `gate2.run_gate2` as `neighbours`. A neighbour is flagged if it could produce the observed depth with an eclipse <= 50% deep (Neon's PSF-weighted dilution model).
+
+### Negative controls (frozen selection)
+
+From the ExoFOP TOI table of 2026-11-28:
+- All RAVEN candidates whose TIC is TFOPWG FP or FA (15), with RAVEN priors, exactly as unfollowed candidates are treated.
+- Plus 40 non-RAVEN TOIs with TFOPWG Disposition = FP, 0.5 <= P <= 16 d, 11.0 <= TESS mag <= 13.8, 300 <= depth <= 30,000 ppm, >= 1 sector in S56-S97 (tess-point), with TOI-table priors. Stratified by ExoFOP Comments: 20 tagged as blended/nearby (keywords: NEB, nearby, neighbo, off-target, centroid, faint star, contaminat, blend) and 20 as on-target EB (keywords: EB, SB1, SB2, odd-even, odd/even, secondary, V-shape, binary), NEB keywords taking precedence. Random seed 2026.
+- Score: the pipeline "passes" a negative only if Gate 1 = RECOVERED and Gate 2 = PASS_PLANET_CANDIDATE. Report the 2x2 confusion matrix (58 CP/KP vs negatives) before unblinding.
