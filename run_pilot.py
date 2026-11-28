@@ -22,7 +22,43 @@ from raven_recurrence import CandidatePrior, inject_trapezoid_transit, run_recur
 warnings.filterwarnings("ignore")
 RAVEN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "raven_vet_table.csv")
 KILL_COMPLETENESS = 0.90
-GATE = dict(n_sigma=3.0, snr_threshold=5.0, fap_threshold=0.01, max_depth_z=3.5)
+GATE = dict(n_sigma=6.0, snr_threshold=5.0, fap_threshold=0.01, max_depth_z=np.inf)
+
+
+DEPTH_RATIO_BOUNDS = (0.35, 2.5)
+
+
+def detrend(t, f, duration_days):
+    from wotan import flatten
+
+    window = max(3.0 * duration_days, 0.5)
+    out = np.empty_like(f)
+    breaks = np.where(np.diff(t) > 0.5)[0] + 1
+    for seg in np.split(np.arange(len(t)), breaks):
+        out[seg] = flatten(t[seg], f[seg], method="biweight", window_length=window, edge_cutoff=0.0)
+    return out
+
+
+def clean(t, f, e):
+    """Clip upward outliers (>5 MAD), mask +-0.05 d around catastrophic upward
+    spikes (>20 MAD, glints / scattered light), and floor errors at the robust
+    point-to-point scatter of each orbit segment. Downward points are never
+    clipped, since deep transits sit far beyond 20 sigma."""
+    ok = np.isfinite(f)
+    t, f, e = t[ok], f[ok], e[ok]
+    keep = np.ones(len(t), bool)
+    e = e.copy()
+    breaks = np.where(np.diff(t) > 0.5)[0] + 1
+    for seg in np.split(np.arange(len(t)), breaks):
+        if len(seg) < 20:
+            continue
+        sig = np.median(np.abs(np.diff(f[seg]) - np.median(np.diff(f[seg])))) / (0.6745 * np.sqrt(2))
+        resid = f[seg] - np.median(f[seg])
+        keep[seg[resid > 5 * sig]] = False
+        for ts in t[seg][resid > 20 * sig]:
+            keep[np.abs(t - ts) < 0.05] = False
+        e[seg] = np.maximum(e[seg], sig)
+    return t[keep], f[keep], e[keep]
 
 
 def load_lc(tdir):
@@ -69,20 +105,27 @@ def prior_from_row(r):
     )
 
 
-def per_target_completeness(t, f, e, prior, n_inj, rng):
-    """Inject the candidate's own transit shape half a period away from its real
-    ephemeris, search with the same prior width, count Gate 1 passes."""
+def per_target_completeness(t, f, e, prior, best, n_inj, rng):
+    """Remove the strongest in-window signal (best-fit ephemeris), then inject the
+    candidate's own depth/duration at random phases away from it and away from
+    phase 0.5, search with the same prior width, count Gate 1 passes."""
+    ph = np.abs(((t - best.best_t_ref + 0.5 * best.best_period) % best.best_period) - 0.5 * best.best_period)
+    keep = ph > 1.0 * prior.duration_days
+    t, f, e = t[keep], f[keep], e[keep]
     rec = 0
     for _ in range(n_inj):
+        frac = rng.uniform(0.2, 0.4) * rng.choice([-1, 1])
+        shift = frac * prior.period
         p_true = rng.normal(prior.period, prior.period_err)
-        shift = 0.5 * prior.period
         t0_true = rng.normal(prior.t0, prior.t0_err) + shift
         f_inj = inject_trapezoid_transit(t, f, p_true, t0_true, prior.duration_days, prior.depth_ppm)
         inj_prior = CandidatePrior(**{**prior.__dict__, "t0": prior.t0 + shift})
         res = run_recurrence_search(t, f_inj, e, inj_prior, n_null_shifts=200, rng=rng, **GATE)
         k = round((res.best_t_ref - t0_true) / p_true)
         dt = abs(res.best_t_ref - (t0_true + k * p_true))
-        if res.passed_gate1 and dt <= 0.5 * prior.duration_days:
+        ratio = res.depth_ppm / max(prior.depth_ppm, 1.0)
+        ok_depth = DEPTH_RATIO_BOUNDS[0] <= ratio <= DEPTH_RATIO_BOUNDS[1]
+        if res.passed_gate1 and ok_depth and dt <= 0.5 * prior.duration_days:
             rec += 1
     return rec / n_inj
 
@@ -95,17 +138,31 @@ def process(row_dict, lc_root, n_inj):
         return {**out, "verdict": "NO_DATA"}
     t, f, e, secs, author = loaded
     prior = prior_from_row(r)
+    f = detrend(t, f, prior.duration_days)
+    t, f, e = clean(t, f, e)
     rng = np.random.default_rng(int(r.ticid) % (2**32))
     res = run_recurrence_search(t, f, e, prior, n_null_shifts=500, rng=rng, **GATE)
-    comp = per_target_completeness(t, f, e, prior, n_inj, rng)
-    if res.passed_gate1:
+    comp = per_target_completeness(t, f, e, prior, res, n_inj, rng)
+    ratio = res.depth_ppm / max(prior.depth_ppm, 1.0)
+    passed = res.passed_gate1 and DEPTH_RATIO_BOUNDS[0] <= ratio <= DEPTH_RATIO_BOUNDS[1]
+    if passed:
         verdict = "RECOVERED"
     elif comp >= KILL_COMPLETENESS:
         verdict = "KILLED"
     else:
         verdict = "UNCONSTRAINED"
+    g2 = {}
+    if verdict == "RECOVERED":
+        from gate2 import run_gate2
+
+        g = run_gate2(t, f, e, res.best_period, res.best_t_ref, prior.duration_days, res.depth_ppm, tic_id=int(r.ticid))
+        g2 = {
+            "gate2": g.disposition, "oe_sigma": g.odd_even_sigma, "sec_snr": g.sec_snr,
+            "sec_phase": g.sec_phase, "ingress_frac": g.ingress_frac, "v_dchi2": g.v_vs_u_delta_chi2,
+            "beta_boxcar": g.red_noise_beta,
+        }
     return {
-        **out, "verdict": verdict, "sectors": " ".join(map(str, secs)), "pipeline": author,
+        **out, **g2, "verdict": verdict, "sectors": " ".join(map(str, secs)), "pipeline": author,
         "completeness_at_prior_depth": comp, "snr_red": res.snr_red, "fap": res.fap_combined,
         "depth_ppm": res.depth_ppm, "prior_depth_ppm": prior.depth_ppm, "depth_z": res.depth_zscore,
         "beta": res.red_noise_beta, "n_transits_s56plus": res.n_transits_covered,
