@@ -1,0 +1,40 @@
+{
+ "tic_id": 1011,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.93,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The odd/even difference is 0.22\u03c3 across seven of the eight covered events, and the secondary search found no significant eclipse (FAP 0.796). A nearly equal-depth binary at 2P can pass the odd/even test. The reported shape statistic lacks a sign convention and decision threshold, and coverage at the intervening P/2 transit times is unreported."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epochs \u22129 and 13 are 0.037 d and 0.036 d from momentum dumps. Epoch 13 is the shallowest event and has only 18 in-transit points. The other six events are at least 0.596 d from a dump and have depths of 4901\u20135765 ppm. The nearest reported gap or sector edge is 0.75 d away. Perigee and apogee contact times are unavailable. FAP_invert is 0.004, below the configured 0.01 threshold."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The pooled S56+ depth is 5095 ppm versus the 6951 ppm S1\u201355 catalog prior, a reported difference of \u22121.33\u03c3. The largest sector contrast is S65 versus S69 at 1.77\u03c3 using the reported white-noise errors. Some of the lower S69 depth may come from the sparsely sampled, dump-adjacent epoch 13."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The two Gaia neighbours within 63 arcsec require at least a 63.1% eclipse under the dilution model, above the 50% cutoff. The combined centroid offset is 2.24 arcsec (0.107 px, 1.24\u03c3). S65 alone has a 4.56 arcsec offset (0.217 px, about 5.13\u03c3 using the reported uncertainty), exceeding both centroid thresholds. Neighbour position angles are unavailable, so directional alignment remains unverified. S62 yielded no usable centroid, and RUWE and Gaia NSS were unqueried."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both photometric datasets use TESS-SPOC. QLP, TGLC, and the Sector 94 transition are inapplicable. A shared pipeline still permits sector-dependent aperture dilution."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "The signal was recovered at red-noise SNR 31.87. Reported injection completeness is 100% at the prior depth, and no calibrated non-detection is claimed."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An off-target eclipse or a sector-specific centroid bias in S65. Human review should compare the S65 offset direction with Gaia neighbour positions.",
+  "A catalogued neighbour with a deep eclipse, an unresolved eclipsing blend, or a stellar-mass companion to the target.",
+  "A nearly equal-depth eclipsing binary at 2P, or a P/2 signal if the intervening transit windows lack usable coverage.",
+  "Momentum-dump bias in individual transit depths. A fit excluding both dump-adjacent events would test its effect on the pooled depth."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

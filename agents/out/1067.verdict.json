@@ -1,0 +1,41 @@
+{
+ "tic_id": 1067,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.96,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The reported odd/even difference is 0.115 sigma, and both parities show dips outside the momentum-dump windows. The three largest dips all occur at odd epochs near dumps, so the parity test warrants a masked refit. The V-shape diagnostic (ingress fraction 0.805, delta chi-squared 43.3) leaves a grazing or equal-depth eclipsing binary at 2P viable. The secondary search has FAP 0.891, and the evidence supplies no explicit P/2 fold or midpoint coverage test."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Eight event midpoints are within 0.25 d of a momentum dump. Epochs 5, 11, and 17 have depths of 9744, 6947, and 7618 ppm within 0.037, 0.019, and 0.118 d of dumps. Epoch -1 has a fitted brightening of 2197 ppm. After excluding those eight dump-adjacent windows and epoch -1, 34 of 36 listed depth estimates are positive. A cadence-level masked refit is needed to measure the residual depth and significance. The minimum reported gap or edge distance is 0.364 d. Perigee and apogee contact times are unavailable. FAP_invert is 0.004, below the 0.01 cutoff."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The pooled depth agrees with the TESS-SPOC prior at the reported -0.1 sigma. Sector 101 is 1016 ppm deeper than Sector 64, a nominal 8.7 sigma using the quoted white-noise errors. Sector 101 is also deeper than Sectors 99 and 100 by nominal 8.2 and 5.7 sigma, respectively. The sector depths need to be refit after masking anomalous events."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "A Gaia DR3 neighbour 23.67 arcsec away could mimic the signal with a 16.15% eclipse, below the 50% threshold. The aggregate centroid offset is 3.15 arcsec, about 0.15 TESS pixels, at 0.80 sigma. No reported offset meets both veto thresholds. The aggregate reports one contributing sector, and Sectors 100 and 101 lack usable offsets despite high difference-image peak SNR. I would keep a resolved-neighbour eclipsing binary open. Target RUWE and Gaia NSS were unqueried."
+  },
+  "pipeline_mismatch": {
+   "status": "CONCERN",
+   "evidence": "The TESS-SPOC prior and QLP recovery use different reductions. The dossier places Sector 64 on the FIPHOT side of the Sector 94 transition and Sectors 99 through 101 on the TGLC side. Aperture dilution and detrending could contribute to the depth shifts. The spread within Sectors 99 through 101 calls for sector-matched extraction checks even if the handoff explains part of the change."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 reports a recovery and 100% injection completeness at the prior depth. There is no calibrated-kill claim to test against timing drift and real-sector gaps."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A real planet with a recovered depth biased by momentum-dump and detrending anomalies",
+  "A grazing eclipsing binary or a binary with nearly equal eclipse depths at 2P",
+  "A P/2 alias with untested intermediate transit windows",
+  "An eclipsing Gaia neighbour or an unresolved blended eclipsing system",
+  "Sector-dependent aperture dilution or residual spacecraft systematics"
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

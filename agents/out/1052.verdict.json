@@ -1,0 +1,39 @@
+{
+ "tic_id": 1052,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.96,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Both parities are populated, with 13 odd and 14 even events and a 0.50\u03c3 depth difference. This disfavors missing alternating transits and leaves a 2P binary with equal eclipse depths viable. The phase-0.493 secondary search shows no significant signal (FAP 0.960), but half-period coverage and sensitivity are undocumented. The V-shape statistic lacks a sign convention and decision threshold."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Five transits fall within 0.25 d of a momentum dump and three fall within 0.25 d of a gap or sector edge, with one transit in both groups. All three gap-adjacent events are shallow. FAP_invert is 0.004, below the 0.01 threshold, and 23 events lie outside both supplied proximity windows. Perigee and apogee contact times are unavailable."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The pooled depth is 0.79\u03c3 below the S1\u201355 prior. Individual sectors show a larger discrepancy. S61 measures 11,647.7 ppm and S65 measures 10,658.4 ppm, a 989.3 ppm difference of about 16.2\u03c3 using the quoted white-noise errors. The dossier leaves this sector-level discrepancy unaddressed. Its significance after red-noise treatment and exclusion of flagged events remains unverified."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The only Gaia neighbour within 63 arcsec would require a 333% eclipse under the reported dilution model. The combined centroid offset is 0.047 px at 0.57\u03c3, and every sector offset is below 0.20 px. The resolved neighbour fails the eclipse-depth and centroid criteria. Gaia RUWE and NSS flags were unqueried, leaving close binarity unresolved."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both epochs use TESS-SPOC, and the late data end at S69. The QLP Sector 94 transition and a SPOC-to-TGLC mismatch are inapplicable. Sector-dependent dilution within SPOC remains possible."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "The signal was recovered in 30 covered transits with red-noise SNR 530.53. The reported 100% prior-depth injection completeness does not affect this verdict."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "Sector-dependent aperture dilution or detrending bias, including bias from momentum dumps and gaps.",
+  "An eclipsing binary at 2P with nearly equal primary and secondary eclipse depths.",
+  "An unresolved bound companion or uncatalogued eclipsing blend."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

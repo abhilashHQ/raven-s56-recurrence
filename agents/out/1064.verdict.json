@@ -1,0 +1,39 @@
+{
+ "tic_id": 1064,
+ "final_verdict": "REJECT_FP_EB",
+ "confidence": 0.92,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The odd/even depth split is 0.28\u03c3 across 7 odd and 5 even events, leaving an equal-depth EB at 2P possible. The primary is strongly V-shaped (ingress fraction 0.80, \u0394\u03c7\u00b2 90.4). The phase-0.501 dip warrants a P/2 fold, but its depth and event-by-event coverage are unavailable."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epochs \u22121, 0, and 17 are 0.230, 0.002, and 0.038 d from momentum dumps. Epoch \u22125 is 0.152 d from a gap or sector edge. Eight primary events lie outside both listed proximity windows. FAP_invert is 0.004, below the 0.01 gate threshold. Orbit-contact times and secondary-event systematics checks are unavailable."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The recovered depth is 59.2% of the discovery depth, with a reported difference of \u22122.03\u03c3. The largest sector-pair difference is about 2.25\u03c3 between sectors 62 and 67 using the quoted white-noise errors. The two recovered sector 67 events differ by about 2.87\u03c3, and the deeper event is 0.038 d from a momentum dump."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "At least one of 11 Gaia neighbours within 63 arcsec could mimic the transit with a 4.37% eclipse. The combined centroid is consistent with the target at 0.57 arcsec and 0.31\u03c3, but sector 67 reports an offset of 45.2 arcsec, about 2.15 pixels and 8.2\u03c3. That sector exceeds both offset thresholds. The evidence gives no neighbour position angles to test alignment and does not explain the discrepancy with the combined centroid. RUWE and Gaia NSS were not queried."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the discovery prior and the recovery used TESS-SPOC. No QLP or TGLC transition applies. Sector-dependent aperture dilution and detrending remain possible within TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal at red-noise SNR 31.26. The reported 100% injection completeness at the discovery depth is unnecessary for this verdict. The injection details do not establish how timing drift and sector gaps were handled."
+  }
+ },
+ "primary_kill_reason": "The phase-0.501 secondary dip has SNR 10.07 and empirical FAP 0.0083. Together with the strongly V-shaped primary, it favors an eclipsing binary and warrants rejection for CTOI promotion. The eclipsing source remains unresolved.",
+ "unruled_out_scenarios": [
+  "An on-target grazing eclipsing binary, including a near-equal-depth binary at 2P.",
+  "A nearby or unresolved eclipsing binary blended with TIC 1064.",
+  "A grazing giant planet with a genuine occultation or a spurious phase-half dip. The secondary depth and its repeatability across sectors are unavailable."
+ ],
+ "recommended_action": "REJECT_FP"
+}

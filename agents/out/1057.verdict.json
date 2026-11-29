@@ -1,0 +1,41 @@
+{
+ "tic_id": 1057,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.87,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Odd/even depths differ by 0.40\u03c3, the secondary search has FAP 0.378, and no V-shape decision threshold is supplied. Both parities are detected. Epochs 1 and 3 are absent from the transit table, with no coverage masks to explain their absence. An equal-depth 2P eclipsing binary remains possible, and the evidence supplies no direct P/2 test."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epoch 2 falls 0.215 d from a momentum dump and has the fewest in-transit points and the shallowest fitted depth. The other six events are at least 1.404 d from dumps and have depths of 680\u2013818 ppm. All listed events are at least 1.081 d from a reported gap or sector edge. Orbit contact times and a refit excluding epoch 2 are unavailable. FAP_invert is 0.004, below the 0.01 threshold."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The recovered depth differs from the discovery prior by 1.01\u03c3. The Sector 69 and 70 depths differ by 71.1 ppm, or 0.68\u03c3 using the reported white-noise errors in quadrature."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The sole Gaia neighbour within 63 arcsec requires a 407% eclipse under the reported model. A Gaia G-band flux estimate with equal fractional aperture throughput gives about 12%, making the exclusion sensitive to the effective TESS aperture coupling. RUWE, NSS, and the neighbour bearing are unavailable. The combined centroid offset is about 0.195 px at 1.58\u03c3. Sector 69 gives about 0.228 px at 2.47\u03c3, below the 3.5\u03c3 criterion, and Sector 70 has no usable offset."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both photometric datasets use TESS-SPOC. The QLP Sector 94 transition and TGLC mismatch are inapplicable. The observed depth differences are consistent with the reported uncertainties."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "The signal was recovered. Reported injection completeness is 100% at the prior depth. The evidence does not show how the injections sampled timing drift and actual sector gaps, which would be required to audit a calibrated non-detection."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An equal-depth eclipsing binary at 2P.",
+  "A P/2 alias if intermediate transits were missed or masked.",
+  "An unresolved bound or background eclipsing binary.",
+  "Contamination by the catalogued neighbour if its effective TESS aperture contribution exceeds the model estimate.",
+  "Momentum-dump systematics affecting the depth of epoch 2."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

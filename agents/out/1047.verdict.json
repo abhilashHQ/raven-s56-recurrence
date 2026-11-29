@@ -1,0 +1,38 @@
+{
+ "tic_id": 1047,
+ "final_verdict": "REJECT_FP_EB",
+ "confidence": 0.98,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "KILL",
+   "evidence": "Gate 2 reports a 12.97\u03c3 odd/even depth split across eight of nine covered events. Sector 83 independently shows a 2724/793/2758 ppm sequence across consecutive epochs outside the 0.25 d momentum-dump and gap/edge windows. The alternating depths favor an eclipsing binary at 2P = 15.2098 d. The phase-0.465 secondary search and V-shape test provide little additional evidence. Coverage at the intermediate phases needed to test P/2 is unavailable."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epochs 0 and 1 fall 0.071 d and 0.007 d from momentum dumps. Every listed midpoint is more than 0.25 d from the nearest gap or sector edge. Perigee and apogee contact times are unavailable. FAP_invert is 0.004, below the 0.01 threshold. The Sector 83 alternation survives the momentum-dump cut."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The recovered depth is 0.444 times the catalog prior, a reported 2.77\u03c3 discrepancy that exceeds the 2.5\u03c3 threshold. Sector 83 measures 2026 ppm versus 1394 and 1370 ppm in Sectors 56 and 57, a nominal 7.4\u20137.8\u03c3 difference using white-noise errors. Sector 83 samples two deep events and one shallow event, so the pooled depths also reflect different mixes of odd and even eclipses."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "A Gaia neighbour at 32.3 arcsec could reproduce the depth with a 24.6% eclipse. The combined centroid offset is 0.074 px at 0.86\u03c3. Sector 57 alone crosses both thresholds at about 0.75 px and 5.5\u03c3, based on one transit with peak SNR 4.03. Sector 83 gives a smaller offset in a different direction and Sector 56 has no usable offset. Neighbour position angles are unavailable, so the Sector 57 shift cannot be linked to a specific source. Gaia RUWE and NSS were unqueried."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both photometric series use TESS-SPOC, so the QLP/TGLC mismatch and Sector 94 transition are inapplicable. Sector-specific aperture or detrending effects remain possible."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "The signal was recovered and Agent 1 makes no calibrated non-detection claim. The reported 100% injection completeness applies at the catalog prior depth."
+  }
+ },
+ "primary_kill_reason": "Strong odd/even depth alternation repeats within Sector 83 outside the flagged momentum-dump windows and favors an eclipsing binary at approximately 15.2098 d.",
+ "unruled_out_scenarios": [
+  "An eclipsing binary on the target or in an unresolved bound or background blend.",
+  "A catalogued nearby eclipsing binary if the combined difference-image centroid is biased."
+ ],
+ "recommended_action": "REJECT_FP"
+}

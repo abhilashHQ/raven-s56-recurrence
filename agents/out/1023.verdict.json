@@ -1,0 +1,39 @@
+{
+ "tic_id": 1023,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.94,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "I agree with the Sector 61 recovery and would hold the provisional planet-candidate classification. The two events are 16.0884 d apart, both at odd epochs. With zero even events, the reported 0.0 sigma odd/even result leaves the 16.0884 d alias open. The 4.0221 d alias predicts an additional event near BTJD 2972.1406, where the reported gap distance suggests possible coverage. The supplied evidence gives no eclipse-depth limit for that window. The secondary FAP is 0.622, and the V-shape statistic has no supplied decision threshold."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Both events are at least 1.431 d from the nearest momentum dump and 3.648 d from the nearest reported gap or sector edge, outside the 0.25 d window. FAP_invert is 0.004, below the 0.01 gate threshold. The evidence omits explicit perigee and apogee contact times."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The reported Sector 61 depth residual relative to the discovery prior is -0.52 sigma, within the 2.5 sigma tolerance. Only one follow-up sector is available. Its two individual depths differ by 157.4 ppm, about 4.0 sigma if the quoted errors are independent. I would check the event fits and local baselines before interpreting that difference."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "Under the reported dilution model, the sole catalogued neighbour within 63 arcsec would require a fractional eclipse depth of 14.37, above the 0.50 threshold and the physical maximum of 1. The aggregate centroid offset is about 0.22 TESS pixels at 1.86 sigma, below the 3.5 sigma threshold, and the neighbour position angle is unavailable. RUWE and Gaia NSS were unqueried. The centroid analysis used three transits while Gate 1 covered two, so I would verify which events entered the centroid measurement."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the discovery prior and Sector 61 photometry used TESS-SPOC. The QLP FIPHOT-to-TGLC transition does not apply. Sector-specific aperture or detrending effects could still affect the measured depths."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The reported 100% injection completeness at the prior depth is therefore outside the calibrated-kill decision and gives no depth limit for the untested alias windows."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An on-target eclipsing binary at 8.0442 d or a 16.0884 d binary whose observed eclipses are from the same orbital phase.",
+  "A 4.0221 d alias pending coverage and eclipse-depth limits at the additional predicted events.",
+  "An unresolved eclipsing companion or blend within the centroid uncertainty."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

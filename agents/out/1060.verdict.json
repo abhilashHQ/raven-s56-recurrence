@@ -1,0 +1,39 @@
+{
+ "tic_id": 1060,
+ "final_verdict": "REJECT_FP_EB",
+ "confidence": 0.85,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Significant dips occur in both epoch parities, and the reported odd/even difference is 1.16\u03c3. This weakens the case for 2P = 3.044942 d, although nearly equal eclipses can evade the odd/even test. The ingress fraction is 0.506 and the reported V-shape \u0394\u03c7\u00b2 is 5.42, with no supplied decision threshold. The phase-0.50155 dip also warrants a fold at P/2 = 0.7612355 d. The secondary depth and P/2 fit are unavailable."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epochs \u22122 and 240 fall within 0.25 d of momentum dumps at 0.013 and 0.237 d. Epochs 2 and 249 fall within 0.25 d of a gap or sector edge at 0.120 and 0.030 d. FAP_invert is 0.004, below the 0.01 threshold, and several strong primary events lie outside the flagged windows. Perigee and apogee contact times and event-level secondary timing are unavailable, leaving the secondary's sensitivity to spacecraft events untested."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The recovered depth differs from the discovery prior by 0.82\u03c3 in magnitude. Sector 59 measures 6564 \u00b1 446 ppm and Sector 73 measures 7061 \u00b1 465 ppm, a difference of about 0.77\u03c3 using the reported white-noise errors."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "At least one of the 14 Gaia neighbours within 63 arcsec can reproduce the signal with a 23.2% eclipse. That source is 1.286 arcsec away. The difference-image offset is about 0.056 px at 0.53\u03c3, below both centroid thresholds, and only Sector 73 yielded a usable position. The nearby eclipsing binary remains viable despite the difference-image clearance label. RUWE and Gaia NSS were unqueried."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The discovery prior and Sectors 59 and 73 all use TESS-SPOC. The QLP Sector 94 FIPHOT-to-TGLC transition is outside this comparison."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal at SNR_red 18.65. The dossier makes no calibrated-kill claim, so the reported 100% injection recovery at the prior depth does not govern the verdict."
+  }
+ },
+ "primary_kill_reason": "The phase-0.50155 secondary has SNR 7.32 and empirical FAP 0.00826, driving the Gate 2 failure and favoring an eclipsing binary. The available evidence leaves the eclipsing source unresolved.",
+ "unruled_out_scenarios": [
+  "An eclipsing binary on TIC 1060, on the close Gaia neighbour, or on an unresolved companion.",
+  "A period of 0.7612355 d if the primary and half-phase features are successive events of the same kind.",
+  "A transiting planet with a detectable occultation or a spurious half-phase dip. The secondary depth and event-level recurrence were not supplied."
+ ],
+ "recommended_action": "REJECT_FP"
+}

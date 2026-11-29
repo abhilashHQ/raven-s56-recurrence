@@ -1,0 +1,40 @@
+{
+ "tic_id": 1007,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.96,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Sector 74 covered one predicted event. The odd and even counts are both zero, so the reported 0 sigma difference carries no weight. Coverage at the intervening P/2 epochs is undocumented, and alternating eclipse depths at 2P remain untested. The shape statistic has no supplied decision threshold, and the feature near phase 0.479 has FAP 0.055."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "FAP_invert is 0.004, below the 0.01 gate threshold. The evidence gives the event reference time of 3328.2649 BTJD but omits spacecraft event and sector-edge timestamps, so proximity within 0.25 days of perigee, apogee, a momentum dump, or a sector edge remains untested."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The recovered depth of 6551.7 \u00b1 1017.6 ppm agrees with the 6612.2 ppm discovery prior at the reported z-score of -0.04. Sector 74 is the only later sector, so drift across S56+ sectors remains untested."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "One of four Gaia DR3 neighbours can mimic the signal under the supplied dilution model. The neighbour is 10.22 arcsec away and requires a 31.7% eclipse, below the 50% threshold. RUWE and NSS were unqueried. The centroid offset, direction, and significance are unavailable, so the 0.20 px and 3.5 sigma criteria cannot be evaluated. SG1 time-series photometry should resolve the target and this neighbour during a predicted transit."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both epochs used TESS-SPOC photometry. The QLP Sector 94 FIPHOT-to-TGLC transition and TGLC extraction do not apply."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal with red-noise SNR 6.44 and combined FAP 0.004. Agent 1 made no calibrated non-detection claim, so the reported injection completeness of 1.0 does not enter the verdict."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A nearby eclipsing binary 10.22 arcsec from the target produces the observed dip.",
+  "An on-target eclipsing binary or an unresolved bound eclipsing companion produces the dip.",
+  "The true period is P/2 or 2P.",
+  "The sole Sector 74 event overlaps a spacecraft event or sector edge."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

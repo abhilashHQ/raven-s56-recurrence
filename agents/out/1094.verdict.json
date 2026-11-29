@@ -1,0 +1,39 @@
+{
+ "tic_id": 1094,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.96,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The odd/even difference is 0.26\u03c3 and the secondary FAP is 0.479. The shape statistic has no supplied decision threshold. The listed events show no clear alternating pattern, but phase coverage at P/2 and explicit fits at P/2 and 2P are unavailable. An equal-depth eclipsing binary at 2P can pass the odd/even test."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epoch 9 lies 0.185 d from a momentum dump. Epochs -12, -2, and 4 lie 0.234, 0.220, and 0.028 d from a gap or sector edge, respectively. Epoch 4 has only 12 in-transit points. FAP_invert is 0.004, below the 0.01 threshold. Separate perigee and apogee contact times and a recovery test excluding flagged events are unavailable."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The pooled depth differs from the discovery prior by 1.64\u03c3. Sector 71 measures 869.5 \u00b1 79.6 ppm and sector 72 measures 264.5 \u00b1 85.5 ppm. Their 605 ppm difference is 5.18\u03c3 using the quoted white-noise errors in quadrature. Sector 1751 measures 403.3 \u00b1 242.4 ppm from one covered event."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The Gaia neighbour at 14.27 arcsec could reproduce the measured depth with a 7.73% eclipse. The combined centroid offset is 51.95 arcsec, about 2.47 pixels, at 3.67\u03c3, exceeding both offset thresholds. The supplied geometry gives no combined offset direction or neighbour position angle. Sector 71 alone disfavors that neighbour because its centroid is at least 9.6 arcsec from it, assuming the reported astrometry is reliable. Sector 72 is effectively unconstrained and sector 1751 uses one event. I consider the automated neighbour clearance provisional. RUWE and NSS were not queried."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both photometric datasets used TESS-SPOC. The QLP Sector 94 transition is inapplicable. Sector-dependent aperture dilution or detrending within TESS-SPOC can still contribute to the depth change."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal and Agent 1 made no calibrated-kill claim. The reported completeness is 100% at the 915.6 ppm prior depth. The dossier gives no injection details for independently verifying how timing drift and actual gaps were modeled."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An on-target planet affected by sector-dependent dilution, detrending, or spacecraft systematics",
+  "An eclipsing source on the catalogued Gaia neighbour or an unresolved companion",
+  "An on-target or blended equal-depth eclipsing binary at 2P, or a signal at P/2 with unverified intervening coverage"
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

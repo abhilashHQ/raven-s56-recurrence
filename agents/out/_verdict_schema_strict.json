@@ -1,0 +1,206 @@
+{
+ "type": "object",
+ "required": [
+  "tic_id",
+  "final_verdict",
+  "confidence",
+  "agrees_with_agent1",
+  "rubric_checks",
+  "primary_kill_reason",
+  "unruled_out_scenarios",
+  "recommended_action"
+ ],
+ "properties": {
+  "tic_id": {
+   "type": "integer"
+  },
+  "final_verdict": {
+   "type": "string",
+   "enum": [
+    "PROMOTE_CTOI",
+    "HOLD_NEEDS_HUMAN",
+    "REJECT_FP_EB",
+    "REJECT_SYSTEMATIC",
+    "CALIBRATED_KILL",
+    "UNCONSTRAINED"
+   ]
+  },
+  "confidence": {
+   "type": "number",
+   "minimum": 0.0,
+   "maximum": 1.0
+  },
+  "agrees_with_agent1": {
+   "type": "boolean"
+  },
+  "rubric_checks": {
+   "type": "object",
+   "required": [
+    "period_alias_p2_2p",
+    "momentum_dumps_systematics",
+    "sector_depth_drift",
+    "neighbour_neb_contamination",
+    "pipeline_mismatch",
+    "completeness_null_integrity"
+   ],
+   "properties": {
+    "period_alias_p2_2p": {
+     "type": "object",
+     "required": [
+      "status",
+      "evidence"
+     ],
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "CLEAR",
+        "CONCERN",
+        "KILL",
+        "N/A"
+       ]
+      },
+      "evidence": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    "momentum_dumps_systematics": {
+     "type": "object",
+     "required": [
+      "status",
+      "evidence"
+     ],
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "CLEAR",
+        "CONCERN",
+        "KILL",
+        "N/A"
+       ]
+      },
+      "evidence": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    "sector_depth_drift": {
+     "type": "object",
+     "required": [
+      "status",
+      "evidence"
+     ],
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "CLEAR",
+        "CONCERN",
+        "KILL",
+        "N/A"
+       ]
+      },
+      "evidence": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    "neighbour_neb_contamination": {
+     "type": "object",
+     "required": [
+      "status",
+      "evidence"
+     ],
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "CLEAR",
+        "CONCERN",
+        "KILL",
+        "N/A"
+       ]
+      },
+      "evidence": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    "pipeline_mismatch": {
+     "type": "object",
+     "required": [
+      "status",
+      "evidence"
+     ],
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "CLEAR",
+        "CONCERN",
+        "KILL",
+        "N/A"
+       ]
+      },
+      "evidence": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    },
+    "completeness_null_integrity": {
+     "type": "object",
+     "required": [
+      "status",
+      "evidence"
+     ],
+     "properties": {
+      "status": {
+       "type": "string",
+       "enum": [
+        "CLEAR",
+        "CONCERN",
+        "KILL",
+        "N/A"
+       ]
+      },
+      "evidence": {
+       "type": "string"
+      }
+     },
+     "additionalProperties": false
+    }
+   },
+   "additionalProperties": false
+  },
+  "primary_kill_reason": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "unruled_out_scenarios": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "recommended_action": {
+   "type": "string",
+   "enum": [
+    "SUBMIT_CTOI",
+    "HUMAN_REVIEW",
+    "LOG_TO_KILL_LIST",
+    "LOG_UNCONSTRAINED",
+    "REJECT_FP"
+   ]
+  }
+ },
+ "additionalProperties": false
+}

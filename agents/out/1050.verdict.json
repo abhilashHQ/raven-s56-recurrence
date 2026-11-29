@@ -1,0 +1,40 @@
+{
+ "tic_id": 1050,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.95,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Every listed odd transit is deeper than every listed even transit. After excluding epochs +4 and +6 for spacecraft and coverage proximity, the mean depths are 10,466 ppm for six odd events and 9,369 ppm for four even events. The 1,097 ppm difference is about 3.7 sigma assuming independent quoted errors. Gate 2 reports 2.26 sigma from 11 events and gives no exclusion rule. A 3.554276 d eclipsing binary remains plausible. The secondary search is inconclusive, the sign convention for the shape statistic is unspecified, and no test at the intervening phases of the 0.888569 d alias is supplied."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epoch +4 is 0.026 d from a momentum dump and has the shallowest measured depth. Epoch +6 is 0.237 d from a gap or sector edge. The other ten listed events clear the 0.25 d cut for both supplied metrics. FAP_invert is 0.004, below the 0.01 threshold. Perigee and apogee contact times are unavailable."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The recovered depth is 0.73 times the catalog depth, with a reported z-score of -1.35, inside the 2.5 sigma limit. The catalog depth uncertainty is unavailable for independent verification. Sector 68 is the only later sector, so later sector-to-sector drift cannot be assessed."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "Gaia DR3 returned zero neighbours within 63 arcsec, leaving no catalogued source to test against the 50% eclipse-depth threshold. The centroid offset is about 0.057 pixels at 0.66 sigma, below both rejection thresholds. RUWE and NSS were unqueried, and an unresolved eclipsing source remains possible."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the catalog prior and Sector 68 photometry used TESS-SPOC. The QLP and TGLC transitions do not apply. The supplied evidence gives no direct comparison of the extraction apertures across sectors."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Sector 68 recovered 12 events at red-noise SNR 60.15. The reported completeness of 1.0 applies at the catalog depth. The injection treatment of timing drift and real-sector gaps is unspecified, and no calibrated non-detection is claimed."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An eclipsing binary at twice the recovered period, with alternating primary and secondary eclipse depths.",
+  "A shorter-period alias at half the recovered period, pending a check for eclipses at the intervening phases.",
+  "A bound or background eclipsing system unresolved by Gaia DR3 and the TESS centroid.",
+  "A stellar or substellar companion transiting the target at the recovered period."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

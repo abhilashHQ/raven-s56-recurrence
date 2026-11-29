@@ -1,0 +1,40 @@
+{
+ "tic_id": 1013,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.88,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The odd/even difference is 0.94\u03c3 across two odd and four even events, and the secondary search returned FAP 0.215. The reported shape statistic has no supplied decision threshold. Several consecutive epochs were recovered, with only epoch \u22121 absent from the listed sequence. Its coverage and the coverage and depth limits at intervening P/2 phases are undocumented. A 2P binary with nearly equal eclipse depths remains possible."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "The six listed events are at least 0.99 d from a momentum dump and 0.714 d from a gap or sector edge, outside the \u00b10.25 d window. FAP_invert is 0.004, below the 0.01 limit. Perigee and apogee contact times are missing, so the contact check remains incomplete."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The reported Sector 70 depth is 0.847 times the discovery depth, with a reported difference of \u22120.76\u03c3. The discovery-depth uncertainty is missing, so I could not verify that z-score. Sector 70 is the only later sector. Within it, epochs \u22123 and \u22122 differ by 1,443 ppm, or 3.9\u03c3 assuming independent quoted errors. That event-to-event scatter warrants review."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The sole catalogued neighbour within 63 arcsec requires a fractional eclipse depth of 26.07 under the reported dilution model, above the 0.50 threshold. The centroid offset is 0.035 px at 0.42\u03c3, below both thresholds. The centroid used seven events while Gate 1 lists six covered events, and the event sets are unreconciled. Gaia RUWE and NSS flags were unqueried."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both photometric datasets used TESS-SPOC. The QLP/TGLC pipeline mismatch and Sector 94 transition are inapplicable."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "The signal was recovered. The reported 100% injection completeness at the prior depth plays no role in a calibrated kill here."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A planet with event-to-event depth scatter caused by photometry or detrending.",
+  "A grazing or diluted eclipsing binary, including a 2P binary with nearly equal eclipse depths.",
+  "A P/2 signal with intervening events in gaps or below the unreported depth limits.",
+  "An unresolved background eclipsing binary or a close bound eclipsing companion."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

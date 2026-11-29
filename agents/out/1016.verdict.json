@@ -1,0 +1,40 @@
+{
+ "tic_id": 1016,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.92,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The odd/even difference is 0.24 sigma across nine odd and eight even events. Both parities recur, so the two unlisted even epochs (-4 and 412) do not establish alternating dropouts. Coverage at those epochs and at the extra phases predicted by P/2 (1.302656 d) is unverified. A nearly equal-depth EB at 2P (5.210624 d) remains viable given the V-shaped profile (ingress fraction 0.81, delta chi-squared 68.75). The secondary peak at phase 0.323 has FAP 0.423."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "The closest reported momentum dump and gap or sector edge are 0.279 d and 1.064 d away, respectively, outside the 0.25 d window. FAP_invert is 0.004, below the 0.01 threshold. No explicit perigee or apogee contact times were supplied, so those coincidences remain untested."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The pooled depth differs from the TESS-SPOC prior by a reported 1.66 sigma, below the 2.5 sigma threshold. Sector 64 and 102 depths differ by 149.5 ppm, or 0.39 sigma using the quoted white-noise errors."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "One Gaia neighbour at 21.49 arcsec could reproduce the signal with a 39.2% eclipse. Difference imaging disfavors that source. The combined offset is 0.61 arcsec (0.029 px, 0.34 sigma). The two sector offsets point in nearly opposite directions and measure 0.187 and 0.155 px. Both exceed 3.5 sigma using their reported sector errors, and both fall below 0.20 px. Neighbour position angles, target RUWE and Gaia NSS flags were unavailable. I would leave the neighbour check open for review."
+  },
+  "pipeline_mismatch": {
+   "status": "CONCERN",
+   "evidence": "The signal recurs in QLP sectors on both sides of the stated Sector 94 transition, with consistent depths. The pooled QLP depth is 33.5% lower than the TESS-SPOC prior. Aperture dilution or detrending could explain the difference, but the evidence includes no matched-aperture extraction or detrending comparison."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered 17 events at red-noise SNR 30.46. There is no calibrated-kill claim to audit. The reported 100% injection recovery applies at the discovery-prior depth."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "Grazing on-target eclipsing binary, including a nearly equal-depth binary at twice the reported period.",
+  "Unresolved bound companion or line-of-sight eclipsing blend.",
+  "Catalogued neighbour contamination, disfavored by the difference images but still photometrically viable.",
+  "A half-period alias if the additional predicted events fell in uncovered cadences or were missed."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

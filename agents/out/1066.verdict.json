@@ -1,0 +1,40 @@
+{
+ "tic_id": 1066,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.92,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Odd and even groups each contain eight transits and differ by 0.44 sigma. The two omitted epochs have opposite parity. The V-versus-U fit difference is small (|\u0394\u03c7\u00b2| = 0.36), and the secondary search found no significant feature. A 2P binary with nearly equal eclipses remains possible. The dossier gives no explicit P/2 test at the intervening half-phase epochs."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "The nearest covered events are 0.321 d from a momentum dump and 0.530 d from a gap or sector edge, both outside the 0.25 d window. FAP_invert is 0.004, below the adopted 0.01 cutoff. Perigee and apogee contact times are unavailable for a direct check."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The reported discovery-to-recovery depth difference is 1.65 sigma, below the 2.5 sigma threshold. Sector 98 is the only recovery sector, so intersector drift is untestable. Within Sector 98, epochs \u22128 and \u22124 differ by 2,753 ppm, about 6.0 times their combined quoted errors assuming independence. That spread warrants checking the event fits and local baselines."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "A Gaia neighbour at 43.64 arcsec meets the photometric mimic criterion with a required 43.22% eclipse. The combined difference-image centroid is 2.46 arcsec from the target, about 0.12 pixel at 1.38 sigma, below both veto thresholds. Its location strongly disfavors that neighbour. The second neighbour's individual mimic depth and position, target RUWE, and Gaia NSS status are unavailable."
+  },
+  "pipeline_mismatch": {
+   "status": "CONCERN",
+   "evidence": "Post-transition Sector 98 QLP recovers 67% of the TESS-SPOC catalog depth. Aperture dilution or detrending could explain the difference. The dossier provides no matched-sector extraction or aperture comparison to establish the cause or explain the event-to-event scatter."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "The signal was recovered at red-noise SNR 50.85. Reported injection completeness is 100% at the discovery depth. The timing-drift and real-gap completeness requirement applies to a calibrated non-detection."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A real planet whose fitted depths vary with aperture dilution, detrending, or local baseline errors.",
+  "An on-target eclipsing binary, including a 2P system with nearly equal eclipses, or a close unresolved eclipsing companion.",
+  "A P/2 recurrence with intervening events missed by the reported search.",
+  "Orbit-contact systematics affecting individual event depths."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

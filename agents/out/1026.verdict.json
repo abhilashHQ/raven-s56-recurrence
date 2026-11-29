@@ -1,0 +1,39 @@
+{
+ "tic_id": 1026,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.96,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The odd/even difference is 0.70 sigma, but Gate 2 uses only one odd and three even events from five covered epochs. The V-shape and secondary diagnostics are inconclusive. Epoch 3 and the interleaved P/2 predictions lack documented coverage and sensitivity, leaving both aliases open."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epoch -1 is 0.046 d from a momentum dump and 0.044 d from a gap or sector edge, both within 0.25 d. The other four events are outside that window for the reported markers. Perigee and apogee contacts and a recurrence test excluding epoch -1 are unavailable. FAP_invert is 0.004, below the 0.01 threshold."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The pooled depth differs from the discovery prior by 0.94 sigma. Sectors 73 and 74 differ by 78.4 ppm, about 0.37 sigma using the reported white-noise errors. Sector 60 has no depth estimate."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "A Gaia neighbour 27.65 arcsec away could reproduce the signal with a 4.70% eclipse. The difference images yielded no usable centroid offset or significance, so the 0.20 px and 3.5 sigma criteria and the direction test cannot be evaluated. Gaia RUWE and NSS status are unknown. I would hold for SG1 photometry to localize the eclipse."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both photometric data sets used TESS-SPOC. The S56+ sectors are 60, 73 and 74, so the Sector 94 QLP transition is irrelevant."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. Reported prior-depth injection completeness is 50%, below the 90% required for a calibrated kill. The evidence does not document how timing uncertainty and sector gaps were handled in the injections."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "Eclipse on the Gaia neighbour 27.65 arcsec away or on an unresolved blended companion.",
+  "A 2P eclipsing binary with similar primary and secondary depths, or a P/2 signal with untested interleaved events.",
+  "Spacecraft systematics affecting epoch -1 and potentially changing the recurrence statistics."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

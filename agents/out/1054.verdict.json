@@ -1,0 +1,39 @@
+{
+ "tic_id": 1054,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.97,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Only epoch -1 shows dimming. Epoch +1 has the same parity and lies two fitted periods later, so a stable 2P eclipse cannot explain the observed pattern at the fitted ephemeris. Gate 2's 1.43\u03c3 odd/even statistic uses one event per parity. The reported shape statistic has no supplied decision threshold, and no P/2 refold or intermediate-window coverage is supplied."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "The only significant dip is 0.07 d from a gap or sector edge, inside both the 0.25 d audit window and the nominal 0.081 d transit half-duration. All three windows are more than 0.25 d from a momentum dump. Orbit-contact times are unavailable. FAP_invert is 0.004, below the 0.01 ceiling, and combined FAP sits exactly at 0.01."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The pooled depth differs from the discovery prior by 1.6\u03c3. S75 measures 4363.1 \u00b1 104.2 ppm and S76 measures \u221245.0 \u00b1 72.0 ppm, a 34.8\u03c3 difference using the quoted white-noise errors. S75 contains the sole significant dip and both S76 windows are consistent with zero, leaving sector and event effects confounded."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The Gaia neighbour at 41.24 arcsec needs a 5.33% eclipse by the reported dilution estimate, below the 50% threshold. RUWE and NSS were unqueried. The S75 centroid offset is 81.2 arcsec, about 3.9 pixels and 4.1\u03c3, exceeding both numerical thresholds. The neighbour's position angle is unavailable, so directional agreement is unverified. S76 is consistent with zero offset and the aggregate centroid is null."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both data sets use TESS-SPOC. The QLP Sector 94 transition is irrelevant. Sector-specific aperture and detrending effects remain possible within TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Agent 1 claims recovery. The reported 55% injection completeness falls short of the 90% calibrated-kill threshold, and no injection results are supplied that establish 90% completeness after accounting for timing uncertainty and real-sector gaps."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "Gap- or sector-edge artifact in the sole significant S75 event.",
+  "A nearby or unresolved eclipsing binary producing the observed dip.",
+  "A real planet whose later transits were missed because of timing drift or coverage gaps."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

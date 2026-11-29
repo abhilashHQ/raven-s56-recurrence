@@ -1,0 +1,42 @@
+{
+ "tic_id": 1030,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.97,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Consecutive epochs contain detected events. The odd/even difference is 0.64\u03c3 across 18 of 19 covered events, with no explanation for the omitted event. The reported secondary is insignificant (FAP 0.692). The ingress fraction of 0.739 warrants shape review because the V-versus-U fit convention is unspecified. A 2P binary with nearly equal eclipses remains viable, and coverage and sensitivity at the intervening P/2 epochs are undocumented."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epoch \u22124 is 0.053 d from a momentum dump and epoch 237 is 0.033 d from a gap or sector edge. Both fall within the 0.25 d window. Perigee and apogee contact times are unavailable, and a refit excluding the two flagged events is unreported. FAP_invert is 0.004, below the 0.01 cutoff."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The recovered depth is 0.746 times the S1\u201355 prior, with a reported residual of \u22121.25\u03c3. Sectors 58 and 78 differ by 394.1 ppm, about 1.05\u03c3 using their quoted white-noise errors. Neither comparison exceeds 2.5\u03c3."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "A Gaia DR3 neighbour at 16.34 arcsec would need only a 12.1% eclipse. The sector 58 centroid vector has a magnitude of 6.08 arcsec, about 0.29 TESS pixels and 5.63\u03c3 using the quoted uncertainty. It exceeds both centroid thresholds, but the neighbour's direction is unavailable. The combined offset is 2.70 arcsec at 1.46\u03c3, and sector 78 has no reported centroid vector or uncertainty. I would reconcile the centroid results and check the offset against Gaia source positions before promotion. Target RUWE and NSS remain unqueried."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Discovery and recovery photometry both used TESS-SPOC. The Sector 94 QLP transition does not apply to sectors 58 and 78."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal with red-noise SNR 24.95 and combined FAP 0.004. The reported 100% injection completeness at the prior depth is not being used to support a calibrated kill."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A Gaia-resolved nearby eclipsing binary that can reproduce the observed depth.",
+  "An unresolved bound companion or hierarchical eclipsing binary.",
+  "A grazing eclipsing binary or a nearly equal-depth eclipsing binary at 2P.",
+  "A P/2 alias with intervening events missed or below the tested sensitivity.",
+  "Local spacecraft or data-gap effects biasing the two flagged events.",
+  "A genuine transiting planet."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

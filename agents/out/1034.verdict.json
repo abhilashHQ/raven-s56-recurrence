@@ -1,0 +1,39 @@
+{
+ "tic_id": 1034,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.94,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Six odd and six even events give a 0.82\u03c3 depth difference, with no reported missing alternating events at P. The secondary search gives FAP 0.083 at phase 0.449. The V-shape statistic lacks a sign convention, and the evidence includes no direct P/2 or 2P fit comparison. An equal-depth eclipsing binary at 2P remains possible."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epoch 162 is 0.249 d from a momentum dump and falls inside the \u00b10.25 d window. The closest reported gap or sector edge is 0.561 d away. Perigee and apogee contact times are unavailable. FAP_invert is 0.004, below the 0.01 threshold. A recurrence fit excluding epoch 162 would test its influence."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The combined depth of 592 \u00b1 57 ppm differs from the 587 ppm prior by 0.04\u03c3 as reported. Sectors 56 and 83 yield 566.7 \u00b1 68.7 and 594.8 \u00b1 65.3 ppm, a 0.30\u03c3 difference using the reported white-noise errors."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The Gaia neighbour at 44.34 arcsec could reproduce the signal with a 29.9% eclipse. The combined centroid offset is 2.27 arcsec at 0.99\u03c3. Sector 83 gives a 9.04 arcsec offset, about 0.43 px at 4.0\u03c3, exceeding both rubric thresholds. The neighbour's position angle is unavailable, so alignment with the offset is unverified. Sector 56 has no usable offset, and RUWE and Gaia NSS are unqueried. I would keep the neighbour open pending a directional centroid check."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The discovery and recovery photometry both used TESS-SPOC. The QLP Sector 94 transition and TGLC are outside this comparison."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "The signal was recovered and no calibrated kill was claimed. Reported per-target injection completeness at the prior depth is 100%."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A nearby eclipsing binary, including the catalogued Gaia neighbour pending a directional centroid check",
+  "An unresolved close blend or an eclipsing binary at 2P with nearly equal eclipse depths",
+  "Spacecraft systematics affecting the depth of the dump-adjacent epoch 162"
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

@@ -1,0 +1,40 @@
+{
+ "tic_id": 1012,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.95,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The odd/even difference is 0.65 sigma across 28 odd and 27 even epochs, with no clear alternating dropout. The strongest secondary has FAP 0.157. The V shape remains pronounced, with ingress fraction 0.86 and delta chi-squared 13.4. A 1.95484 d binary with nearly equal eclipses remains viable. The evidence includes no dedicated search for intervening events at P/2 = 0.48871 d."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Eight of 56 transit windows lie within 0.25 d of a momentum dump, and three additional windows lie within 0.25 d of a gap or sector edge. Epoch 91 is 0.148 d from a dump and shows a 1447 \u00b1 423 ppm brightening. Inversion FAP is 0.004, below the 0.01 threshold. Perigee and apogee contact times are unavailable, and recurrence after excluding all 11 flagged windows is unverified."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The combined depth of 729.3 \u00b1 62.2 ppm differs from the 965.3 ppm catalog prior by 1.16 sigma on the reported comparison. The largest pairwise sector difference is 139 ppm between sectors 65 and 68, equivalent to 0.97 sigma using the quoted white-noise errors."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "One of three Gaia neighbours within 63 arcsec could mimic the signal with a 31.5% eclipse. The combined TESScut offset is 3.95 arcsec, about 0.19 px at 1.65 sigma. Sector 65 alone shows a 26.68 arcsec offset, about 1.27 px at 3.67 sigma, above both rubric thresholds. The neighbour is 30.35 arcsec away and its position angle is unavailable, so directional agreement remains unverified. I would keep the nearby eclipsing binary scenario open despite the recorded clearance. Gaia RUWE and NSS were unqueried."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the catalog prior and the held-out recovery used TESS-SPOC. The QLP Sector 94 FIPHOT-to-TGLC transition does not apply."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The reported completeness is 100% at the prior depth. The injection timing distribution and treatment of sector gaps are unspecified."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "Eclipse on the Gaia neighbour 30.35 arcsec away.",
+  "Grazing stellar eclipse on the target or an unresolved companion, including a near-equal-depth binary at twice the recovered period.",
+  "A shorter-period signal with intervening transits at half the recovered period.",
+  "Spacecraft or data-boundary artifacts contributing to the folded signal."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

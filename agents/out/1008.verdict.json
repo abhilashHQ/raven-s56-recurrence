@@ -1,0 +1,39 @@
+{
+ "tic_id": 1008,
+ "final_verdict": "REJECT_FP_EB",
+ "confidence": 0.96,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "KILL",
+   "evidence": "The 14.61\u03c3 odd/even depth mismatch across 201 odd and 203 even windows favors a 2P alias at 1.537410 d. The V-shaped fit adds evidence for a grazing eclipse with an ingress fraction of 0.80 and \u0394\u03c7\u00b2 of 19.79. The phase-0.482 feature has FAP 0.314 and provides no convincing support for P/2. Separate stacked depths for the two parities are unavailable, so the significance of the shallower eclipse remains unverified."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epoch \u2212178 has a depth of 5060 \u00b1 863 ppm and lies 0.060 d from a momentum dump and 0.058 d from a gap or sector edge. Strong alternating depths also appear in epochs \u2212630 through \u2212626, all more than 0.25 d from the listed dumps and gaps or edges. FAP_invert is 0.004, below the 0.01 threshold. Perigee and apogee contact times and a masked rerun are unavailable."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The recovered depth is 966.7 \u00b1 51.4 ppm versus the 903.6 ppm catalog prior, with a reported discrepancy of 0.34\u03c3. The largest sector contrast, S77 versus S83, is 596 ppm or 2.39\u03c3 using the quoted white-noise errors. The supplied depths show no significant sector drift at the 2.5\u03c3 threshold."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The two catalogued neighbours within 63 arcsec fail the 50% eclipse-depth test. The most viable neighbour requires a 61.6% eclipse. The combined centroid offset is 0.12 pixels at 1.14\u03c3. S79 and S80 individually cross both centroid thresholds at approximately 0.39 pixels and 3.55\u03c3, and 1.33 pixels and 3.61\u03c3, respectively. Their offset directions differ, and the supplied evidence lacks neighbour position angles to test alignment. Gaia RUWE and NSS were unqueried."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the discovery prior and the recovery used TESS-SPOC. The QLP Sector 94 transition and TGLC extraction do not apply."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so there is no calibrated null to audit. The reported 100% injection completeness does not document how the trials sampled propagated timing uncertainty or actual sector gaps."
+  }
+ },
+ "primary_kill_reason": "The 14.61\u03c3 odd/even depth mismatch and V-shaped profile favor an eclipsing binary at twice the catalog period. The alternating depth pattern persists in windows away from the listed dumps and gaps or edges.",
+ "unruled_out_scenarios": [
+  "An eclipsing binary on the target or an unresolved companion.",
+  "A catalogued neighbour with an eclipse at least 61.6% deep under the supplied dilution model.",
+  "A grazing planet at 1.537410 d if a fit at 2P finds that only one parity contains a significant eclipse."
+ ],
+ "recommended_action": "REJECT_FP"
+}

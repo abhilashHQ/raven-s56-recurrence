@@ -1,0 +1,40 @@
+{
+ "tic_id": 1044,
+ "final_verdict": "UNCONSTRAINED",
+ "confidence": 0.96,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Inverse-variance-weighted odd and even depths are about 417 \u00b1 81 and 393 \u00b1 93 ppm, a 0.2\u03c3 difference. Epoch +1 is weak, but the other odd epochs show dips. Transit shape, secondary eclipses, and coverage at the intervening P/2 phases are unreported, leaving both aliases open."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epochs \u22122 and +2 are 0.162 and 0.157 d from momentum dumps. The nearest reported gap or sector edge is 1.15 d away. Perigee and apogee contact times are absent. FAP_invert is 0.0239 and FAP_shift is 0.016, both above the 0.01 threshold. A refit excluding the dump-adjacent epochs is unreported."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The combined QLP depth differs from the catalog prior by 1.93\u03c3. The S64 and S65 depths differ by 111.5 ppm, or 0.86\u03c3 using the quoted white-noise errors. Neither comparison shows significant depth drift."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The record lacks Gaia DR3 neighbour fluxes and aperture contributions within 63 arcsec, target RUWE and NSS results, and TPF centroid measurements. The \u226450% neighbour-eclipse test, RUWE >1.4 flag, and \u22650.20 px and \u22653.5\u03c3 centroid thresholds cannot be evaluated."
+  },
+  "pipeline_mismatch": {
+   "status": "CONCERN",
+   "evidence": "QLP S64\u201365 predates the Sector 94 transition. Its fitted depth is 55.9% of the TESS-SPOC prior. Aperture dilution or detrending could attenuate recurrence, and no matched extraction or cross-pipeline depth calibration is supplied."
+  },
+  "completeness_null_integrity": {
+   "status": "CONCERN",
+   "evidence": "The reported 95% completeness exceeds 90% at 776.3 ppm. The injection setup does not establish that it sampled the 0.476 hr timing uncertainty, used the actual S64\u201365 cadence mask and gaps, or applied the same recovery gate. Completeness at the fitted 434.1 ppm depth is also unreported. The failed FAP gate therefore leaves the candidate unconstrained."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A real planet with a shallower transit in QLP because of dilution or detrending.",
+  "A real transit missed because of ephemeris drift or sector gaps.",
+  "An eclipsing binary at an aliased period or a blended eclipsing source.",
+  "Spacecraft-related or other correlated noise producing the apparent recurrence."
+ ],
+ "recommended_action": "LOG_UNCONSTRAINED"
+}

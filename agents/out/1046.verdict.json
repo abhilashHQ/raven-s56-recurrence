@@ -1,0 +1,39 @@
+{
+ "tic_id": 1046,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.96,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Both parities contain recovered events, and the odd/even difference is 0.83 sigma across six events per parity. This leaves a 20.662316 d eclipsing binary with similar primary and secondary depths viable. The strongest reported secondary is at phase 0.363 with FAP 0.647. Coverage and sensitivity at phase 0.5 are unavailable, leaving the 5.165579 d alias untested. The sign convention for the V-shape statistic is unspecified."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epochs -3, 0, and 13 fall within 0.25 d of momentum dumps. Epochs 0, 15, and 16 fall within 0.25 d of a gap or sector edge. The three shallowest events are epochs 0, 15, and 16. FAP_invert is 0.004, below the 0.01 threshold, and several deep events lie outside the flagged windows. Orbital contact times and a recovery test excluding flagged events are unavailable."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The combined S56+ depth differs from the discovery prior by only -0.93 sigma. Sector 69 measures 2359.5 \u00b1 40.6 ppm versus 3849.6 \u00b1 39.1 ppm in Sector 62, a 26.4 sigma difference using the quoted white-noise errors. Sector 69 includes a 3840.6 ppm event and two gap-adjacent events near 1400 ppm. The aggregate depth therefore depends strongly on those two events, and the cause remains unresolved."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The minimum required eclipse depth among four catalogued neighbours is 52.16%, just above the 50% cutoff. The combined centroid offset is 0.17 px at 2.06 sigma. Sectors 62, 67, and 68 individually exceed 0.20 px and 3.5 sigma using their quoted errors, but their offset directions vary and neighbour position angles are unavailable. Sector 69 lacks a usable centroid. Gaia RUWE and NSS were unqueried."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both photometric datasets used TESS-SPOC. The QLP and TGLC comparison and Sector 94 transition are inapplicable. Sector-dependent aperture or detrending effects within TESS-SPOC remain possible."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal with red-noise SNR 147.95 and combined FAP 0.004. The reported injection completeness is 100% at the prior depth. No calibrated-kill claim was made."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An on-target planet with transit depths biased by gaps, spacecraft events, or sector-dependent photometric extraction.",
+  "A near-equal-depth eclipsing binary at twice the reported period, or a half-period alias with unverified phase-0.5 coverage.",
+  "A deeper eclipse on a catalogued neighbour, an uncatalogued blend, or an unresolved bound companion."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

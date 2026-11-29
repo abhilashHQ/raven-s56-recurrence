@@ -1,0 +1,40 @@
+{
+ "tic_id": 1055,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.93,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Three well-covered dips occur at epochs \u22122, +1, and +2. The odd/even difference is 0.52\u03c3 with one odd and two even events, leaving similar-depth primary and secondary eclipses at 2P viable. The two negative depths occur in compromised windows. The evidence gives no coverage at the interleaved P/2 phases and leaves the sign convention of the V-versus-U statistic unspecified."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "The three positive dips are at least 0.924 d from a momentum dump and 2.303 d from a reported gap or sector edge. Epoch \u22121 lies 0.084 d from a gap or edge. Epoch +75 has four in-transit points and lies 0.151 d from a dump and 0.156 d from a gap or edge. FAP_invert is 0.004, below the 0.01 gate threshold. Perigee and apogee contact times are unavailable, and the sector label 1751 is unexplained."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The recovery is 1.89\u03c3 shallower than the S1\u201355 prior. The sector 71 and 72 fits differ by 12.8\u03c3 using the reported white-noise errors. Sector 71 includes a gap-adjacent brightening, and its clean transit measures 1521.6 \u00b1 44.3 ppm, consistent with 1531.0 \u00b1 32.1 ppm in sector 72. Sector 1751 has only four in-transit points near a dump and a gap or edge."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "A Gaia neighbour 37.20 arcsec away could mimic the signal with a 38.5% eclipse. The combined centroid offset is about 0.19 px at 2.12\u03c3. The sector 71 and 72 offsets individually exceed both thresholds using the quoted uncertainties, at about 0.33 px and 5.9\u03c3, and 0.25 px and 4.9\u03c3. Their directions differ substantially, and neighbour position angles are unavailable for an alignment check. RUWE and NSS were unqueried. I would hold the classification until the centroid discrepancy is reviewed."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both discovery and recovery used TESS-SPOC. The QLP Sector 94 transition and a cross-pipeline mismatch are inapplicable."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "The signal was recovered, and Agent 1 made no calibrated-kill claim. Reported injection completeness is 100% at the prior depth. The supplied summary does not show how injections sampled timing drift and sector gaps."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An on-target planet with transit windows compromised by gaps or spacecraft events",
+  "A near-equal-depth eclipsing binary at 2P",
+  "A P/2 alias if the interleaved transit windows were missed",
+  "A nearby or unresolved eclipsing blend"
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

@@ -1,0 +1,40 @@
+{
+ "tic_id": 1040,
+ "final_verdict": "REJECT_FP_EB",
+ "confidence": 0.9,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The V shape (ingress fraction 0.91, \u0394\u03c7\u00b2 31.1) supports a grazing eclipse. The 1.07\u03c3 odd/even difference, coverage of both parities, and weak secondary peak (FAP 0.776) leave a similar-depth 2P binary viable. No search at the intervening P/2 phases is supplied."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epochs \u221216 and \u22124 fall 0.097 d and 0.028 d from momentum dumps. Agent 1 missed epoch \u221216. No listed gap or sector edge is within 0.25 d, and orbit contact times and a recovery test excluding both epochs are unavailable. FAP_invert is 0.004, below the 0.01 cutoff."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The recovered depth differs from the catalog prior by a reported 0.27\u03c3. The S69 and S70 depths differ by 317.4 ppm, or 1.14\u03c3 using the quoted white-noise errors in quadrature."
+  },
+  "neighbour_neb_contamination": {
+   "status": "KILL",
+   "evidence": "A Gaia neighbour 29.18 arcsec away could reproduce the depth with a 23.6% eclipse. The reported TESScut offset is 46.20 arcsec (about 2.20 pixels) at 5.13\u03c3. S69 alone clears both thresholds at 26.80 arcsec (about 1.28 pixels) and 3.68\u03c3. S70 contributes no meaningful localization at 0.06\u03c3. The neighbour position angle and aggregate centroid weighting are unavailable, so I cannot verify alignment with that neighbour. Gaia RUWE and NSS were not queried."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The catalog prior and S69\u201370 recovery both use TESS-SPOC. The QLP FIPHOT-to-TGLC transition does not apply."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "The signal was recovered. Reported injection completeness is 90%, but the evidence does not document how the injections sampled the 8.798 hr timing uncertainty and actual sector gaps."
+  }
+ },
+ "primary_kill_reason": "I reject TIC 1040 as the transit host because the S69 difference image independently localizes the dimming away from the target above both centroid thresholds, and a nearby Gaia source can account for the depth. The V shape supports an eclipsing blend, with the host and eclipse mechanism still unconfirmed.",
+ "unruled_out_scenarios": [
+  "A grazing eclipsing binary at P or a binary with similar-depth eclipses at 2P.",
+  "A P/2 alias if additional transits occur at the untested intervening phases.",
+  "A planet transiting an offset source or an eclipsing blend from a different source.",
+  "An on-target transit if the S69 difference-image centroid is biased."
+ ],
+ "recommended_action": "REJECT_FP"
+}

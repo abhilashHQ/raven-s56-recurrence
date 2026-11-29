@@ -1,0 +1,41 @@
+{
+ "tic_id": 1010,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.93,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "I agree that the signal recurred, but all four covered epochs (\u22122, 0, 44, 46) fall on the same 16.420126 d ephemeris. The reported odd/even statistic of 0\u03c3 comes from zero odd events and cannot test alternating eclipses. The 4.1050315 d alias also remains open because coverage and depth limits at the intervening half-period epochs are unreported. The V-shape \u0394\u03c7\u00b2 of 3.41 has no supplied decision threshold, and the secondary search yielded no significant detection (FAP 0.975)."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "The closest transit was 0.961 d from a momentum dump and 0.604 d from a gap or sector edge. Both exceed the 0.25 d window, and FAP_invert = 0.004 passes the 0.01 threshold. Perigee and apogee contact times were unavailable, so I could not check those coincidences directly."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The pooled S56+ depth differs from the S1\u201355 prior by 0.74\u03c3. The Sector 60 and 74 depths differ by 364.9 ppm, or 0.83\u03c3 using the quoted white-noise errors in quadrature. Neither comparison reaches 2.5\u03c3."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The Gaia DR3 query returned zero neighbours within 63\u2033, so no catalogued source qualifies for the \u226450% eclipse-depth test. The aggregate TESScut offset is 2.08\u2033, about 0.10 TESS pixels, at 0.88\u03c3. Both values are below the displacement thresholds. The aggregate uses one sector despite two sector estimates being listed, and neither listed estimate crosses the thresholds. RUWE and NSS were unqueried, and unresolved blends remain possible."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The prior and follow-up both used TESS-SPOC. The QLP Sector 94 FIPHOT-to-TGLC transition does not apply to this comparison."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, and Agent 1 made no calibrated-kill claim. The reported 100% injection completeness at the prior depth does not establish coverage of the alias-discriminating epochs."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A 16.420126 d eclipsing binary with only one eclipse parity sampled.",
+  "A 4.1050315 d signal if the intervening events fell in gaps or lacked useful depth sensitivity.",
+  "A grazing or on-target eclipsing binary with an undetectable secondary.",
+  "An unresolved background eclipsing binary or bound eclipsing companion within the centroid uncertainty.",
+  "A spacecraft orbital-contact systematic, pending direct timing checks."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

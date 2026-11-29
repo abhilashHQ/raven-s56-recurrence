@@ -1,0 +1,99 @@
+{
+ "tic_id": 1099,
+ "raven_id": null,
+ "discovery": {
+  "pipeline": "TESS-SPOC S1-55 (catalog prior)",
+  "period_d": 4.839172,
+  "t0_btjd": 2461.3414,
+  "duration_hr": 2.438,
+  "depth_ppm": 484.2,
+  "rstar_rsun": 1.731
+ },
+ "deterministic_verdict": "KILLED",
+ "out_of_sample": {
+  "sectors": [
+   70
+  ],
+  "pipeline": "TESS-SPOC",
+  "n_points": 8473
+ },
+ "gate1": {
+  "passed": false,
+  "thresholds": {
+   "snr_red_min": 5.0,
+   "fap_max": 0.01,
+   "depth_ratio_bounds": [
+    0.35,
+    2.5
+   ],
+   "window_n_sigma": 6.0,
+   "kill_completeness_min": 0.9
+  },
+  "best_period_d": 4.85388,
+  "best_t_ref_btjd": 3223.39,
+  "sigma_t_ref_hr": 20.784,
+  "depth_ppm": 210.2,
+  "depth_err_ppm": 50.2,
+  "depth_ratio_to_prior": 0.434,
+  "depth_zscore_vs_prior": -2.51,
+  "snr_white": 4.4,
+  "snr_red": 4.19,
+  "red_noise_beta": 1.049,
+  "fap_shift": 0.1437,
+  "fap_invert": 0.1155,
+  "fap_combined": 0.1437,
+  "n_transits_covered": 4,
+  "n_in_transit_pts": 175,
+  "per_target_injection_completeness_at_prior_depth": 0.95
+ },
+ "per_transit": [
+  {
+   "epoch": -3,
+   "t_mid_btjd": 3208.8284,
+   "n_in": 43,
+   "n_oot": 127,
+   "depth_ppm": 621.2,
+   "depth_err_ppm": 84.0,
+   "nearest_momentum_dump_d": 0.47,
+   "nearest_gap_or_sector_edge_d": 0.19
+  },
+  {
+   "epoch": -2,
+   "t_mid_btjd": 3213.6823,
+   "n_in": 44,
+   "n_oot": 153,
+   "depth_ppm": 233.6,
+   "depth_err_ppm": 82.6,
+   "nearest_momentum_dump_d": 1.079,
+   "nearest_gap_or_sector_edge_d": 3.741
+  },
+  {
+   "epoch": 0,
+   "t_mid_btjd": 3223.39,
+   "n_in": 44,
+   "n_oot": 153,
+   "depth_ppm": -11.6,
+   "depth_err_ppm": 84.5,
+   "nearest_momentum_dump_d": 2.043,
+   "nearest_gap_or_sector_edge_d": 1.821
+  },
+  {
+   "epoch": 1,
+   "t_mid_btjd": 3228.2439,
+   "n_in": 44,
+   "n_oot": 154,
+   "depth_ppm": 17.7,
+   "depth_err_ppm": 84.5,
+   "nearest_momentum_dump_d": 0.583,
+   "nearest_gap_or_sector_edge_d": 4.584
+  }
+ ],
+ "per_sector_depth": [
+  {
+   "sector": 70,
+   "depth_ppm": 213.4,
+   "depth_err_white_ppm": 43.6,
+   "n_in": 175
+  }
+ ]
+}

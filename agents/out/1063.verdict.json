@@ -1,0 +1,40 @@
+{
+ "tic_id": 1063,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.95,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The odd/even difference is 0.41\u03c3, with 32 odd and 33 even events. The listed gaps omit epochs of both parities. A 2P binary with nearly equal eclipses remains possible. The V-shaped profile (ingress fraction 0.775, \u0394\u03c7\u00b2 28.2) also permits a grazing binary. A feature at phase 0.502 has SNR 6.84 and empirical FAP 0.0299. Its depth and a direct P/2 fit are unavailable."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Nine listed windows fall within 0.25 d of a momentum dump and three fall within 0.25 d of a gap or sector edge. Epoch 21 shows a brightening (fitted depth \u22126661 \u00b1 1350 ppm) 0.001 d from a dump and 0.087 d from a gap or edge. FAP_invert is 0.004, below the 0.01 cutoff. Perigee and apogee contact times and a refit excluding flagged windows are unavailable."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The pooled recovery differs from the S1\u201355 prior by 0.96\u03c3. Depth declines across the five sampled sectors. S61 (7144 \u00b1 608 ppm) and S64 (4381 \u00b1 333 ppm) differ by 4.0\u03c3 using the quoted independent white-noise errors. Sector-level correlated-noise uncertainties and a refit excluding flagged windows are unavailable."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "At least one of the 16 Gaia neighbours within 63 arcsec could reproduce the depth with a 1.01% eclipse. That neighbour is 17.47 arcsec away. Four usable difference images localize the pooled signal near the target (0.017 px, 0.19\u03c3), and none meets the 0.20 px and 3.5\u03c3 displacement thresholds. This disfavors the identified neighbour. S68 has no usable centroid, and RUWE and Gaia NSS were unqueried."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Discovery and recovery both used TESS-SPOC. The Sector 94 QLP transition does not apply. Sector-dependent dilution within TESS-SPOC remains possible."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "The signal was recovered at red-noise SNR 19.68. The reported 95% injection completeness is ancillary to this detection."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An on-target grazing eclipsing binary or a 2P binary with nearly equal eclipses.",
+  "A P/2 signal if the phase-0.502 feature proves to be a comparable eclipse.",
+  "An unresolved bound companion or blended eclipsing binary.",
+  "Sector-dependent dilution or spacecraft artifacts biasing the recovered depths or the phase-0.502 feature."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

@@ -1,0 +1,41 @@
+{
+ "tic_id": 1006,
+ "final_verdict": "UNCONSTRAINED",
+ "confidence": 0.98,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The four fitted windows show no clear odd/even depth difference. Transit shape and secondary eclipses were unevaluated. No P/2 or 2P refit or coverage check at the alias phases was supplied, so missing alternating events cannot be assessed."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "One fitted window lies 0.009 d from a momentum dump. The other three are more than 0.25 d from a dump, and all four are more than 0.25 d from the nearest reported gap or sector edge. Perigee and apogee contact times are unavailable. FAP_invert is elevated at 0.8526 and FAP_shift is 0.9601, consistent with an insignificant fit."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The combined fit is 264.8 \u00b1 101.4 ppm, 4.41\u03c3 below the 2621.1 ppm catalog prior. The Sector 58 and 85 fits differ by 104.2 ppm, about 0.57\u03c3 using their quoted white-noise errors in quadrature. The fit has red-noise SNR 2.61, so the depth discrepancy alone cannot establish that a recurring transit became shallower."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "No Gaia DR3 neighbor separations or flux ratios are supplied, so I cannot test whether a source within 63 arcsec could mimic the transit with an eclipse of 50% or less. Target RUWE, Gaia NSS flags, and TPF centroid measurements are unavailable, leaving the 0.20 px and 3.5\u03c3 centroid thresholds unevaluated."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The discovery prior and both follow-up sectors used TESS-SPOC. The QLP Sector 94 transition is irrelevant to these observations. Sector-specific aperture and detrending effects remain untested."
+  },
+  "completeness_null_integrity": {
+   "status": "CONCERN",
+   "evidence": "Reported per-target completeness is 1.0 at the prior depth. The evidence gives a timing uncertainty of 25.591 hr, a configured 6\u03c3 search window, and four covered windows, but omits how injected epochs sampled that uncertainty and how injections falling in real cadence gaps entered the recovery fraction. Completeness of at least 90% after accounting for both effects cannot be verified."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A planet at the catalog depth whose transits fell partly or entirely in cadence gaps after ephemeris drift or transit-timing variations.",
+  "A shallower recurring planetary transit below the sensitivity of the sampled data.",
+  "A signal at P/2 or 2P, including an eclipsing binary with weak odd/even contrast.",
+  "A blended eclipsing neighbor or unresolved companion.",
+  "Instrumental noise contributing to the weak follow-up fit."
+ ],
+ "recommended_action": "LOG_UNCONSTRAINED"
+}

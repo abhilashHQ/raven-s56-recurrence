@@ -1,0 +1,40 @@
+{
+ "tic_id": 1071,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.96,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Both recovered events are odd epochs and are separated by 12.8878 d, consistent with 2P. With zero even events, the reported 0.0\u03c3 odd/even difference is uninformative. Coverage at the intervening P epoch and the additional P/2 epochs is unverified. The ingress fraction of 0.350 and V-versus-U statistic of 0.511 leave the shape inconclusive."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Both events are more than 0.25 d from the nearest reported momentum dump and gap or sector edge. FAP_invert is 0.004, below the 0.01 threshold. Perigee and apogee contact times are unavailable, leaving those coincidences unchecked."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The Sector 67 fitted depth of 1236.7 \u00b1 146.8 ppm differs from the S1\u201355 prior by 0.47\u03c3, below the 2.5\u03c3 threshold. Only one S56+ sector was analyzed, so depth drift within S56+ remains untested."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "At least one Gaia DR3 neighbour within 63 arcsec could mimic the signal with a 5.34% eclipse. The difference-image centroid is displaced by 19.88 arcsec (about 0.95 TESS pixel) at 4.43\u03c3, exceeding both thresholds. Neighbour position angles are unavailable, so source association remains unresolved and the reported clearance cannot be verified. Gaia RUWE and NSS were unqueried."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the S1\u201355 prior and Sector 67 recurrence use TESS-SPOC photometry. The Sector 94 QLP transition does not apply."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The reported 95% injection completeness is therefore outside the calibrated-kill test, and the supplied evidence does not establish how injections handled timing drift and real-sector gaps."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A Gaia-resolved neighbour hosts the eclipses.",
+  "An unresolved companion hosts the eclipses.",
+  "The true period is 2P or P/2 because coverage at the distinguishing epochs is unverified.",
+  "An orbit-contact systematic affects one or both recovered events."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

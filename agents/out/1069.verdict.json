@@ -1,0 +1,40 @@
+{
+ "tic_id": 1069,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.97,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Six odd and six even events give a 0.22\u03c3 depth difference, leaving a 2P binary with nearly equal eclipses viable. The secondary FAP is 0.647. The supplied shape statistic lacks a decision threshold, and coverage and depths at the intervening P/2 phases are unavailable."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epoch \u2212102 lies 0.222 d from a gap or sector edge. The closest listed momentum dump is 0.256 d away, and FAP_invert is 0.004 against a 0.01 cutoff. The supplied distances do not identify orbit perigee or apogee contacts, so those coincidences remain unchecked."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The combined S56+ depth differs from the catalog prior by 0.45\u03c3. Sector 78 is shallower than sectors 58 and 85 by 2.63\u03c3 and 2.51\u03c3, respectively, using the quoted white-noise errors. The significance after accounting for sector-level correlated noise is unknown."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "A Gaia neighbour 26.61 arcsec away could reproduce the signal with a 37.7% eclipse. The combined centroid offset is 0.89 arcsec at 0.49\u03c3, but sector 78 gives 15.42 arcsec (about 0.73 pixels) at 9.9\u03c3, exceeding both cutoffs. The neighbour's position angle is unavailable, so alignment is unverified. Sector 85 has negligible localization precision. I would review the sector 78 difference image against Gaia positions before clearing the neighbour. RUWE and Gaia NSS were unqueried."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the catalog prior and the recovery use TESS-SPOC. The QLP Sector 94 transition and a TGLC mismatch are inapplicable."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal at red-noise SNR 33.69 and combined FAP 0.004. The reported 100% completeness at the prior depth is ancillary to this detection."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An eclipsing Gaia neighbour, pending a directional match to the sector 78 centroid.",
+  "A sector-dependent centroid systematic or aperture dilution.",
+  "An unresolved eclipsing blend or bound companion.",
+  "A 2P binary with nearly equal eclipses, or a P/2 signal with unverified intervening events."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

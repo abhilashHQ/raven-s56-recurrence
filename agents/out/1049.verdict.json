@@ -1,0 +1,41 @@
+{
+ "tic_id": 1049,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.93,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Both parities contain recovered events, with a 0.44\u03c3 odd/even difference. The secondary feature has FAP 0.529. The ingress fraction is 0.152, and the V-shape statistic lacks a documented interpretation. A 5.987536 d binary with nearly equal eclipses could pass these tests. Coverage and photometry at the intervening phases were unreported, leaving the 1.496884 d alias untested."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "The closest transit midpoint was 0.252 d from a momentum dump and 0.505 d from a gap or sector edge. No reported midpoint crosses the \u00b10.25 d threshold, though the 4.792 hr transit window can overlap the dump's proximity window. Perigee and apogee contact timings are absent. FAP_invert is 0.004 against a 0.01 cutoff."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The reported discovery-to-recovery difference is 1.71\u03c3 in magnitude, below the 2.5\u03c3 threshold. Only Sector 92 is available for recovery, so sector-to-sector drift is untested. Two odd epochs differ by 1639.6 ppm, about 8.2\u03c3 using the quoted errors as independent. Correlated noise could change that significance, and the cause of the scatter remains open."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The Gaia DR3 query returned zero neighbours within 63 arcsec, so no catalogued neighbour met the \u226450% eclipse criterion. RUWE and NSS were unqueried. The difference image had peak SNR 124.38, but the centroid offset and its uncertainty are null. The \u22650.20 px and \u22653.5\u03c3 criteria therefore cannot be evaluated, and the dimming source remains unlocalized."
+  },
+  "pipeline_mismatch": {
+   "status": "CONCERN",
+   "evidence": "Sector 92 QLP predates the Sector 94 transition. The QLP recovery depth is 65.4% of the TESS-SPOC prior. Aperture dilution or detrending could account for some or all of the shift. The evidence includes no same-sector cross-pipeline comparison or aperture dilution estimate."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Sector 92 recovered the signal at red-noise SNR 20.34 and combined FAP 0.004. The reported 100% injection completeness at the prior depth was unnecessary for this disposition."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A planet on the target with depth measurements affected by detrending, dilution, or correlated noise.",
+  "A nearly equal-eclipse binary at twice the recovered period, or another eclipsing configuration that evades the secondary test.",
+  "A half-period alias with intervening events outside usable coverage or below detection sensitivity.",
+  "An unresolved or uncatalogued eclipsing blend, including a close bound companion.",
+  "Sector 92 systematics affecting individual transit depths."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

@@ -1,0 +1,39 @@
+{
+ "tic_id": 1009,
+ "final_verdict": "REJECT_FP_EB",
+ "confidence": 0.97,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The 28% odd/even depth difference is 2.42\u03c3, and the V-shaped fit has an ingress fraction of 0.77 and \u0394\u03c7\u00b2 of 28.6. Both parities show dips, so there is no persistent pattern of missing alternating events. The 7.368290 d eclipsing-binary alias remains plausible, and the supplied tests give no direct check for intervening eclipses at P/2."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epochs \u22125, 97, and 99 are within 0.25 d of momentum dumps at 0.139, 0.077, and 0.244 d, respectively. Epoch 99 is also 0.089 d from a gap or sector edge. FAP_invert is 0.004, below the 0.01 threshold. Twenty-three covered events clear the supplied dump and gap or edge cuts. Perigee and apogee contact times are unavailable."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The combined S56+ depth is 0.97\u03c3 below the S1\u201355 catalog prior. The largest sector contrast is S59 versus S79 at 2061.8 \u00b1 149.0 versus 1571.9 \u00b1 141.4 ppm, a marginal 2.38\u03c3 difference using the reported white-noise errors."
+  },
+  "neighbour_neb_contamination": {
+   "status": "KILL",
+   "evidence": "One of eight Gaia neighbours within 63 arcsec needs a 29.6% eclipse to mimic the signal. The TESScut difference-image centroid is 13.51 arcsec off target, about 0.64 pixel at 6.92\u03c3. S58 and S79 independently point southwest. The viable neighbour is 9.98 arcsec away, and its bearing is unavailable, so the source match is unverified. Gaia RUWE and NSS were unqueried."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the S1\u201355 catalog prior and S56+ recurrence use TESS-SPOC. The QLP Sector 94 transition and a TGLC mismatch are inapplicable. Sector-dependent dilution within TESS-SPOC remains possible."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "The signal was recovered at red-noise SNR 20.85. Reported injection completeness is 100% at the prior depth, and no calibrated null is claimed."
+  }
+ },
+ "primary_kill_reason": "The 6.92\u03c3 off-target centroid is reproduced in S58 and S79, and Gaia photometry admits a nearby eclipsing blend. I reject the signal as a candidate around TIC 1009. The exact source and its binary nature remain unconfirmed.",
+ "unruled_out_scenarios": [
+  "A nearby eclipsing binary, potentially at 7.368290 d, produces the diluted dips.",
+  "A planet transits an off-target star that contributes flux to the aperture.",
+  "Spacecraft events bias the depths of individual transits, especially epoch 99."
+ ],
+ "recommended_action": "REJECT_FP"
+}

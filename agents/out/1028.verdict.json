@@ -1,0 +1,39 @@
+{
+ "tic_id": 1028,
+ "final_verdict": "REJECT_FP_EB",
+ "confidence": 0.92,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Odd and even depths differ by 1.07\u03c3 across four events of each parity. Unlisted epochs \u22122 and +1 span both parities, so they do not establish an alternating pattern. The grazing V shape (ingress fraction 0.77, \u0394\u03c7\u00b2 53.7) and phase-0.50006 secondary favor an EB. An equal-depth 2P binary remains possible, and testing P/2 requires the secondary depth or a direct alternate-period fit."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "All listed events fall outside the \u00b10.25 d window for momentum dumps and gaps or sector edges. The minimum distances are 0.273 d and 0.876 d, respectively. FAP_invert is 0.004, below the 0.01 gate threshold. Explicit perigee and apogee contact times are absent."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The recovered depth of 20,110 \u00b1 783 ppm is 68.5% of the 29,371 ppm prior depth. The reported difference is \u22121.56\u03c3, within the 2.5\u03c3 threshold. Sector 61 is the only follow-up sector, so cross-sector drift remains untested."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "A Gaia neighbour at 12.99 arcsec could reproduce the signal with a 23.6% eclipse. The difference-image centroid lies 0.63 arcsec (about 0.03 px) from the target at 0.34\u03c3, below both shift thresholds and strongly disfavoring that neighbour. RUWE and NSS are unqueried. The centroid uses 10 events versus eight in Gate 1, and the dossier does not reconcile the counts."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the catalog prior and Sector 61 photometry use TESS-SPOC. QLP, TGLC, and the Sector 94 transition are inapplicable. Sector-specific aperture dilution remains unquantified."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal at red-noise SNR 25.69. The reported 100% injection completeness applies at the prior depth. There is no non-detection or calibrated-kill claim to audit."
+  }
+ },
+ "primary_kill_reason": "The phase-0.50006 secondary (SNR 7.03, empirical FAP 0.0083) and strongly V-shaped primary jointly favor an eclipsing binary and support Gate 2's rejection. The secondary depth and companion mass remain unconstrained.",
+ "unruled_out_scenarios": [
+  "A grazing on-target eclipsing binary at P or a near-equal-depth binary at 2P.",
+  "An unresolved eclipsing blend, including a close bound companion.",
+  "A grazing giant planet if the phase-half feature is noise or a planetary occultation. The supplied evidence lacks the secondary depth needed to test the occultation interpretation."
+ ],
+ "recommended_action": "REJECT_FP"
+}

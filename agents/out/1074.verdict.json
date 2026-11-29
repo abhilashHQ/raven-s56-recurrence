@@ -1,0 +1,40 @@
+{
+ "tic_id": 1074,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.95,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The odd/even difference is 1.40 sigma across 16 odd and 15 even events. The shape statistic (\u0394\u03c7\u00b2 = 0.21) and secondary-search FAP (0.687) give little support for an eclipsing binary. A 2P binary with nearly equal eclipse depths remains viable. The evidence gives no coverage or depth test at the intervening P/2 phases."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epochs \u221210, \u22125, and 27 fall 0.205, 0.045, and 0.001 d from momentum dumps. Epoch 24 falls 0.117 d from a gap or sector edge. The dossier omitted epochs \u221210 and \u22125. FAP_invert is 0.004, below the 0.01 cutoff. Perigee and apogee contact times and a recovery test excluding all four flagged epochs are absent."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The pooled depth is 642.2 \u00b1 37.5 ppm versus the 665.8 ppm prior, with a reported difference of \u22120.17 sigma. Sectors 76 and 83 differ by 411 ppm, about 2.61 sigma using the quoted white-noise errors in quadrature. This unadjusted pairwise difference does not establish sector-dependent dilution."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "At least one of four Gaia neighbours within 63 arcsec can reproduce the signal with a 4.45% eclipse. The aggregate centroid offset exceeds both thresholds at 8.68 arcsec (about 0.41 pixel) and 3.76 sigma. Sectors 76 and 79 show northwest offsets of about 54 and 49 arcsec. The evidence supplies no Gaia neighbour position angles for a directional match. I would keep the nearby eclipsing-binary scenario open despite Gate 2's clearance flag. Gaia RUWE and NSS were not queried."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both photometric data sets use TESS-SPOC. The QLP Sector 94 transition and a cross-pipeline TGLC comparison do not apply."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "The signal was recovered at a red-noise-adjusted SNR of 17.1. Gate 1 reports 100% injection completeness at the prior depth. The calibrated-kill completeness requirement applies to non-detections."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A Gaia-resolved nearby eclipsing binary with sufficient flux to mimic the transit.",
+  "An unresolved blended eclipsing binary or a stellar companion eclipsing the target.",
+  "A 2P eclipsing binary with nearly equal eclipse depths, or a P/2 alias with untested intervening phases.",
+  "Spacecraft systematics biasing individual transit depths or difference-image localization."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

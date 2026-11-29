@@ -1,0 +1,40 @@
+{
+ "tic_id": 1045,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.92,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Gate 2 reports a 1.40 sigma odd/even difference across eight transits of each parity and no significant secondary. Epochs -1 and 0 are two consecutive omissions, with no coverage mask to explain them. The ingress fraction is 0.340 and the sign convention for v_dchi2 = 88.04 is unspecified. Direct P/2 and 2P fits and eclipse limits are missing, so a 2P binary with similar eclipse depths remains viable."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Five of 16 transit midpoints are within 0.25 d of a momentum dump (epochs -9, -8, -5, 4, and 5). Epoch -2 is 0.240 d from a feature recorded as either a gap or a sector edge. Perigee and apogee contact times and a recovery test masking the flagged events are unavailable. FAP_invert is 0.004, below the 0.01 threshold."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The S69 depth is 21,036 ppm versus the 26,060 ppm catalog prior, a 19.3% decrease with a reported z-score of -0.96. Only S69 is available, so cross-sector drift cannot be tested. Within S69, epochs 3 and 6 differ by 2,553 ppm, or 5.34 sigma assuming independent quoted errors. Both midpoints are outside the recorded dump and gap-or-edge windows. The depth scatter warrants a check for correlated errors, detrending effects, or real variability."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The two catalogued Gaia neighbours within 63 arcsec require a minimum eclipse fraction of 5.55, beyond complete extinction. The centroid offset is 1.89 arcsec (about 0.09 TESS pixel) at 1.09 sigma using the effective uncertainty. Both values fall below the rejection thresholds. Gaia RUWE and NSS were unqueried, and unresolved blends remain possible."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both epochs used TESS-SPOC. The QLP/TGLC and Sector 94 transitions are inapplicable. The supplied evidence does not compare sector-specific apertures or detrending."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "S69 recovered the signal at red-noise-adjusted SNR 166.94 and combined FAP 0.004. The reported injection completeness of 1.0 is at the prior depth. There is no non-detection or calibrated-kill claim to audit."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An on-target eclipsing binary with similar primary and secondary depths at 2P.",
+  "A P/2 alias given the missing intermediate-phase coverage and eclipse limits.",
+  "An eclipsing unresolved bound companion or background source.",
+  "A real planet with transit depths affected by dilution, detrending, or correlated noise."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

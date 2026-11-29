@@ -1,0 +1,40 @@
+{
+ "tic_id": 1031,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.92,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The odd/even difference is 1.00\u03c3 with two events per parity, leaving a 2P binary with nearly equal eclipses viable. A feature at phase 0.4984 (SNR 4.26, FAP 0.00995) warrants a secondary-eclipse check at P and a coverage check at P/2. The dossier gives no coverage for the half-period events or for the omitted epoch 0. The ingress fraction of 0.810 and v_dchi2 of 7.08 have no supplied morphology decision rule."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epoch \u22122 falls 0.082 d from a momentum dump. The other three events lie outside the \u00b10.25 d dump window, and all four lie at least 0.355 d from a gap or sector edge. FAP_invert is 0.004, below the 0.01 Gate 1 limit. Perigee and apogee contact times and a fit excluding epoch \u22122 are unavailable."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The recovered depth is 6226.9 \u00b1 577.0 ppm, 1.22\u03c3 below the discovery prior and within the 2.5\u03c3 limit. Sector 69 is the only out-of-sample sector, so post-S55 sector-to-sector drift cannot be tested."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The smallest required eclipse among the four Gaia neighbours within 63 arcsec is 407%, above the 50% cutoff. Target RUWE and NSS are unqueried. The difference image yielded no usable centroid, so the 0.20 px and 3.5\u03c3 offset criteria cannot be evaluated and an unresolved blend remains viable."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both data sets used TESS-SPOC. The QLP Sector 94 transition and cross-pipeline dilution or detrending differences do not apply."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The reported 100% injection completeness at the prior depth is therefore irrelevant to a calibrated-kill decision."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "Eclipsing binary at P with a secondary near phase 0.5",
+  "Nearly equal-depth eclipsing binary at 2P or a P/2 alias with unverified half-period coverage",
+  "Unresolved eclipsing companion or background blend",
+  "Momentum-dump contamination of epoch \u22122 or an untested coincidence with an orbital contact"
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

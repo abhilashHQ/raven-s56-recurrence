@@ -1,0 +1,40 @@
+{
+ "tic_id": 1051,
+ "final_verdict": "UNCONSTRAINED",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Inverse-variance weighting gives odd and even depths of approximately 3693 \u00b1 388 ppm and 3826 \u00b1 334 ppm, a 0.26\u03c3 difference assuming independent errors. Both parities show dips. Epoch +1 is absent from the supplied transit list. An EB with similar eclipses at 2P remains possible. Transit shape and coverage at the intervening P/2 phases are unreported."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epoch +2 falls 0.085 d from a momentum dump and 0.083 d from a gap or sector edge, both inside the 0.25 d window. The other six events clear the reported proximity checks. FAP_invert is 0.012 and FAP_shift is 0.0479, both above the 0.01 ceiling. Perigee and apogee contact times and a refit excluding epoch +2 are unavailable."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The Gate 1 depth is 0.763 times the S1\u201355 catalog prior, with a reported offset of \u22121.13\u03c3, below the 2.5\u03c3 threshold. Sector 60 is the only S56+ sector, so depth drift across sectors is untested."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "No Gaia DR3 neighbour inventory or aperture flux fractions are supplied to test whether a neighbour within 63 arcsec could mimic the dip with an eclipse of 50% or less. Target RUWE, Gaia NSS flags, and TPF centroid shifts are unavailable, so the 0.20 px and 3.5\u03c3 centroid criteria cannot be evaluated."
+  },
+  "pipeline_mismatch": {
+   "status": "CONCERN",
+   "evidence": "Sector 60 uses QLP and the S1\u201355 catalog prior uses TESS-SPOC. The Sector 94 transition is outside the supplied coverage. Aperture dilution or detrending could contribute to the depth difference or reduce recovery sensitivity. No matched extraction or detrending comparison is supplied."
+  },
+  "completeness_null_integrity": {
+   "status": "CONCERN",
+   "evidence": "Reported per-target completeness at 4800 ppm is 0%, below the 90% calibrated-kill minimum. The 0.054 hr fitted reference-epoch uncertainty does not establish the propagated discovery timing uncertainty. Injection details are unavailable to verify treatment of timing drift and actual sector gaps."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A real planetary transit that fails the empirical recurrence gate in Sector 60.",
+  "A noise or spacecraft-systematics signal, including possible influence from the event near the momentum dump and gap.",
+  "An eclipsing binary with comparable primary and secondary depths at 2P, or an unresolved P/2 alias.",
+  "A blended eclipsing neighbour within 63 arcsec or an unresolved bound companion."
+ ],
+ "recommended_action": "LOG_UNCONSTRAINED"
+}

@@ -1,0 +1,40 @@
+{
+ "tic_id": 1002,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.87,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "All five covered events recur at P. The odd/even difference is 0.42 sigma and the secondary-search FAP is 0.248. A 2P eclipsing binary with nearly equal eclipse depths remains possible. The evidence omits a search for interleaved P/2 events and gives v_dchi2 = 45.24 without a sign convention. I would review the folded light curves and shape fits before promotion."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "The closest events were 0.382 d from a momentum dump and 3.289 d from a gap or sector edge, both outside the 0.25 d window. FAP_invert was 0.004, below the 0.01 cutoff. Perigee and apogee contact times are absent, leaving that proximity check open."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The recovered depth is 0.819 times the discovery depth, with a reported difference of -0.9 sigma. Sector 64 is the only S56+ sector, so depth drift across later sectors cannot be assessed."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The most viable queried Gaia DR3 neighbour within 63 arcsec would require a 337.7% eclipse under the supplied dilution model, above the 50% mimic threshold. The centroid offset is 2.42 arcsec, approximately 0.115 TESS pixels, at 1.37 sigma using the effective uncertainty. It falls below both rejection thresholds. Target RUWE and Gaia NSS were unqueried."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both photometric datasets used TESS-SPOC. The QLP Sector 94 extraction change and a TGLC photometry mismatch are inapplicable."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Sector 64 recovered five events at red-noise SNR 108.27. The reported injection completeness is 1.0 at the prior depth. The dossier makes no calibrated null claim."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A 2P eclipsing binary with nearly equal primary and secondary eclipse depths.",
+  "A P/2 signal with interleaved events that were unexamined or fell in gaps.",
+  "An unresolved eclipsing blend or a grazing stellar eclipse on the target.",
+  "Spacecraft systematics associated with unverified perigee or apogee contacts."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

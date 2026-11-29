@@ -1,0 +1,119 @@
+{
+ "tic_id": 1015,
+ "raven_id": null,
+ "discovery": {
+  "pipeline": "TESS-SPOC S1-55 (catalog prior)",
+  "period_d": 10.180213,
+  "t0_btjd": 1506.1068,
+  "duration_hr": 3.999,
+  "depth_ppm": 10281.9,
+  "rstar_rsun": 1.037
+ },
+ "deterministic_verdict": "RECOVERED",
+ "out_of_sample": {
+  "sectors": [
+   61
+  ],
+  "pipeline": "TESS-SPOC",
+  "n_points": 9333
+ },
+ "gate1": {
+  "passed": true,
+  "thresholds": {
+   "snr_red_min": 5.0,
+   "fap_max": 0.01,
+   "depth_ratio_bounds": [
+    0.35,
+    2.5
+   ],
+   "window_n_sigma": 6.0,
+   "kill_completeness_min": 0.9
+  },
+  "best_period_d": 10.180262,
+  "best_t_ref_btjd": 2972.065,
+  "sigma_t_ref_hr": 0.03,
+  "depth_ppm": 8104.2,
+  "depth_err_ppm": 106.0,
+  "depth_ratio_to_prior": 0.788,
+  "depth_zscore_vs_prior": -1.06,
+  "snr_white": 76.49,
+  "snr_red": 76.49,
+  "red_noise_beta": 1.0,
+  "fap_shift": 0.002,
+  "fap_invert": 0.004,
+  "fap_combined": 0.004,
+  "n_transits_covered": 2,
+  "n_in_transit_pts": 86,
+  "per_target_injection_completeness_at_prior_depth": 1.0
+ },
+ "per_transit": [
+  {
+   "epoch": 0,
+   "t_mid_btjd": 2972.065,
+   "n_in": 72,
+   "n_oot": 252,
+   "depth_ppm": 8594.7,
+   "depth_err_ppm": 103.6,
+   "nearest_momentum_dump_d": 2.513,
+   "nearest_gap_or_sector_edge_d": 2.957
+  },
+  {
+   "epoch": 1,
+   "t_mid_btjd": 2982.2453,
+   "n_in": 14,
+   "n_oot": 201,
+   "depth_ppm": 5796.1,
+   "depth_err_ppm": 236.2,
+   "nearest_momentum_dump_d": 0.161,
+   "nearest_gap_or_sector_edge_d": 5.457
+  }
+ ],
+ "per_sector_depth": [
+  {
+   "sector": 61,
+   "depth_ppm": 8075.1,
+   "depth_err_white_ppm": 101.5,
+   "n_in": 86
+  }
+ ],
+ "gate2": {
+  "gate2": "PASS_PLANET_CANDIDATE",
+  "oe_sigma": 0.0,
+  "oe_frac": 0.0,
+  "n_odd": 0.0,
+  "n_even": 1.0,
+  "sec_snr": 1.9746028263763733,
+  "sec_fap": 0.9173553719008264,
+  "sec_phase": 0.6010207030989309,
+  "ingress_frac": 0.4310905958987829,
+  "v_dchi2": 49.82137441415318,
+  "rp_rjup": 1.0398320016183076,
+  "beta_gate2": 1.0,
+  "concerns": null,
+  "gaia_target_g": 10.6623926,
+  "n_neighbours": 4.0,
+  "neb_min_req_depth": 0.6015693913689554,
+  "neb_worst_sep": 35.922354938962734,
+  "neb_worst_dmag": 3.269494999999999,
+  "n_cutouts": 1.0,
+  "cen_snr": 25.108066968505515,
+  "cen_nsec": 1.0,
+  "cen_d_arcsec": 3.243418517280975,
+  "cen_z": 1.7736516564742122,
+  "cen_sigma_eff": 1.8286671486150037,
+  "cen_kill_by": null,
+  "notes": "neb_min_req_depth = smallest eclipse depth any Gaia DR3 neighbour within 63\" would need (<=0.50 means it could mimic the signal). cen_* = TESScut difference-image centroid offset of the dimming source from the target (arcsec), z = offset/sigma_eff. RUWE and Gaia NSS flags were not queried. TRICERATOPS was not run.",
+  "per_sector_centroid": [
+   {
+    "sector": 61,
+    "n_transits_used": 1,
+    "peak_snr": 25.67,
+    "offset_e_n_arcsec": [
+     -3.18,
+     0.2
+    ],
+    "sigma_arcsec": 0.66
+   }
+  ]
+ }
+}

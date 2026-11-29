@@ -1,0 +1,41 @@
+{
+ "tic_id": 1027,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.97,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Nine odd and nine even transits were covered. The depth difference is 0.16\u03c3, and the reported V-shape \u0394\u03c7\u00b2 of 0.73 provides little discrimination. Epoch \u22125 is absent from the covered list, with no pattern of alternating absences. An equal-depth binary at 2P remains possible, and the evidence lacks a coverage and depth test at the intervening P/2 phases."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Three of 18 events fall within 0.25 d of a momentum dump, at 0.228, 0.073, and 0.151 d. The other 15 have an unweighted mean depth of about 373 ppm, close to the 368.4 ppm joint fit. A masked refit is unavailable. FAP_invert is 0.004, below the 0.01 threshold. The closest reported gap or sector edge is 1.395 d away. Perigee and apogee contact times were not supplied."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The recovered depth of 368.4 \u00b1 19.2 ppm differs from the 411 ppm discovery prior by the reported \u22120.5\u03c3. Sector depths of 348.4 \u00b1 24.7 ppm and 376.4 \u00b1 22.2 ppm differ by 0.84\u03c3 using the quoted white-noise errors."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "A Gaia DR3 neighbour at 35.22 arcsec can reproduce the signal with a 2.54% eclipse, below the 50% criterion. The Sector 64 centroid offset is 9.48 arcsec, about 0.45 TESS px and 3.70\u03c3 using the quoted uncertainty, exceeding both thresholds in that sector. Neighbour position angles are unavailable, Sector 63 has no measured offset, and the combined centroid is null. The offset cannot be assigned to a specific neighbour. Gaia RUWE and NSS were not queried. I agree with Agent 1 that the signal recurs and requires SG1 follow-up."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The discovery prior and the S63\u201364 recovery both used TESS-SPOC. The QLP Sector 94 transition is inapplicable."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "The signal was recovered. The reported 100% injection completeness at the prior depth is unnecessary for this verdict. The evidence does not document how timing drift and real-sector gaps were incorporated into the injections."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A nearby eclipsing binary diluted in the TESS aperture.",
+  "An unresolved bound companion hosting the eclipses.",
+  "An on-target eclipsing binary, including an equal-depth system at 2P.",
+  "A P/2 signal with untested intervening transit phases.",
+  "Spacecraft systematics affecting some measured depths, including the three events near momentum dumps."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

@@ -1,0 +1,39 @@
+{
+ "tic_id": 1061,
+ "final_verdict": "UNCONSTRAINED",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "I estimate an inverse-variance weighted odd-minus-even depth difference of 121 \u00b1 94 ppm, about 1.3 sigma assuming independent errors. All five listed P windows contain data. Transit morphology, secondary eclipses, and coverage at intervening P/2 epochs are unassessed, leaving both aliases open."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "All five fitted windows fall outside the \u00b10.25 d cut for recorded momentum dumps and gaps or sector edges. The minimum distances are 1.145 d and 3.536 d, respectively. Perigee and apogee contact times are missing. FAP_invert is 0.4622 versus the 0.01 gate threshold, so the weak fit is compatible with symmetric noise."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The Sector 98 QLP fit is 121.2 \u00b1 59.2 ppm versus the 678.7 ppm TESS-SPOC prior, a reported discrepancy of \u22123.76 sigma. The Sector 98 depth estimate using white-noise errors is 129.7 \u00b1 45.5 ppm. Only one later sector is available, so sector-to-sector drift is untested."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "A neighbour contributing at least 0.136% of the aperture flux could reproduce the 678.7 ppm discovery signal with an eclipse of 50% or less. The evidence supplies no Gaia DR3 neighbour inventory within 63 arcsec, target RUWE, NSS flags, or TPF centroid measurement to test the 0.20 px and 3.5 sigma thresholds."
+  },
+  "pipeline_mismatch": {
+   "status": "CONCERN",
+   "evidence": "QLP Sector 98 falls entirely after the Sector 94 FIPHOT-to-TGLC transition. The discovery prior uses TESS-SPOC. A pipeline-only explanation of the best-fit depth would require the QLP fit to retain about 18% of the prior depth. Matched-aperture photometry and detrending comparisons are missing, so the size of any pipeline effect is unverified."
+  },
+  "completeness_null_integrity": {
+   "status": "CONCERN",
+   "evidence": "Per-target recovery at the discovery depth is 30%, below the 90% requirement. The fitted reference time is 3.69 hr early relative to the extrapolated discovery ephemeris, comparable to the 3.461 hr transit duration. The reported 0.615 hr is the fitted reference-time uncertainty. Propagated discovery timing uncertainty and the injection treatment of real-sector gaps are unverified."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A real planet at the discovery depth missed in Sector 98 because of low recovery, ephemeris error, or pipeline attenuation.",
+  "An eclipsing binary at P/2 or 2P, or an eclipse on a nearby or unresolved bound companion.",
+  "Noise or spacecraft systematics producing the weak Sector 98 fit."
+ ],
+ "recommended_action": "LOG_UNCONSTRAINED"
+}

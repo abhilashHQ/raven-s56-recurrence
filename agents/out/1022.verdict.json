@@ -1,0 +1,40 @@
+{
+ "tic_id": 1022,
+ "final_verdict": "UNCONSTRAINED",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "All four listed windows have positive fitted depths, and the odd and even depths overlap within their quoted errors. A similar-depth eclipsing binary at 2P remains viable. The evidence supplies no half-phase coverage test for P/2, transit-shape diagnostic, or explicit alias fits."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "The closest listed midpoint is 0.303 d from a momentum dump and 2.943 d from a gap or sector edge, both outside the \u00b10.25 d window. Perigee and apogee contact times are unavailable. FAP_invert = 0.2311 and FAP_shift = 0.1457 both exceed 0.01, so the apparent recurrence fails Gate 1 and remains compatible with noise or systematics."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The reported Gate 1 depth difference from the 985.6 ppm discovery prior is \u22121.58\u03c3. The separate Sector 97 estimate is 802.2 \u00b1 121.5 ppm, about 1.5\u03c3 below the prior using its quoted white-noise error alone. Only one S56+ sector is listed, so sector-to-sector drift cannot be assessed."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "No Gaia DR3 neighbour photometry or aperture flux fractions are supplied to test whether a source within 63 arcsec can reproduce the dip with an eclipse depth of 50% or less. Target RUWE, Gaia NSS flags, and TPF centroid measurements are absent, leaving the RUWE > 1.4 and neighbour-directed shift of at least 0.20 px at 3.5\u03c3 or higher untested."
+  },
+  "pipeline_mismatch": {
+   "status": "CONCERN",
+   "evidence": "The discovery prior is from TESS-SPOC and the follow-up is QLP Sector 97, after the stated Sector 94 transition. The follow-up does not span that boundary. Without matched extractions or aperture and detrending metadata, dilution or transit attenuation could account for a shallower fit or failed recovery. The Gate 1 and sector depth estimates differ by 170.4 ppm, and the evidence does not identify the cause."
+  },
+  "completeness_null_integrity": {
+   "status": "CONCERN",
+   "evidence": "Reported per-target completeness at the discovery depth is 0.0, below the 0.90 kill threshold. Injection counts and trial details are absent, so treatment of the 0.493 hr timing uncertainty and real cadence gaps cannot be verified. The four purported Sector 97 midpoints span 37.4732 d, longer than a nominal TESS sector, so their sector assignments and coverage should be reconciled before relying on the null test."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A real planet at the catalog period missed by the QLP recovery test.",
+  "A P/2 alias or a similar-depth eclipsing binary at 2P.",
+  "A blended eclipse from a Gaia neighbour or unresolved companion.",
+  "Instrumental or detrending artifacts producing the apparent dips."
+ ],
+ "recommended_action": "LOG_UNCONSTRAINED"
+}

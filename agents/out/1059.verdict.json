@@ -1,0 +1,40 @@
+{
+ "tic_id": 1059,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.88,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "All four predicted P events were covered. The odd/even difference is 0.70\u03c3 and the secondary-search FAP is 0.868, leaving a 2P binary with nearly equal eclipse depths viable. The evidence provides no coverage or depth limits at the intervening P/2 epochs. The V-shape \u0394\u03c7\u00b2 of \u22128.63 lacks a sign convention and decision threshold."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "The closest momentum dump and gap or sector edge were 0.799 d and 2.798 d away, respectively, beyond the \u00b10.25 d window. Inversion FAP was 0.004, below the 0.01 threshold. Perigee and apogee contact times are absent, so that part of the veto remains untested."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The recovered depth of 500.7 \u00b1 51.0 ppm differs from the 619.4 ppm prior by a reported \u22120.89\u03c3, within the 2.5\u03c3 threshold. Only Sector 64 was observed, leaving cross-sector drift untested. The shallowest event differs from the mean of the other three by about 2.9\u03c3 under independent quoted errors, a nominal single-event discrepancy."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The two Gaia DR3 neighbours within 63 arcsec require at least a 70.4% eclipse, above the 50% cutoff. The effective centroid offset is about 0.36 pixels at 2.99\u03c3, below the 3.5\u03c3 veto threshold. Using the quoted Sector 64 formal uncertainty, the centroid vector is about 0.34 pixels at 3.8\u03c3. That difference warrants review of the centroid uncertainties and source location. Neighbour position angles are unavailable, and Gaia RUWE and NSS were unqueried."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the discovery prior and Sector 64 recovery used TESS-SPOC. The QLP Sector 94 transition and TGLC comparison do not apply."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Sector 64 recovered the signal at red-noise SNR 9.82 and combined FAP 0.004. Agent 1 made no calibrated-kill claim. The reported 100% injection completeness at the prior depth therefore does not govern this disposition."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "Off-target eclipsing binary involving a Gaia neighbour with an eclipse of at least 70.4%, an uncatalogued source, or an unresolved companion.",
+  "A 2P eclipsing binary with nearly equal eclipse depths or a P/2 alias with unresolved intervening events.",
+  "Spacecraft-contact systematics at unverified perigee or apogee times.",
+  "A planet transiting TIC 1059."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

@@ -1,0 +1,40 @@
+{
+ "tic_id": 1015,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.96,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Gate 2 counted zero odd and one even transit, so its reported 0\u03c3 odd/even result is uninformative. The two extracted depths differ by 2798.6 ppm, about 10.9\u03c3 assuming independent quoted errors. The shallower event has sparse sampling and lies near a momentum dump, so the discrepancy cannot establish a 2P eclipsing binary. The ingress fraction is 0.431 and the reported shape \u0394\u03c7\u00b2 is 49.82, with no sign convention or decision threshold supplied. Coverage and sensitivity at intervening P/2 phases were unreported."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "The shallower transit has 14 in-transit points and falls 0.161 d from a momentum dump, inside the \u00b10.25 d window. The deeper event lies 2.513 d from its nearest dump. Both events are more than 0.25 d from reported gaps or sector edges. Perigee and apogee contact times were unreported. Inverted FAP is 0.004, below the 0.01 threshold."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The recovery differs from the S1\u201355 prior by \u22121.06\u03c3, below the 2.5\u03c3 threshold. Sector 61 is the only out-of-sample sector, so cross-sector drift is untested. The large depth discrepancy occurs between events within Sector 61."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The minimum required eclipse depth among four Gaia neighbours within 63 arcsec is 60.2%, above the 50% screening threshold. Deeper neighbour eclipses remain possible under the dilution model. The single-transit centroid offset is 3.24 arcsec, about 0.15 pixel, at 1.77\u03c3 effective significance. It meets neither rejection threshold, and alignment toward a neighbour is unverified. RUWE and Gaia NSS were unqueried."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both photometry sets used TESS-SPOC. The QLP FIPHOT-to-TGLC transition and a cross-pipeline mismatch do not apply. Sector-specific aperture and detrending effects remain untested."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 reported a recovery and 100% injection completeness at the prior depth. No calibrated non-detection was claimed. The packet does not document injection sensitivity at the intervening P/2 phases."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An eclipsing binary at 2P with alternating eclipse depths.",
+  "A signal at P/2 with intervening events missed because of coverage or sensitivity.",
+  "A real on-target transit whose measured depth was biased in the sparsely sampled event near the momentum dump.",
+  "A catalogued neighbour with a sufficiently deep eclipse, or an unresolved stellar blend."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

@@ -1,0 +1,41 @@
+{
+ "tic_id": 1039,
+ "final_verdict": "UNCONSTRAINED",
+ "confidence": 0.97,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The sole listed even epoch is about 2.2 sigma deeper than the weighted mean of the three listed odd epochs and falls 0.049 d from a momentum dump. The fifth covered event, transit shape, and dedicated P/2 and 2P folds are unavailable, so I cannot establish or exclude either alias."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epochs -3 and -2 fall within 0.25 d of momentum dumps at 0.221 d and 0.049 d, respectively. All four listed epochs are more than 0.25 d from the nearest gap or sector edge. Perigee and apogee contact times and fifth-event diagnostics are missing. FAP_invert is 0.5896, and red-noise SNR is 3.87 against a threshold of 5.0, so the fitted dip fails the recurrence test."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The fitted depth of 710.5 \u00b1 183.7 ppm is 2.7 sigma below the 1801.9 ppm discovery prior. The Sector 57 and 84 estimates differ by only 0.42 sigma using the reported white-noise errors. The failed recurrence test limits interpretation of the apparent depth deficit."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "I cannot test whether any Gaia DR3 source within 63 arcsec could mimic the transit at an eclipse depth of 50% or less. Target RUWE, Gaia NSS flags, and directional TPF centroid measurements at the 0.20 px and 3.5 sigma thresholds are unavailable."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the discovery prior and Sectors 57 and 84 use TESS-SPOC. The QLP Sector 94 FIPHOT-to-TGLC transition is inapplicable."
+  },
+  "completeness_null_integrity": {
+   "status": "CONCERN",
+   "evidence": "The reported 0.95 completeness at 1801.9 ppm exceeds 0.90 numerically. The dossier gives no injection timing distribution or cadence mask to verify that recovery incorporated the 66.502 hr reference-epoch uncertainty and actual sector gaps. Gate 1 reports five covered events and 290 in-transit points, while the event table accounts for four events and 260 points. I cannot verify at least 90% completeness under the required timing and coverage conditions."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A catalog-depth planet whose transits fell outside the useful observation windows because of ephemeris drift or gaps.",
+  "A real transit shallower than the catalog prior.",
+  "A signal at P/2 or 2P, including an eclipsing binary.",
+  "A nearby eclipsing blend or unresolved bound companion.",
+  "A spacecraft systematic driving the strongest fitted event."
+ ],
+ "recommended_action": "LOG_UNCONSTRAINED"
+}

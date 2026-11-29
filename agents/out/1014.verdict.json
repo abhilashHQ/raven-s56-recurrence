@@ -1,0 +1,39 @@
+{
+ "tic_id": 1014,
+ "final_verdict": "REJECT_FP_EB",
+ "confidence": 0.98,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The odd/even difference is 0.61\u03c3, so a 19.770048 d binary with similar eclipse depths remains possible. The grazing V shape supports an eclipse interpretation. The secondary at phase 0.4825 is about 4.15 hours from exact half phase. The supplied coverage omits a dedicated 4.942512 d fold and a check for missing alternating events."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epochs \u22122 and 0 fall within 0.25 d of momentum dumps, at 0.173 d and 0.001 d. Both are even epochs and have the two shallowest measured depths. The other 11 events clear the dump cut, and every event is at least 0.564 d from a reported gap or sector edge. FAP_invert is 0.004, below the 0.01 gate threshold. Perigee and apogee contact times are unavailable."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The pooled depth is 1.71\u03c3 below the S1\u201355 prior. Sector 68 exceeds sector 62 by 3127.8 ppm, or 3.64\u03c3 using the quoted white-noise errors and assuming independence. The significance after masking dump-adjacent events and accounting for correlated errors is unknown."
+  },
+  "neighbour_neb_contamination": {
+   "status": "KILL",
+   "evidence": "The difference-image centroid is 16.54 arcsec off target, about 0.79 TESS pixels at 9.01\u03c3, with southwest offsets in all five sectors. A Gaia neighbour at 57.40 arcsec could reproduce the depth with a 9.45% eclipse, but its separation is inconsistent with the measured centroid offset. The eclipsing source remains unidentified. RUWE and NSS were unqueried."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both epochs used TESS-SPOC. Sector-dependent aperture dilution or detrending within SPOC remains a possible contributor to the depth variation."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The reported 100% injection completeness applies at the catalog prior depth, and this rejection does not rely on a non-detection."
+  }
+ },
+ "primary_kill_reason": "The repeatable 9.01\u03c3 off-target centroid rejects TIC 1014 as the source under the reported centroid uncertainty model. The near-half-phase secondary at SNR 18.59 and the grazing V shape favor a blended eclipsing binary.",
+ "unruled_out_scenarios": [
+  "A background, foreground, or physically associated eclipsing binary at the southwest difference-image position.",
+  "A 19.770048 d eclipsing binary with similar alternating depths.",
+  "A transiting planet around an off-target source if the secondary is unrelated or spurious."
+ ],
+ "recommended_action": "REJECT_FP"
+}

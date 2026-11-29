@@ -1,0 +1,39 @@
+{
+ "tic_id": 1004,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.95,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Both parities show deep events, with a 3.69% odd/even difference at 1.08 sigma and no consistent pattern of missing alternating events. Nearly equal eclipses at 2P = 4.296236 d remain possible. At P/2 = 1.074059 d, the closest reported feature is the weaker secondary at phase 0.4919, with SNR 12.14 and empirical FAP 0.00826. That feature raises an eclipsing-binary concern. Its depth and a dedicated alias fit are unavailable. The ingress fraction is 0.377, and the sign convention for the shape statistic is unspecified."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Fourteen listed epochs fall within 0.25 d of a momentum dump, including the poorly sampled epoch 69. Epoch -9 is only 3756.3 \u00b1 818.2 ppm at 0.161 d from a dump. Epoch 65 is 0.003 d from a gap or sector edge and has 37 in-transit points. FAP_invert is 0.004 versus FAP_shift of 0.002, and both are below the 0.01 gate. Deep events also recur well away from the flagged windows. Separate perigee and apogee contact times are unavailable."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The recovered depth is 0.684 times the catalog prior, with a reported difference of -1.58 sigma. Sector 62 is 2400.5 ppm deeper than Sector 61, a 7.8-sigma difference using the quoted white-noise errors. The difference after masking spacecraft events and accounting for sector-level correlated noise is unknown."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "At least one of 17 Gaia neighbours within 63 arcsec could mimic the transit with a 14.59% eclipse. It lies 34.55 arcsec away. The combined difference-image offset is 0.396 arcsec, about 0.019 pixel at 0.23 sigma, which strongly disfavors that neighbour and falls below both centroid thresholds. Sectors 61 and 62 lack usable offsets despite showing the largest depth contrast. RUWE and Gaia NSS were unqueried, and unresolved blends remain possible."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the catalog prior and the S56+ recovery used TESS-SPOC. The QLP Sector 94 transition and TGLC photometry are inapplicable. Sector-dependent aperture dilution within TESS-SPOC remains possible."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "The signal was recovered and no calibrated kill was claimed. The reported 100% completeness applies at the catalog depth. The injection protocol for timing drift and real-sector gaps is unspecified."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An on-target eclipsing binary at the recovered period, or a nearly equal-depth binary at twice that period.",
+  "An unresolved eclipsing companion or close blend within the difference-image localization uncertainty.",
+  "A planet whose measured depths vary with sector-dependent dilution or spacecraft events, with the near-half-phase feature still unverified."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

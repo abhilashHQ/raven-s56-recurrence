@@ -1,0 +1,41 @@
+{
+ "tic_id": 1003,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.95,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Odd/even depths differ by 0.21\u03c3 across 9 odd and 5 even events. The covered events show no clear alternation. Nearly equal eclipses at 2P remain possible, and the supplied evidence lacks a coverage-aware test for events at the intervening P/2 epochs. The feature at phase 0.516 has FAP 0.074. The ingress fraction is 0.320, and the sign convention for the reported shape \u0394\u03c7\u00b2 of 56.3 is unspecified."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Five of 18 events lie within 0.25 d of a momentum dump, gap, or sector edge (epochs \u2212118, \u2212116, 4, 6, and 109). Epoch 109 coincides with a dump. All five have depths outside the range of the other 13 events, which cluster between 6167 and 6574 ppm. FAP_invert is 0.004, below the configured 0.01 limit. Perigee and apogee contact times are unavailable."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The pooled depth differs from the catalog prior by \u22121.07\u03c3. The reported S59 and S86 depths differ by 530 ppm, or 9.0\u03c3 using white-noise errors. After excluding the five events near dumps, gaps, or edges, simple per-transit means for S59, S73, and S86 are 6402, 6399, and 6370 ppm. The apparent drift largely disappears under that exclusion. A masked light-curve refit would test the residual difference."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "Gaia DR3 returned zero cataloged neighbours within 63\u2033. Target RUWE and NSS flags were unqueried. The combined centroid offset is 4.06\u2033 (about 0.19 px) at 2.29\u03c3. S59 and S73 individually show northeast offsets of 4.21\u2033 and 6.61\u2033 (about 0.20 and 0.31 px) at nominal 5.0\u03c3 and 5.7\u03c3. Their similar directions warrant difference-image review. No cataloged neighbour is available to match to the offsets."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both epochs used TESS-SPOC. The recovered sectors precede Sector 94, so the QLP FIPHOT-to-TGLC transition is irrelevant here. Sector-dependent aperture and detrending effects within TESS-SPOC remain possible."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "The signal was recovered, so the calibrated-null criterion does not apply. The reported prior-depth injection completeness is 100%, with a timing uncertainty of 1.331 hr at the fitted reference epoch."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A planet on the target with biased depth measurements near momentum dumps and data gaps.",
+  "An on-target eclipsing binary, including a nearly equal-depth system at twice the reported period.",
+  "Orbital recurrence at half the reported period if intervening events were missed.",
+  "An eclipsing unresolved bound companion or uncataloged background source.",
+  "Sector-dependent dilution or detrending and instrumental centroid offsets."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

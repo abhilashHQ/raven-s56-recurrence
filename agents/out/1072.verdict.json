@@ -1,0 +1,40 @@
+{
+ "tic_id": 1072,
+ "final_verdict": "UNCONSTRAINED",
+ "confidence": 0.97,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Inverse-variance weighting of the four fitted windows gives even epochs about 936 \u00b1 219 ppm and odd epochs about 194 \u00b1 210 ppm. The 2.4\u03c3 difference falls below 1\u03c3 when epoch 64, which lies 0.204 d from a momentum dump, is excluded. Transit shape, secondary eclipses, and coverage at P/2 are unreported. Both aliases remain open."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "The deepest fitted dip, epoch 64 at 1467.2 \u00b1 324.3 ppm, lies within 0.25 d of a momentum dump. All four windows are more than 0.25 d from the nearest reported gap or sector edge. Perigee and apogee contact times are unavailable. FAP_invert = 0.9761 and FAP_shift = 0.9681 undermine the recurrence claim. The dump association remains circumstantial."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The pooled fit is 4.0\u03c3 below the catalog prior and has 15.5% of its depth. The sector fits differ by only about 0.9\u03c3 using the quoted white-noise errors, so the data establish no significant depth drift between Sectors 58 and 85."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The evidence supplies no Gaia DR3 neighbour fluxes within 63 arcsec, target RUWE or NSS flags, or TPF centroid measurements. I cannot evaluate the 50% eclipse-depth limit, RUWE > 1.4, or a neighbour-directed shift of at least 0.20 px at 3.5\u03c3 or greater."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both datasets use TESS-SPOC. The Sector 94 QLP transition is outside the observed sectors. Aperture dilution and detrending differences between sectors remain unmeasured."
+  },
+  "completeness_null_integrity": {
+   "status": "CONCERN",
+   "evidence": "Gate 1 failed with red-noise SNR 2.26 and combined FAP 0.9761. The reported completeness of 1.0 at 2532.9 ppm lacks injection counts, timing and period sampling, and evidence that injections used the actual cadence and gap masks. The 35.997 hr reference-time uncertainty, configured 6\u03c3 window, and four covered windows do not establish at least 90% recovery after propagating timing uncertainty to Sectors 58 and 85."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A planet at the catalog depth whose transits shifted outside the covered windows or fell in observing gaps.",
+  "A shallower or depth-variable planetary transit.",
+  "An on-target or blended eclipsing binary, including a period alias at 2P or P/2.",
+  "A noise fluctuation or spacecraft systematic contributing to the epoch 64 dip."
+ ],
+ "recommended_action": "LOG_UNCONSTRAINED"
+}

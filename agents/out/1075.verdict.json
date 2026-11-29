@@ -1,0 +1,40 @@
+{
+ "tic_id": 1075,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.97,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Odd/even mismatch is 0.164 sigma across nine events, leaving a 4.4505 d binary with nearly equal eclipses viable. The secondary search found no significant signal, with FAP 0.846. An explicit 1.1126 d fold and coverage check are unavailable. Epoch +1 is absent from the covered-event table, and the reported shape statistic of 5.71 lacks a sign convention and cutoff."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epoch +5 is 0.001 d from a momentum dump, and epoch 0 is 0.067 d from a gap or sector edge. Both fall within the 0.25 d screen. Inversion FAP is 0.004, below the 0.01 threshold. Several other events show deep dips. Perigee and apogee contact times and a refit excluding the two flagged events are unavailable."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The Sector 67 fit differs from the discovery prior by -0.59 sigma, within the 2.5 sigma threshold. One later sector leaves inter-sector drift untested. Within Sector 67, even epochs +4 and +6 differ by 5251 ppm, about 4.0 sigma using their quoted errors as independent. This post hoc comparison warrants a light-curve review."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "One of ten Gaia neighbours within 63 arcsec lies 30.33 arcsec away and needs only a 22.8% eclipse, below the 50% mimic threshold. RUWE and NSS were unqueried. The centroid summary has zero sectors with a usable offset despite a high image SNR, so the 0.20 px and 3.5 sigma localization criteria cannot be evaluated. Spatially resolved SG1 photometry is needed to identify the eclipsing source."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The discovery prior and Sector 67 recovery both used TESS-SPOC. QLP, TGLC, and the Sector 94 transition are inapplicable."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Sector 67 recovered the signal, so the calibrated-kill threshold is inapplicable. Reported prior-depth completeness is 1.0. The injection details needed to verify timing-drift sampling and treatment of real-sector gaps are unavailable."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An eclipsing binary on the Gaia neighbour 30.33 arcsec away.",
+  "An unresolved blended eclipsing binary or a nearly equal-depth binary at twice the fitted period.",
+  "A spacecraft artifact affecting individual depth measurements, especially at epochs 0 and +5.",
+  "A half-period alias pending a dedicated phase and coverage check."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

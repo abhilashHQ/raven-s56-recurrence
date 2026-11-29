@@ -1,0 +1,41 @@
+{
+ "tic_id": 1033,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.95,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Odd and even depths differ by 0.55\u03c3, and well-sampled events recur at both parities. The secondary search gives FAP 0.259. The strongly V-shaped profile (ingress fraction 0.76, \u0394\u03c7\u00b2 791.2) leaves a 2P binary with nearly equal eclipses viable. No dedicated P/2 search is reported."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Eight listed epochs fall within 0.25 d of a momentum dump, and two fall within 0.25 d of a gap or sector edge. Epoch \u22125 meets both conditions. The remaining 32 listed epochs contain well-sampled dips. FAP_invert is 0.004 against a 0.01 cutoff. Perigee and apogee contact times and a recovery fit after masking the flagged epochs are unavailable."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The recovered depth is 24.1% below the catalog prior, a reported 1.2\u03c3 difference. Sectors 68 and 69 differ by 108.2 ppm, or 1.58\u03c3 using the reported white-noise uncertainties. Neither comparison crosses 2.5\u03c3."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The two screened Gaia neighbours require eclipse depths of at least 58.1%, above the 50% cutoff. The combined centroid offset is 3.64 arcsec (about 0.174 px) at 2.03\u03c3. Sector 69 shows a 3.85 arcsec westward offset at about 5.4\u03c3, below the 0.20 px displacement threshold. The most permissive neighbour is 3.78 arcsec away, and its position angle is unavailable for a directional check. RUWE and Gaia NSS were not queried."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The catalog prior and Sectors 68\u201369 both use TESS-SPOC photometry. TESScut supplies centroid measurements. The QLP Sector 94 transition is outside the evidence set."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "This is a recovery. The reported 100% injection completeness at the prior depth is ancillary, and no calibrated null claim requires verification."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An eclipsing binary at 2P with nearly equal eclipse depths",
+  "A grazing stellar eclipse on the target or an unresolved companion",
+  "An eclipse of at least 58.1% on the most permissive catalogued neighbour",
+  "An unresolved background eclipsing binary",
+  "A genuine grazing planet transit"
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

@@ -1,0 +1,824 @@
+{
+ "tic_id": 1063,
+ "raven_id": null,
+ "discovery": {
+  "pipeline": "TESS-SPOC S1-55 (catalog prior)",
+  "period_d": 1.813577,
+  "t0_btjd": 1569.7733,
+  "duration_hr": 1.075,
+  "depth_ppm": 4166.3,
+  "rstar_rsun": 1.107
+ },
+ "deterministic_verdict": "RECOVERED",
+ "out_of_sample": {
+  "sectors": [
+   61,
+   62,
+   63,
+   64,
+   68
+  ],
+  "pipeline": "TESS-SPOC",
+  "n_points": 49946
+ },
+ "gate1": {
+  "passed": true,
+  "thresholds": {
+   "snr_red_min": 5.0,
+   "fap_max": 0.01,
+   "depth_ratio_bounds": [
+    0.35,
+    2.5
+   ],
+   "window_n_sigma": 6.0,
+   "kill_completeness_min": 0.9
+  },
+  "best_period_d": 1.813764,
+  "best_t_ref_btjd": 3029.8537,
+  "sigma_t_ref_hr": 3.707,
+  "depth_ppm": 4999.5,
+  "depth_err_ppm": 254.0,
+  "depth_ratio_to_prior": 1.2,
+  "depth_zscore_vs_prior": 0.96,
+  "snr_white": 28.57,
+  "snr_red": 19.68,
+  "red_noise_beta": 1.452,
+  "fap_shift": 0.002,
+  "fap_invert": 0.004,
+  "fap_combined": 0.004,
+  "n_transits_covered": 66,
+  "n_in_transit_pts": 1262,
+  "per_target_injection_completeness_at_prior_depth": 0.95
+ },
+ "per_transit": [
+  {
+   "epoch": -36,
+   "t_mid_btjd": 2964.5582,
+   "n_in": 20,
+   "n_oot": 67,
+   "depth_ppm": 7515.7,
+   "depth_err_ppm": 1755.0,
+   "nearest_momentum_dump_d": 1.76,
+   "nearest_gap_or_sector_edge_d": 0.519
+  },
+  {
+   "epoch": -35,
+   "t_mid_btjd": 2966.3719,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 2761.3,
+   "depth_err_ppm": 1800.6,
+   "nearest_momentum_dump_d": 3.174,
+   "nearest_gap_or_sector_edge_d": 2.333
+  },
+  {
+   "epoch": -34,
+   "t_mid_btjd": 2968.1857,
+   "n_in": 20,
+   "n_oot": 67,
+   "depth_ppm": 8713.3,
+   "depth_err_ppm": 1755.0,
+   "nearest_momentum_dump_d": 1.36,
+   "nearest_gap_or_sector_edge_d": 4.147
+  },
+  {
+   "epoch": -33,
+   "t_mid_btjd": 2969.9995,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 9943.8,
+   "depth_err_ppm": 1800.6,
+   "nearest_momentum_dump_d": 0.451,
+   "nearest_gap_or_sector_edge_d": 4.822
+  },
+  {
+   "epoch": -32,
+   "t_mid_btjd": 2971.8132,
+   "n_in": 20,
+   "n_oot": 67,
+   "depth_ppm": 4321.9,
+   "depth_err_ppm": 1755.0,
+   "nearest_momentum_dump_d": 2.265,
+   "nearest_gap_or_sector_edge_d": 3.008
+  },
+  {
+   "epoch": -31,
+   "t_mid_btjd": 2973.627,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 7636.0,
+   "depth_err_ppm": 1800.6,
+   "nearest_momentum_dump_d": 1.782,
+   "nearest_gap_or_sector_edge_d": 1.194
+  },
+  {
+   "epoch": -29,
+   "t_mid_btjd": 2977.2545,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 4180.4,
+   "depth_err_ppm": 1854.3,
+   "nearest_momentum_dump_d": 1.841,
+   "nearest_gap_or_sector_edge_d": 0.387
+  },
+  {
+   "epoch": -28,
+   "t_mid_btjd": 2979.0683,
+   "n_in": 20,
+   "n_oot": 67,
+   "depth_ppm": 9263.9,
+   "depth_err_ppm": 1807.3,
+   "nearest_momentum_dump_d": 2.304,
+   "nearest_gap_or_sector_edge_d": 2.201
+  },
+  {
+   "epoch": -27,
+   "t_mid_btjd": 2980.8821,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 6608.8,
+   "depth_err_ppm": 1854.3,
+   "nearest_momentum_dump_d": 0.49,
+   "nearest_gap_or_sector_edge_d": 4.014
+  },
+  {
+   "epoch": -26,
+   "t_mid_btjd": 2982.6958,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 7205.3,
+   "depth_err_ppm": 1854.3,
+   "nearest_momentum_dump_d": 0.284,
+   "nearest_gap_or_sector_edge_d": 4.966
+  },
+  {
+   "epoch": -25,
+   "t_mid_btjd": 2984.5096,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 8413.3,
+   "depth_err_ppm": 1854.3,
+   "nearest_momentum_dump_d": 2.098,
+   "nearest_gap_or_sector_edge_d": 3.152
+  },
+  {
+   "epoch": -24,
+   "t_mid_btjd": 2986.3234,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 7622.2,
+   "depth_err_ppm": 1854.3,
+   "nearest_momentum_dump_d": 2.114,
+   "nearest_gap_or_sector_edge_d": 1.338
+  },
+  {
+   "epoch": -22,
+   "t_mid_btjd": 2989.9509,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 2526.7,
+   "depth_err_ppm": 1100.9,
+   "nearest_momentum_dump_d": 1.509,
+   "nearest_gap_or_sector_edge_d": 0.259
+  },
+  {
+   "epoch": -21,
+   "t_mid_btjd": 2991.7646,
+   "n_in": 20,
+   "n_oot": 68,
+   "depth_ppm": 4670.4,
+   "depth_err_ppm": 1073.0,
+   "nearest_momentum_dump_d": 3.323,
+   "nearest_gap_or_sector_edge_d": 2.073
+  },
+  {
+   "epoch": -20,
+   "t_mid_btjd": 2993.5784,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 17591.6,
+   "depth_err_ppm": 1100.9,
+   "nearest_momentum_dump_d": 1.516,
+   "nearest_gap_or_sector_edge_d": 3.886
+  },
+  {
+   "epoch": -19,
+   "t_mid_btjd": 2995.3922,
+   "n_in": 20,
+   "n_oot": 67,
+   "depth_ppm": 4273.9,
+   "depth_err_ppm": 1073.0,
+   "nearest_momentum_dump_d": 0.295,
+   "nearest_gap_or_sector_edge_d": 5.531
+  },
+  {
+   "epoch": -18,
+   "t_mid_btjd": 2997.2059,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 284.1,
+   "depth_err_ppm": 1100.9,
+   "nearest_momentum_dump_d": 2.109,
+   "nearest_gap_or_sector_edge_d": 3.718
+  },
+  {
+   "epoch": -17,
+   "t_mid_btjd": 2999.0197,
+   "n_in": 20,
+   "n_oot": 67,
+   "depth_ppm": 7632.2,
+   "depth_err_ppm": 1073.0,
+   "nearest_momentum_dump_d": 2.117,
+   "nearest_gap_or_sector_edge_d": 1.904
+  },
+  {
+   "epoch": -16,
+   "t_mid_btjd": 3000.8335,
+   "n_in": 19,
+   "n_oot": 59,
+   "depth_ppm": 5522.3,
+   "depth_err_ppm": 1100.9,
+   "nearest_momentum_dump_d": 0.303,
+   "nearest_gap_or_sector_edge_d": 0.09
+  },
+  {
+   "epoch": -14,
+   "t_mid_btjd": 3004.461,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 3889.7,
+   "depth_err_ppm": 1073.2,
+   "nearest_momentum_dump_d": 1.879,
+   "nearest_gap_or_sector_edge_d": 1.716
+  },
+  {
+   "epoch": -13,
+   "t_mid_btjd": 3006.2748,
+   "n_in": 20,
+   "n_oot": 67,
+   "depth_ppm": 4822.6,
+   "depth_err_ppm": 1046.0,
+   "nearest_momentum_dump_d": 0.066,
+   "nearest_gap_or_sector_edge_d": 3.529
+  },
+  {
+   "epoch": -12,
+   "t_mid_btjd": 3008.0885,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 6632.4,
+   "depth_err_ppm": 1073.2,
+   "nearest_momentum_dump_d": 0.338,
+   "nearest_gap_or_sector_edge_d": 5.343
+  },
+  {
+   "epoch": -11,
+   "t_mid_btjd": 3009.9023,
+   "n_in": 19,
+   "n_oot": 67,
+   "depth_ppm": 6474.3,
+   "depth_err_ppm": 1073.2,
+   "nearest_momentum_dump_d": 0.067,
+   "nearest_gap_or_sector_edge_d": 7.157
+  },
+  {
+   "epoch": -10,
+   "t_mid_btjd": 3011.7161,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 3934.8,
+   "depth_err_ppm": 1073.2,
+   "nearest_momentum_dump_d": 1.88,
+   "nearest_gap_or_sector_edge_d": 8.971
+  },
+  {
+   "epoch": -9,
+   "t_mid_btjd": 3013.5298,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 5309.4,
+   "depth_err_ppm": 1073.2,
+   "nearest_momentum_dump_d": 0.197,
+   "nearest_gap_or_sector_edge_d": 10.784
+  },
+  {
+   "epoch": -8,
+   "t_mid_btjd": 3015.3436,
+   "n_in": 20,
+   "n_oot": 68,
+   "depth_ppm": 3970.3,
+   "depth_err_ppm": 1046.0,
+   "nearest_momentum_dump_d": 0.975,
+   "nearest_gap_or_sector_edge_d": 12.598
+  },
+  {
+   "epoch": -7,
+   "t_mid_btjd": 3017.1574,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 527.7,
+   "depth_err_ppm": 1073.2,
+   "nearest_momentum_dump_d": 2.789,
+   "nearest_gap_or_sector_edge_d": 14.412
+  },
+  {
+   "epoch": -6,
+   "t_mid_btjd": 3018.9711,
+   "n_in": 20,
+   "n_oot": 67,
+   "depth_ppm": 3421.6,
+   "depth_err_ppm": 1046.0,
+   "nearest_momentum_dump_d": 2.429,
+   "nearest_gap_or_sector_edge_d": 16.226
+  },
+  {
+   "epoch": -5,
+   "t_mid_btjd": 3020.7849,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 11221.0,
+   "depth_err_ppm": 1073.2,
+   "nearest_momentum_dump_d": 0.616,
+   "nearest_gap_or_sector_edge_d": 18.039
+  },
+  {
+   "epoch": -4,
+   "t_mid_btjd": 3022.5986,
+   "n_in": 20,
+   "n_oot": 67,
+   "depth_ppm": 8159.1,
+   "depth_err_ppm": 1046.0,
+   "nearest_momentum_dump_d": 1.196,
+   "nearest_gap_or_sector_edge_d": 19.853
+  },
+  {
+   "epoch": -3,
+   "t_mid_btjd": 3024.4124,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 3170.5,
+   "depth_err_ppm": 1073.2,
+   "nearest_momentum_dump_d": 3.009,
+   "nearest_gap_or_sector_edge_d": 21.667
+  },
+  {
+   "epoch": -2,
+   "t_mid_btjd": 3026.2262,
+   "n_in": 20,
+   "n_oot": 68,
+   "depth_ppm": 3527.3,
+   "depth_err_ppm": 1046.0,
+   "nearest_momentum_dump_d": 1.378,
+   "nearest_gap_or_sector_edge_d": 23.481
+  },
+  {
+   "epoch": -1,
+   "t_mid_btjd": 3028.0399,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 7551.6,
+   "depth_err_ppm": 1073.2,
+   "nearest_momentum_dump_d": 0.431,
+   "nearest_gap_or_sector_edge_d": 25.295
+  },
+  {
+   "epoch": 0,
+   "t_mid_btjd": 3029.8537,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 6237.5,
+   "depth_err_ppm": 1073.2,
+   "nearest_momentum_dump_d": 0.193,
+   "nearest_gap_or_sector_edge_d": 27.108
+  },
+  {
+   "epoch": 1,
+   "t_mid_btjd": 3031.6675,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 6170.8,
+   "depth_err_ppm": 1073.2,
+   "nearest_momentum_dump_d": 1.476,
+   "nearest_gap_or_sector_edge_d": 28.922
+  },
+  {
+   "epoch": 2,
+   "t_mid_btjd": 3033.4812,
+   "n_in": 15,
+   "n_oot": 66,
+   "depth_ppm": 5757.6,
+   "depth_err_ppm": 1207.8,
+   "nearest_momentum_dump_d": 0.004,
+   "nearest_gap_or_sector_edge_d": 30.736
+  },
+  {
+   "epoch": 3,
+   "t_mid_btjd": 3035.295,
+   "n_in": 20,
+   "n_oot": 68,
+   "depth_ppm": 5565.8,
+   "depth_err_ppm": 1046.0,
+   "nearest_momentum_dump_d": 0.989,
+   "nearest_gap_or_sector_edge_d": 32.55
+  },
+  {
+   "epoch": 4,
+   "t_mid_btjd": 3037.1088,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 5643.1,
+   "depth_err_ppm": 1073.2,
+   "nearest_momentum_dump_d": 2.07,
+   "nearest_gap_or_sector_edge_d": 30.921
+  },
+  {
+   "epoch": 5,
+   "t_mid_btjd": 3038.9225,
+   "n_in": 20,
+   "n_oot": 67,
+   "depth_ppm": 4798.2,
+   "depth_err_ppm": 1046.0,
+   "nearest_momentum_dump_d": 0.256,
+   "nearest_gap_or_sector_edge_d": 29.107
+  },
+  {
+   "epoch": 6,
+   "t_mid_btjd": 3040.7363,
+   "n_in": 15,
+   "n_oot": 47,
+   "depth_ppm": 4206.2,
+   "depth_err_ppm": 1207.8,
+   "nearest_momentum_dump_d": 0.002,
+   "nearest_gap_or_sector_edge_d": 27.294
+  },
+  {
+   "epoch": 7,
+   "t_mid_btjd": 3042.5501,
+   "n_in": 20,
+   "n_oot": 67,
+   "depth_ppm": 865.0,
+   "depth_err_ppm": 1046.0,
+   "nearest_momentum_dump_d": 0.647,
+   "nearest_gap_or_sector_edge_d": 25.48
+  },
+  {
+   "epoch": 8,
+   "t_mid_btjd": 3044.3638,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 13179.1,
+   "depth_err_ppm": 1073.2,
+   "nearest_momentum_dump_d": 2.461,
+   "nearest_gap_or_sector_edge_d": 23.666
+  },
+  {
+   "epoch": 9,
+   "t_mid_btjd": 3046.1776,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 3548.3,
+   "depth_err_ppm": 1073.2,
+   "nearest_momentum_dump_d": 2.149,
+   "nearest_gap_or_sector_edge_d": 21.852
+  },
+  {
+   "epoch": 10,
+   "t_mid_btjd": 3047.9913,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 1365.0,
+   "depth_err_ppm": 1073.2,
+   "nearest_momentum_dump_d": 0.335,
+   "nearest_gap_or_sector_edge_d": 20.039
+  },
+  {
+   "epoch": 11,
+   "t_mid_btjd": 3049.8051,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 5977.2,
+   "depth_err_ppm": 1073.2,
+   "nearest_momentum_dump_d": 1.474,
+   "nearest_gap_or_sector_edge_d": 18.225
+  },
+  {
+   "epoch": 12,
+   "t_mid_btjd": 3051.6189,
+   "n_in": 20,
+   "n_oot": 68,
+   "depth_ppm": 6162.1,
+   "depth_err_ppm": 1046.0,
+   "nearest_momentum_dump_d": 3.133,
+   "nearest_gap_or_sector_edge_d": 16.411
+  },
+  {
+   "epoch": 13,
+   "t_mid_btjd": 3053.4326,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 7655.1,
+   "depth_err_ppm": 1073.2,
+   "nearest_momentum_dump_d": 1.32,
+   "nearest_gap_or_sector_edge_d": 14.597
+  },
+  {
+   "epoch": 15,
+   "t_mid_btjd": 3057.0602,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 4932.4,
+   "depth_err_ppm": 1073.2,
+   "nearest_momentum_dump_d": 0.829,
+   "nearest_gap_or_sector_edge_d": 10.97
+  },
+  {
+   "epoch": 16,
+   "t_mid_btjd": 3058.8739,
+   "n_in": 20,
+   "n_oot": 67,
+   "depth_ppm": 2963.6,
+   "depth_err_ppm": 1046.0,
+   "nearest_momentum_dump_d": 2.52,
+   "nearest_gap_or_sector_edge_d": 9.156
+  },
+  {
+   "epoch": 17,
+   "t_mid_btjd": 3060.6877,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 4090.4,
+   "depth_err_ppm": 1073.2,
+   "nearest_momentum_dump_d": 0.706,
+   "nearest_gap_or_sector_edge_d": 7.342
+  },
+  {
+   "epoch": 18,
+   "t_mid_btjd": 3062.5015,
+   "n_in": 20,
+   "n_oot": 48,
+   "depth_ppm": 3254.6,
+   "depth_err_ppm": 1046.0,
+   "nearest_momentum_dump_d": 0.066,
+   "nearest_gap_or_sector_edge_d": 5.528
+  },
+  {
+   "epoch": 19,
+   "t_mid_btjd": 3064.3152,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 5192.3,
+   "depth_err_ppm": 1073.2,
+   "nearest_momentum_dump_d": 1.88,
+   "nearest_gap_or_sector_edge_d": 3.715
+  },
+  {
+   "epoch": 20,
+   "t_mid_btjd": 3066.129,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 3365.9,
+   "depth_err_ppm": 1073.2,
+   "nearest_momentum_dump_d": 1.244,
+   "nearest_gap_or_sector_edge_d": 1.901
+  },
+  {
+   "epoch": 21,
+   "t_mid_btjd": 3067.9428,
+   "n_in": 12,
+   "n_oot": 41,
+   "depth_ppm": -6661.3,
+   "depth_err_ppm": 1350.4,
+   "nearest_momentum_dump_d": 0.001,
+   "nearest_gap_or_sector_edge_d": 0.087
+  },
+  {
+   "epoch": 69,
+   "t_mid_btjd": 3155.0035,
+   "n_in": 20,
+   "n_oot": 53,
+   "depth_ppm": 1283.3,
+   "depth_err_ppm": 2138.8,
+   "nearest_momentum_dump_d": 0.395,
+   "nearest_gap_or_sector_edge_d": 0.077
+  },
+  {
+   "epoch": 70,
+   "t_mid_btjd": 3156.8172,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 5341.9,
+   "depth_err_ppm": 2194.3,
+   "nearest_momentum_dump_d": 2.208,
+   "nearest_gap_or_sector_edge_d": 1.891
+  },
+  {
+   "epoch": 71,
+   "t_mid_btjd": 3158.631,
+   "n_in": 20,
+   "n_oot": 67,
+   "depth_ppm": 4597.2,
+   "depth_err_ppm": 2138.8,
+   "nearest_momentum_dump_d": 3.351,
+   "nearest_gap_or_sector_edge_d": 3.705
+  },
+  {
+   "epoch": 72,
+   "t_mid_btjd": 3160.4447,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 4578.5,
+   "depth_err_ppm": 2194.3,
+   "nearest_momentum_dump_d": 1.537,
+   "nearest_gap_or_sector_edge_d": 5.115
+  },
+  {
+   "epoch": 73,
+   "t_mid_btjd": 3162.2585,
+   "n_in": 20,
+   "n_oot": 68,
+   "depth_ppm": 7093.5,
+   "depth_err_ppm": 2138.8,
+   "nearest_momentum_dump_d": 0.275,
+   "nearest_gap_or_sector_edge_d": 3.302
+  },
+  {
+   "epoch": 74,
+   "t_mid_btjd": 3164.0723,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 4604.1,
+   "depth_err_ppm": 2194.3,
+   "nearest_momentum_dump_d": 0.438,
+   "nearest_gap_or_sector_edge_d": 1.488
+  },
+  {
+   "epoch": 77,
+   "t_mid_btjd": 3169.5136,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 2153.1,
+   "depth_err_ppm": 2401.4,
+   "nearest_momentum_dump_d": 1.03,
+   "nearest_gap_or_sector_edge_d": 0.979
+  },
+  {
+   "epoch": 78,
+   "t_mid_btjd": 3171.3273,
+   "n_in": 20,
+   "n_oot": 67,
+   "depth_ppm": 3664.2,
+   "depth_err_ppm": 2340.6,
+   "nearest_momentum_dump_d": 1.418,
+   "nearest_gap_or_sector_edge_d": 2.793
+  },
+  {
+   "epoch": 79,
+   "t_mid_btjd": 3173.1411,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 1511.5,
+   "depth_err_ppm": 2401.4,
+   "nearest_momentum_dump_d": 0.396,
+   "nearest_gap_or_sector_edge_d": 4.606
+  },
+  {
+   "epoch": 80,
+   "t_mid_btjd": 3174.9549,
+   "n_in": 20,
+   "n_oot": 48,
+   "depth_ppm": 4696.8,
+   "depth_err_ppm": 2340.6,
+   "nearest_momentum_dump_d": 0.17,
+   "nearest_gap_or_sector_edge_d": 4.522
+  },
+  {
+   "epoch": 81,
+   "t_mid_btjd": 3176.7686,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 1659.6,
+   "depth_err_ppm": 2401.4,
+   "nearest_momentum_dump_d": 1.426,
+   "nearest_gap_or_sector_edge_d": 2.708
+  },
+  {
+   "epoch": 82,
+   "t_mid_btjd": 3178.5824,
+   "n_in": 19,
+   "n_oot": 68,
+   "depth_ppm": 1676.8,
+   "depth_err_ppm": 2401.4,
+   "nearest_momentum_dump_d": 0.388,
+   "nearest_gap_or_sector_edge_d": 0.894
+  }
+ ],
+ "per_sector_depth": [
+  {
+   "sector": 61,
+   "depth_ppm": 7144.3,
+   "depth_err_white_ppm": 608.3,
+   "n_in": 232
+  },
+  {
+   "sector": 62,
+   "depth_ppm": 5579.7,
+   "depth_err_white_ppm": 410.0,
+   "n_in": 251
+  },
+  {
+   "sector": 63,
+   "depth_ppm": 5295.4,
+   "depth_err_white_ppm": 346.7,
+   "n_in": 283
+  },
+  {
+   "sector": 64,
+   "depth_ppm": 4381.1,
+   "depth_err_white_ppm": 333.4,
+   "n_in": 263
+  },
+  {
+   "sector": 68,
+   "depth_ppm": 2720.9,
+   "depth_err_white_ppm": 1131.1,
+   "n_in": 233
+  }
+ ],
+ "gate2": {
+  "gate2": "PASS_PLANET_CANDIDATE",
+  "oe_sigma": 0.4131774414896196,
+  "oe_frac": 0.1258695966915648,
+  "n_odd": 32.0,
+  "n_even": 33.0,
+  "sec_snr": 6.835724898801099,
+  "sec_fap": 0.0298507462686567,
+  "sec_phase": 0.5020147139623743,
+  "ingress_frac": 0.7751666760040149,
+  "v_dchi2": 28.175180462407297,
+  "rp_rjup": 0.9429838215939016,
+  "beta_gate2": 1.2629094328878026,
+  "concerns": "grazing_v_shape (f_ing=0.78, dchi2=28.2); NEB_CLEARED_BY_TESS_DIFFIMG",
+  "gaia_target_g": 12.2451048,
+  "n_neighbours": 16.0,
+  "neb_min_req_depth": 0.0100606180858095,
+  "neb_worst_sep": 17.467637120771162,
+  "neb_worst_dmag": -1.6944903999999994,
+  "n_cutouts": 5.0,
+  "cen_snr": 10.227233441150409,
+  "cen_nsec": 4.0,
+  "cen_d_arcsec": 0.3481253436921924,
+  "cen_z": 0.1899736911637843,
+  "cen_sigma_eff": 1.8324923917599671,
+  "cen_kill_by": null,
+  "notes": "neb_min_req_depth = smallest eclipse depth any Gaia DR3 neighbour within 63\" would need (<=0.50 means it could mimic the signal). cen_* = TESScut difference-image centroid offset of the dimming source from the target (arcsec), z = offset/sigma_eff. RUWE and Gaia NSS flags were not queried. TRICERATOPS was not run.",
+  "per_sector_centroid": [
+   {
+    "sector": 61,
+    "n_transits_used": 13,
+    "peak_snr": 9.9,
+    "offset_e_n_arcsec": [
+     0.23,
+     2.34
+    ],
+    "sigma_arcsec": 1.37
+   },
+   {
+    "sector": 62,
+    "n_transits_used": 14,
+    "peak_snr": 10.67,
+    "offset_e_n_arcsec": [
+     0.14,
+     -1.3
+    ],
+    "sigma_arcsec": 1.15
+   },
+   {
+    "sector": 63,
+    "n_transits_used": 15,
+    "peak_snr": 8.99,
+    "offset_e_n_arcsec": [
+     -1.0,
+     -2.83
+    ],
+    "sigma_arcsec": 1.84
+   },
+   {
+    "sector": 64,
+    "n_transits_used": 13,
+    "peak_snr": 9.95,
+    "offset_e_n_arcsec": [
+     -1.07,
+     0.87
+    ],
+    "sigma_arcsec": 1.27
+   },
+   {
+    "sector": 68,
+    "n_transits_used": 15,
+    "peak_snr": 1.66,
+    "offset_e_n_arcsec": null,
+    "sigma_arcsec": null
+   }
+  ]
+ }
+}

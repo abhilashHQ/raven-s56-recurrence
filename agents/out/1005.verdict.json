@@ -1,0 +1,39 @@
+{
+ "tic_id": 1005,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.94,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Odd/even depths differ by 0.45 sigma across 8 events of each parity. The reported shape statistic offers little support for a V-shaped eclipse, and the listed events show no alternating pattern of missing epochs. A 2P binary with nearly equal eclipses remains possible. Coverage and depths at the intervening P/2 phases are unavailable."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epoch 7 is 0.133 d from a momentum dump. Epoch 288 is 0.084 d from a gap or sector edge. Both meet the 0.25 d proximity threshold. Perigee and apogee contact times are unavailable. FAP_invert is 0.004, below the 0.01 gate threshold, and the two flagged events alone cannot explain the 16-event recurrence."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The pooled depth is 583.8 \u00b1 21.9 ppm versus the 673.9 ppm prior, with a reported difference of -0.66 sigma. Sectors 71 and 72 agree within 0.7 sigma using the quoted white-noise errors. The 769.9 \u00b1 91.8 ppm depth under the unverified label 1751 is about 2.1 sigma above their weighted mean and rests on one event near a gap or sector edge. The supplied depths show no discrepancy above 2.5 sigma."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "A Gaia DR3 neighbour at 25.63 arcsec could reproduce the signal with a 19.95% eclipse, within the 50% threshold. The difference-image centroid is offset from the target by 11.20 arcsec, approximately 0.53 TESS pixels, at 4.98 sigma. This exceeds both centroid thresholds. The neighbour bearing and combined centroid direction are unavailable, so I cannot verify directional alignment or the reported neighbour clearance. Gaia RUWE and NSS flags were not queried."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both photometric datasets used TESS-SPOC. The QLP FIPHOT-to-TGLC transition does not apply. Sector-dependent aperture dilution can still occur within TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "The signal was recovered, so the calibrated-kill criterion does not apply. The reported 100% prior-depth completeness does not affect this verdict, and the injection details needed to audit timing drift and real-sector gaps are unavailable."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An eclipsing Gaia neighbour, an unresolved blend, or a bound companion producing the dimming.",
+  "A 2P eclipsing binary with nearly equal primary and secondary depths, or a P/2 signal with intervening transits missed.",
+  "Gap or edge systematics affecting epoch 288, momentum-dump effects on epoch 7, or sector-dependent dilution."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

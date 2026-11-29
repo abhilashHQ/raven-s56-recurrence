@@ -1,0 +1,40 @@
+{
+ "tic_id": 1032,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.94,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The 0.44\u03c3 odd/even difference and secondary FAP of 0.562 give no positive evidence for alternating eclipses. The reported test uses 20 of 22 covered epochs without identifying the two exclusions. The V-versus-U \u0394\u03c7\u00b2 of \u22122.03 lacks a sign convention. An equal-depth binary at 2P remains possible, and coverage and depth at the intermediate epochs required by P/2 are unreported."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epochs \u221286 and 9 are within 0.25 d of momentum dumps, at 0.201 d and 0.198 d. Both have partial coverage, and epoch 9 is the deepest event at 3164 \u00b1 320 ppm. Excluding both gives an approximate inverse-variance mean of 318 \u00b1 47 ppm under independent errors. A masked recurrence fit and empirical FAP are unavailable. FAP_invert is 0.004 against the 0.01 cutoff. No listed gap or sector edge is within 0.25 d, and orbit contact times are unavailable."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The recovered depth is 0.66\u03c3 below the discovery prior. S87 measures 443.6 \u00b1 92.4 ppm and S98 measures 376.5 \u00b1 48.2 ppm. Their 67.1 ppm difference is 0.64\u03c3 using the quoted white-noise errors."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "A Gaia neighbour 35.68 arcsec away could mimic the signal with a 0.91% eclipse, below the 50% cutoff. The combined centroid offset is 0.22 px at 1.73\u03c3, while S87 alone is offset by 0.78 px at 4.76\u03c3 and crosses both thresholds. S98 measures 0.14 px at 1.02\u03c3. Neighbour position angles are unavailable, so I cannot test whether the S87 displacement points toward a viable contaminant. RUWE and Gaia NSS were not queried."
+  },
+  "pipeline_mismatch": {
+   "status": "CONCERN",
+   "evidence": "The discovery prior uses TESS-SPOC and the recovery uses QLP on opposite sides of the Sector 94 extraction transition. The 0.849 depth ratio is consistent with the prior at the reported uncertainty. Sector-level aperture and detrending metadata are unavailable, leaving pipeline effects on the depth and centroid diagnostics unresolved."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Agent 1 reports a recovery, so the calibrated-kill criterion does not apply. The reported 100% injection completeness cannot be independently verified for timing drift and real-sector gaps from the aggregate value."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A catalogued neighbour contributes some or all of the apparent transit signal.",
+  "An unresolved eclipsing companion or an on-target stellar eclipsing binary produces the signal.",
+  "The true period is 2P with nearly equal eclipse depths, or P/2 with additional events at untested intermediate epochs.",
+  "Dump-adjacent cadences inflate the recurrence significance."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

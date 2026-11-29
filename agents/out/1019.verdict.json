@@ -1,0 +1,40 @@
+{
+ "tic_id": 1019,
+ "final_verdict": "UNCONSTRAINED",
+ "confidence": 0.94,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Inverse-variance weighting gives an even\u2013odd depth difference of about 1.3 sigma, rising to 1.7 sigma when I exclude the sparsely sampled epoch \u22124. Both parities contain positive dips. Transit shape, secondary eclipses, and coverage at intervening P/2 phases are unreported, leaving both aliases open."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epoch \u22124 was 0.154 d from a momentum dump and has only 12 in-transit points and a depth consistent with zero. Epoch \u22121 has a positive dip 0.164 d from a gap or sector edge. Five other positive dips are outside the 0.25 d windows for the listed events. FAP_invert is 0.004, below the 0.01 threshold. Perigee and apogee contact times are unavailable."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The pooled depth of 899.9 \u00b1 136.9 ppm is 3.26 sigma below the 2740 ppm prior. Its central estimate falls only 0.43 fitted standard deviations below the 959 ppm Gate 1 floor. Sectors 70 and 71 differ by 1.94 sigma using the quoted white-noise errors. All 452 in-transit points are accounted for by those two sectors, and the sector 1751 entry remains unverified."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "No Gaia DR3 neighbour fluxes or aperture contributions are supplied to test the 63 arcsec and 50% eclipse criteria. RUWE, Gaia NSS flags, and TPF centroid measurements are also missing, so the binarity and centroid thresholds cannot be evaluated."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both data sets are labeled TESS-SPOC, so the QLP Sector 94 transition and a TGLC pipeline mismatch are inapplicable. Sector-dependent aperture dilution or detrending remains possible with the same pipeline."
+  },
+  "completeness_null_integrity": {
+   "status": "CONCERN",
+   "evidence": "The reported 100% recovery applies at 2740 ppm. The injection timing distribution, trial counts, and treatment of actual cadence gaps are unreported, so I cannot verify at least 90% completeness after timing and gap effects. The fitted 0.153 hr timing uncertainty describes the recovered epoch. The shallower recurrence clears both detection thresholds with red-noise SNR 6.58 and combined FAP 0.004, so Gate 1 failed on depth consistency."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A planetary transit near 6.059 d whose catalog depth was overestimated or whose later depth was suppressed by dilution or detrending.",
+  "A period alias at approximately 3.029 d or 12.118 d, including a near-equal-depth eclipsing binary at the longer period.",
+  "A grazing eclipsing binary or a blend from a field star or unresolved bound companion.",
+  "Residual spacecraft or light-curve processing systematics affecting one or more epochs."
+ ],
+ "recommended_action": "LOG_UNCONSTRAINED"
+}

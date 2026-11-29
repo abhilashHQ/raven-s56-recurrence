@@ -1,0 +1,39 @@
+{
+ "tic_id": 1073,
+ "final_verdict": "REJECT_SYSTEMATIC",
+ "confidence": 0.93,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The odd/even difference is 0.31 sigma and the secondary-eclipse FAP is 0.687. The strongly V-shaped fit (ingress fraction 0.999, delta chi-squared 62.6) leaves a grazing planet or eclipsing binary plausible. The supplied evidence lacks a direct P/2 and 2P refit and a coverage check at the intervening P/2 epochs."
+  },
+  "momentum_dumps_systematics": {
+   "status": "KILL",
+   "evidence": "Epoch 120 has a depth of 29733.4 \u00b1 892.2 ppm based on nine in-transit points, 0.029 d from a momentum dump and 0.036 d from a gap or sector edge. Excluding it gives an inverse-variance mean of about 79 \u00b1 139 ppm across the other eight epochs at the reported ephemeris, assuming independent quoted errors. This estimate uses the tabulated depths. A masked Gate 1 refit and explicit perigee/apogee contact times are unavailable. FAP_invert is 0.004, below the 0.01 cutoff."
+  },
+  "sector_depth_drift": {
+   "status": "KILL",
+   "evidence": "The combined QLP depth differs from the discovery prior by 1.01 sigma. The individual sector depths, \u2212222.0 \u00b1 207.2 ppm in S56 and 1711.7 \u00b1 193.1 ppm in S83, differ by 6.83 sigma using the reported white-noise errors. Excluding epoch 120 gives about 385 \u00b1 194 ppm from the four remaining S83 epochs by inverse-variance weighting, indicating that the anomalous event accounts for much of the apparent sector discrepancy."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "A Gaia neighbour at 24.97 arcsec can reproduce the signal with a 7.67% eclipse, below the 50% viability threshold. The S83 offset is about 0.043 TESS pixels at 0.15 sigma, below both centroid thresholds. S56 and the combined result lack usable offsets. RUWE and NSS were never queried."
+  },
+  "pipeline_mismatch": {
+   "status": "CONCERN",
+   "evidence": "The S1\u201355 prior uses TESS-SPOC and the S56/S83 recovery uses QLP before Sector 94. Aperture dilution or detrending differences could affect the measured depths. The supplied evidence lacks matched-aperture or alternate-pipeline photometry to test that possibility."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Agent 1 reported a recovery. The 80% injection completeness falls below the 90% calibrated-kill threshold, and completeness after masking epoch 120 and accounting for the 35.257 hr timing uncertainty and real-sector gaps is unverified. A null after masking would therefore remain unconstrained."
+  }
+ },
+ "primary_kill_reason": "The claimed QLP recurrence depends on a single anomalously deep event adjacent to a momentum dump and a data gap or sector edge. The other eight sampled epochs are collectively consistent with zero depth at the fitted ephemeris.",
+ "unruled_out_scenarios": [
+  "A real transit missed because of timing error, sector gaps, dilution, or QLP detrending.",
+  "A nearby eclipsing binary, unresolved bound companion, or grazing stellar eclipse.",
+  "A P/2 or 2P alias that requires direct refitting."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

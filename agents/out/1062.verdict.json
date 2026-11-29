@@ -1,0 +1,40 @@
+{
+ "tic_id": 1062,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.95,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Gate 2 counted zero odd and one even event, leaving the reported 0\u03c3 odd/even result unconstrained. The two fitted depths differ by approximately 17.7\u03c3 under independent quoted errors, and the weaker event is close to a momentum dump. A 2P eclipsing binary remains viable. P/2 remains untested because coverage and depth limits at the intervening phase are absent. The V-shape statistic has no documented sign convention or threshold. The feature at phase 0.677 has SNR 14.31 and FAP 0.0083, warranting review as a possible secondary eclipse."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epoch \u22121 falls 0.076 d from a momentum dump, within the 0.25 d window. Epoch 0 falls 2.928 d from its nearest dump. Both events are more than 4 d from the reported nearest gap or sector edge. Perigee and apogee contact times are unavailable. FAP_invert is 0.004, below the 0.01 threshold. A recovery test excluding the dump-adjacent event is unavailable."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The Sector 82 recovery is 0.707 times the catalog depth, with a reported offset of \u22121.46\u03c3, within the 2.5\u03c3 criterion. Sector 82 is the only S56+ sector supplied, so sector-to-sector drift is untested."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "Of the two Gaia neighbors within 63 arcsec, the most favorable requires a 103.5% eclipse to reproduce the reported recovery depth under the supplied dilution model. If scaled from the 5116 ppm Gate 1 depth, it would require about 49% to reproduce the shallower event alone. The single-transit centroid offset is 1.20 arcsec, approximately 0.057 px, at 0.65\u03c3, below both rejection thresholds. RUWE and NSS were unqueried, and close blends remain viable."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both photometric data sets used TESS-SPOC. The QLP Sector 94 transition and TGLC photometry are irrelevant to this comparison. Sector-specific aperture and detrending effects remain untested."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so the calibrated-kill criterion does not apply. Completeness is reported as 1.0 at the catalog depth. Injection results accounting for timing drift and real-sector gaps were not supplied for independent verification."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An on-target eclipsing binary at 2P or an eccentric eclipsing binary with a secondary near phase 0.677.",
+  "A P/2 signal with intervening transits missed or undetected.",
+  "An unresolved background eclipsing binary or bound companion.",
+  "A real planet with a dump-distorted transit, leaving the apparent two-event recurrence dependent on one clean event."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

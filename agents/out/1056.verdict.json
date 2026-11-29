@@ -1,0 +1,41 @@
+{
+ "tic_id": 1056,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.94,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The 19 odd and 19 even events differ by 0.145 sigma, weakening the case for missing alternating eclipses at 2P while leaving an equal-depth binary viable. The phase-0.503 feature has FAP 0.124, leaving P/2 unconfirmed. Direct fits at P/2 and 2P are unavailable. The ingress fraction of 0.581 and V-shape delta chi-squared of 4.99 lack the model convention and threshold needed for a shape verdict."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Six of 38 covered epochs fall within 0.25 d of a momentum dump (-11, -8, -7, 0, 3, 339). Epoch 339 also lies 0.110 d from a gap or sector edge. Several deep events occur outside those windows, and FAP_invert is 0.004, below the 0.01 gate. Perigee and apogee contact times and a recovery test with affected cadences masked are unavailable."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The pooled QLP depth is 1.24 sigma below the TESS-SPOC catalog prior. Within QLP, Sector 63 is shallower than Sectors 64 and 90 by about 2.55 and 2.54 sigma, respectively, assuming independent white-noise errors. This warrants checking sector-dependent dilution and detrending."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "At least one of 59 Gaia neighbours within 63 arcsec can reproduce the depth with a 1.18% eclipse, below the 50% threshold. The combined centroid offset is about 0.081 px at 0.90 sigma, below both rejection thresholds. Difference imaging disfavors the neighbour at 20.8 arcsec. The supplied data lack a source-by-source assessment of closer plausible neighbours, and Gaia RUWE and NSS were unqueried."
+  },
+  "pipeline_mismatch": {
+   "status": "CONCERN",
+   "evidence": "QLP measured 74.1% of the TESS-SPOC catalog depth. All recovery sectors precede Sector 94, ruling out that release boundary as the cause of the measured drift. Sector-dependent aperture dilution or detrending could still explain the shallower Sector 63 result. Matched-aperture or independent extractions are unavailable."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal and reports 100% injection completeness at the catalog depth. The timing-drift and real-gap requirements for a calibrated non-detection do not apply."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An on-target grazing or nearly equal-depth eclipsing binary at 2P",
+  "A P/2 alias with weak events between the fitted transit epochs",
+  "An unresolved bound eclipsing companion or a closer Gaia blend within the centroid localization uncertainty",
+  "A real planet whose measured depth varies with QLP aperture dilution or detrending",
+  "A recovered signal whose significance changes after masking spacecraft-event cadences"
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

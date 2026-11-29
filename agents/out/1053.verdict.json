@@ -1,0 +1,40 @@
+{
+ "tic_id": 1053,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.94,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The reported odd/even difference is 0.015\u03c3 across 39 evaluated events, giving no evidence of alternating depths at 0.616421 d. A nearly equal-depth eclipsing binary at 1.232842 d remains possible. The shape statistic lacks a sign convention, and no fold at 0.3082105 d or test of its intervening transit phases was supplied."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Seven events fall within 0.25 d of a momentum dump. Epochs \u221219 and 20 fall within 0.25 d of a gap or sector edge. FAP_invert is 0.004, below the 0.01 cutoff, and several of the deepest events fall outside both exclusion windows. I have no perigee or apogee contact times or masked recurrence test to assess whether those cadences materially affect the recovery."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The recovered depth of 345.3 \u00b1 48.3 ppm agrees with the 316 ppm catalog prior at the reported 0.37\u03c3, below the 2.5\u03c3 threshold. Sector 63 is the sole recovery sector, so later sector-to-sector depth drift cannot be assessed."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "A Gaia DR3 neighbour at 28.67 arcsec needs only a 37.4% eclipse to mimic the signal. The difference-image centroid offset from the target is about 1.15 pixels, above the 0.20-pixel threshold, with significance of only 1.50\u03c3. The neighbour's position angle is unavailable, and the reported centroid does not establish exclusion of that neighbour. I therefore dispute the Gate 2 clearance. Gaia RUWE and NSS were unqueried."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the catalog prior and Sector 63 photometry used TESS-SPOC. The QLP Sector 94 transition and a TGLC photometry mismatch are inapplicable."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Sector 63 passed the recurrence gate with red-noise SNR 7.15 and combined FAP 0.004. The reported 45% injection completeness is below the 90% calibrated-kill threshold, and no timing-and-gap-adjusted result establishes higher completeness. The data would leave a null unconstrained."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "The Gaia DR3 neighbour at 28.67 arcsec hosts a diluted eclipsing binary.",
+  "A nearly equal-depth eclipsing binary produces the signal at twice the catalog period, or an untested half-period alias fits the data.",
+  "An unresolved bound companion hosts the signal.",
+  "Momentum-dump or gap-adjacent cadences materially contribute to the Sector 63 recovery."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

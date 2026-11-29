@@ -65,3 +65,14 @@ Procedure: pass 1 (no cutouts) identifies RECOVERED targets and their S56+ secto
 `results/pilot_unfollowed.csv` (pass 2, final; pass 1 in `results/unfollowed_pass1_nocutouts.csv`, Gate 1 identical): 11 RECOVERED, 9 KILLED (5 Tier B), 130 UNCONSTRAINED. Gate 2: 10 PASS_PLANET_CANDIDATE, 1 FAIL_EB_OE_SEC (TIC 147285336).
 Median per-target completeness is 0.05 (controls 1.0): median RAVEN depth 962 ppm for the unfollowed vs 6,480 ppm for CP/KP controls. Sensitivity of S56+ FFI data, not the method, limits the kill list.
 For agent audit: TIC 171398153 (centroid offset 52", z=3.7, below the kill bar) and TIC 69369434 (degenerate centroid fit, recovered/prior depth 2.0, completeness 0.15).
+
+## 15. Two-agent layer, first run (Codex CLI, gpt-6.2-sol), 2026-11-29
+- Backend: each agent call is a separate `codex exec --ephemeral` session, read-only sandbox, empty working dir, web search off. Agent 2 is a fresh session that sees only the evidence JSON and Agent 1's dossier. Prompts are unchanged from agent_prompts.py. The schema was made strict (additionalProperties false, all keys required) because structured output requires that.
+- Blinding: agents/build_evidence.py drops label, fp_class, source and ntransits_prior and assigns anonymous ids (agents/blind_key.csv). It re-runs Gate 1 with the same seed (identical to the pilot) to expose FAP_shift/FAP_invert, per-transit coverage with distance to momentum dumps and gaps, per-sector depths, and per-sector centroids.
+- 76/131 completed before the Codex account hit its usage limit. A runner bug cached empty outputs as dossiers. Fixed: empty output or a nonzero exit now raises, and the empty files were deleted.
+- Partial result (results/agent_layer.csv):
+  - Gate 2 PASS: controls 36/36 HOLD, negatives 12/12 HOLD. Zero discrimination.
+  - Gate 2 FAIL: 9/9 REJECT_FP_EB, which only echoes Gate 2.
+  - KILLED: 6/6 downgraded to UNCONSTRAINED because the evidence did not describe the injection protocol.
+  - Unfollowed: 100519629 is REJECT_SYSTEMATIC (single deep event next to a dump) and 69369434 is UNCONSTRAINED (single event). Both were flags we expected. 171398153 is HOLD, and the agent found a 5.2σ sector-71 vs 72 depth drift.
+- Root cause: the rubric gives no CLEAR thresholds and no promotion criterion, so any unquantified alternative (2P alias, unresolved companion) becomes a CONCERN and then a HOLD. Taken to Neon before changing anything.

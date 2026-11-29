@@ -1,0 +1,40 @@
+{
+ "tic_id": 1037,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.97,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The odd/even difference is 0.035 sigma across 30 events of each parity, with no significant secondary. Equal-depth eclipses at 2P (2.674692 d) remain viable. The supplied shape statistic has no documented decision threshold, and there is no explicit search for intervening events at P/2 (0.668673 d)."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Four of 63 covered epochs fall within 0.25 d of a momentum dump: -239, 5, 10, and 21. The nearest reported gap or sector edge is 0.307 d away. Perigee and apogee contact times are unavailable. FAP_invert is 0.004, below the 0.01 cutoff. A recurrence test excluding the four dump-adjacent epochs is missing."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The combined depth differs from the catalog prior by -0.66 sigma. Sector 87 measured 1007.8 \u00b1 161.9 ppm and Sector 98 measured 1100.9 \u00b1 81.4 ppm, a 0.51 sigma difference using the reported white-noise errors."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "One of three Gaia neighbours can reproduce the transit with an eclipse depth of 10.77%, below the 50% threshold. It lies 22.94 arcsec away and is 4.51 mag fainter. Both sector centroid offsets and their uncertainties are null, so the 0.20 px and 3.5 sigma criteria cannot be evaluated. Gaia RUWE and NSS were unqueried."
+  },
+  "pipeline_mismatch": {
+   "status": "CONCERN",
+   "evidence": "QLP Sectors 87 and 98 straddle the reported Sector 94 transition. Sector-level extraction and aperture metadata are missing. The QLP-to-TESS-SPOC depth ratio of 0.861 is compatible with modest dilution or detrending differences, and the sector depths show no significant shift across the boundary."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal at red-noise SNR 12.46. The reported 100% completeness at the prior depth does not enter this disposition. The injection timing and gap treatment cannot be audited from the supplied summary."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A Gaia-resolved nearby eclipsing binary, including the neighbour 22.94 arcsec away. SG1 time-series photometry can localize the eclipse.",
+  "An unresolved bound companion hosting the eclipse, or an eclipsing binary with nearly equal eclipse depths at 2P.",
+  "A P/2 alias with intervening events below the available sensitivity or in gaps.",
+  "Residual spacecraft effects in dump-adjacent transits or pipeline-dependent dilution."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

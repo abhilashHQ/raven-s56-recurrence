@@ -1,0 +1,39 @@
+{
+ "tic_id": 1001,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.96,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The odd/even difference is 0.89\u03c3, with signal in both parity groups. The secondary search returned FAP 0.843, and \u0394\u03c7\u00b2 = 1.68 gives little leverage on transit shape. A nearly equal-depth eclipsing binary at 2P could pass these checks. The dossier supplies no dedicated P/2 test at the intervening phases."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epochs \u22129, \u22128, and 12 are within 0.25 d of a momentum dump. Epochs \u221217, \u221211, 12, and 21 are within 0.25 d of a gap or sector edge. Epoch 12 has three in-transit points. FAP_invert = 0.004 is below the 0.01 ceiling, and several deep events lie outside the listed exclusion windows. Perigee and apogee contact times and a recovery test with the flagged epochs masked are unavailable."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The recovered depth is 2802.1 \u00b1 278.3 ppm, with a reported 0.21\u03c3 difference from the 2675.7 ppm discovery prior. The separate Sector 74 estimate is 2693.4 \u00b1 235.3 ppm. Only one late sector is available, so late-sector depth variability is untested."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "A Gaia neighbour 12.97 arcsec away could mimic the signal with a 0.451% eclipse. The Sector 74 centroid offset is 7.12 arcsec, about 0.34 TESS pixels and 3.39\u03c3. It exceeds the 0.20 px threshold and falls just below the 3.5\u03c3 threshold. Neighbour position angles are unavailable for a directional check. The aggregate offset of 96.75 arcsec at 0.059\u03c3 is unreconciled with the sector measurement, leaving the reported neighbour clearance unsupported. RUWE and Gaia NSS were unqueried."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both light curves used TESS-SPOC. The QLP Sector 94 transition and a TGLC-to-SPOC pipeline mismatch are inapplicable. Same-pipeline photometry leaves aperture-dependent blending possible."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The reported 90% completeness is therefore immaterial to the verdict. The dossier does not show how the injections handled the 5.142 hr timing uncertainty and real-sector gaps."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A nearby Gaia eclipsing binary whose diluted eclipse produces the recovered signal.",
+  "An on-target or unresolved blended eclipsing binary, including a nearly equal-depth 2P alias or a grazing eclipse.",
+  "A genuine on-target planetary transit at the recovered period."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

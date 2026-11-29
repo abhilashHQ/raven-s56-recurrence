@@ -1,0 +1,40 @@
+{
+ "tic_id": 1070,
+ "final_verdict": "UNCONSTRAINED",
+ "confidence": 0.97,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The two depths differ by 1902 ppm, a nominal 3.47\u03c3 assuming independent errors. The second window shows a brightening and lies 0.065 d from a momentum dump, so the contrast cannot establish a 2P alias. Coverage at the intervening P/2 phase and transit morphology are unreported."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "The second window is 0.065 d from a momentum dump, inside the \u00b10.25 d threshold. The first is 1.9 d from the nearest dump, and both windows are more than 3.7 d from the nearest reported gap or sector edge. FAP_invert is elevated at 0.4024. Perigee and apogee contact timings are unreported."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The Gate 1 depth is 441.5 \u00b1 334.7 ppm, with a reported z-score of \u22122.89 versus the 1908.6 ppm catalog prior. Red-noise SNR is 1.32, leaving the depth shift uncertain. Sector 62 is the only later sector, so sector-to-sector drift cannot be assessed."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "Gaia DR3 neighbour photometry within 63 arcsec, target RUWE and NSS status, and TPF centroid shifts are all unreported. The \u226450% neighbour eclipse and \u22650.20 px at \u22653.5\u03c3 centroid criteria cannot be evaluated."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both datasets used TESS-SPOC. The QLP Sector 94 transition and a TGLC comparison do not apply. Aperture dilution can still vary within TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "CONCERN",
+   "evidence": "The reported 90% completeness at the catalog-prior depth equals the cutoff. The dossier does not show whether injections sampled propagated timing uncertainty and preserved the actual Sector 62 gaps. The reported 0.264 hr uncertainty on the best reference epoch and the two covered windows do not verify those conditions."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A real planet whose Sector 62 signal fell below the recovery threshold because of timing drift, lower apparent depth, or spacecraft systematics.",
+  "A true period of P/2 or 2P, including an eclipsing binary at 2P.",
+  "An unresolved companion or nearby eclipsing source contaminating the target aperture.",
+  "An instrumental or photometric origin for the catalog signal."
+ ],
+ "recommended_action": "LOG_UNCONSTRAINED"
+}

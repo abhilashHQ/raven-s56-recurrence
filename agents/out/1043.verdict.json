@@ -1,0 +1,41 @@
+{
+ "tic_id": 1043,
+ "final_verdict": "UNCONSTRAINED",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The six fitted events include three odd and three even epochs. Inverse-variance weighting gives a nominal odd/even depth difference of about 1.2\u03c3. A near-equal-depth eclipsing binary at 2P remains possible. The evidence lacks transit-shape measurements and coverage or depth limits at the intervening P/2 phases."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epochs \u221270 and 31 lie 0.040 d and 0.229 d from momentum dumps, both within the 0.25 d window. The nearest reported gap or sector edge is 0.947 d away. Perigee and apogee contact times are unavailable. FAP_invert is 0.008, below the 0.01 gate limit. FAP_shift drives the failure at 0.0439, and the evidence lacks a significance test after masking the two dump-adjacent events."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The pooled S56+ depth differs from the S1\u201355 prior by 1.47\u03c3. Using the reported white-noise errors in quadrature, S94 is shallower than S67 by 2.77\u03c3 and S104 by 2.91\u03c3. These nominal pairwise differences flag sector depth variation, with correlated errors and extraction differences unresolved."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "A neighbour eclipsing by 50% would need to contribute about 5.0% of the baseline aperture flux to reproduce the fitted 25,024.5 ppm depth. The evidence lacks Gaia DR3 sources and aperture flux contributions within 63 arcsec, target RUWE and NSS flags, and TPF centroid measurements against the 0.20 px and 3.5\u03c3 thresholds."
+  },
+  "pipeline_mismatch": {
+   "status": "CONCERN",
+   "evidence": "The S1\u201355 prior uses TESS-SPOC and the later sectors use QLP. Aperture dilution or detrending could contribute to the pooled depth ratio of 0.704 and the shallower S94 fit. The evidence lacks per-sector extraction provenance across the S94 FIPHOT-to-TGLC boundary and matched-aperture photometry, so the pipeline contribution cannot be quantified."
+  },
+  "completeness_null_integrity": {
+   "status": "CONCERN",
+   "evidence": "Per-target injection completeness at the prior depth is 10%, below the 90% calibrated-kill threshold. The evidence does not verify how injections accounted for the 0.165 hr reference-epoch uncertainty, propagated timing drift, or actual sector gaps. The reported recovery rate already precludes a calibrated exclusion."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A real planetary transit that fails the empirical recurrence gate.",
+  "An on-target or blended eclipsing binary, including a near-equal-depth binary at 2P.",
+  "A signal at P/2 with intervening events that lack coverage or depth constraints.",
+  "A Gaia-resolved nearby eclipsing binary or an unresolved bound companion.",
+  "Spacecraft or extraction systematics affecting the fitted events, their depths, or the recurrence statistic."
+ ],
+ "recommended_action": "LOG_UNCONSTRAINED"
+}

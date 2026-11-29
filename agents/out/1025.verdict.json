@@ -1,0 +1,40 @@
+{
+ "tic_id": 1025,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.92,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The odd/even difference is 1.27\u03c3 with two events in each group. The shape statistic (\u0394\u03c7\u00b2 = \u22120.43) and secondary search (FAP 0.716) give no affirmative EB evidence. Coverage of missing epoch 1 and of the intermediate transits predicted at P/2 is unspecified. Nearly equal eclipse depths at 2P remain compatible with the odd/even result."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "The closest momentum dump is 0.54 d away and the closest gap or sector edge is 0.777 d away. Both exceed the 0.25 d exclusion window. FAP_invert is 0.004, below the 0.01 limit. Orbit perigee and apogee contact times are unavailable."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The recovered depth is 0.758 times the prior and differs by \u22121.18\u03c3, below the 2.5\u03c3 threshold. Sector 74 is the sole recovery sector, so S56+ inter-sector drift is untested."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "One of three catalogued neighbours can reproduce the depth with a 9.81% eclipse at 32.77\u2033 separation. The aggregate difference-image offset of 3.45\u2033 (about 0.16 px) at 1.88\u03c3 favors a source near the target and falls below both veto thresholds. The sector offset is about 0.15 px and 4.3\u03c3 using its reported uncertainty, meeting only the significance threshold. The supplied positions are insufficient to verify clearance for all three neighbours. RUWE and NSS were unqueried."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The catalog prior and Sector 74 recovery both use TESS-SPOC. The QLP FIPHOT-to-TGLC transition is inapplicable."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Sector 74 recovered the signal at red-noise SNR 18.17 and combined FAP 0.004. Reported completeness is 1.0 at the prior depth. The calibrated-null test is inapplicable."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "Contamination from a catalogued neighbour whose position was omitted from the supplied centroid comparison.",
+  "An unresolved bound eclipsing binary or an on-target eclipsing stellar companion, including a nearly equal-depth binary at 2P.",
+  "A P/2 ephemeris if the intervening transits were missed.",
+  "Orbit-contact systematics pending event-by-event timing checks."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

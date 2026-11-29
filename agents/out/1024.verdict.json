@@ -1,0 +1,40 @@
+{
+ "tic_id": 1024,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.93,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The 0.25\u03c3 odd/even difference and consecutive strong transits provide no evidence of alternating depths or missing events. A nearly equal-depth eclipsing binary at 2P remains viable. The reported ingress fraction of 0.569 and V-versus-U statistic of 419.96 lack the definitions needed to classify the shape. The secondary search found no significant signal, but coverage and sensitivity at phase 0.5 were not reported, leaving P/2 incompletely tested."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Five epochs fall within 0.25 d of momentum dumps (-129, -40, 4, 46, 48), and two fall within 0.25 d of a listed gap or sector edge (-130, -35). Epoch 46 is 0.001 d from a dump and has only two in-transit points and no baseline points. Several strong events remain outside the listed windows. The inversion FAP of 0.004 exceeds the shift FAP of 0.002 and remains below the 0.01 threshold. Separate perigee and apogee contact times were unavailable."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The reported discovery-to-recovery difference is -1.43\u03c3, below the 2.5\u03c3 threshold. Sectors 73 and 79 differ by 1307.7 ppm, or 6.6\u03c3 using the quoted white-noise errors. Two shallow events in sector 73 coincide with a dump or a gap/edge window, while its other two listed events are near 13000 ppm. Refit sector depths after masking flagged events and account for correlated noise before attributing the spread to dilution or a blend."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The most favorable of five Gaia DR3 neighbours within 63 arcsec would require a 141.5% eclipse, above the 50% threshold. The combined centroid offset is 0.074 px at 0.90\u03c3. Sector 79 reaches about 6.1\u03c3 using its quoted uncertainty, but its offset is only 0.116 px. No reported offset meets both centroid thresholds. Gaia RUWE and NSS were unqueried, leaving close companions unresolved."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both photometric datasets used TESS-SPOC. The QLP Sector 94 FIPHOT-to-TGLC transition is outside the listed sectors. Sector-specific apertures and detrending within TESS-SPOC could still affect measured depths."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "The signal was recovered, so the calibrated-kill completeness threshold does not apply. The reported 100% completeness is at the prior depth. Gate 1 lists 20 covered transits and 693 in-transit points, while the detailed tables list 21 events and 695 points. The two-point epoch 46 could explain the tally differences, but the inclusion rule is undocumented."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A nearly equal-depth eclipsing binary at 2P, or a grazing eclipsing binary at the reported period.",
+  "A P/2 signal with alternating events missed or below the sensitivity of the phase-0.5 search.",
+  "A sub-arcsecond bound eclipsing binary or an uncatalogued close blend.",
+  "A genuine transit whose fitted depth is biased by momentum dumps, gaps, or sector-dependent dilution."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

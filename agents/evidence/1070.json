@@ -1,0 +1,79 @@
+{
+ "tic_id": 1070,
+ "raven_id": null,
+ "discovery": {
+  "pipeline": "TESS-SPOC S1-55 (catalog prior)",
+  "period_d": 9.407931,
+  "t0_btjd": 2263.1986,
+  "duration_hr": 2.193,
+  "depth_ppm": 1908.6,
+  "rstar_rsun": 0.701
+ },
+ "deterministic_verdict": "KILLED",
+ "out_of_sample": {
+  "sectors": [
+   62
+  ],
+  "pipeline": "TESS-SPOC",
+  "n_points": 9572
+ },
+ "gate1": {
+  "passed": false,
+  "thresholds": {
+   "snr_red_min": 5.0,
+   "fap_max": 0.01,
+   "depth_ratio_bounds": [
+    0.35,
+    2.5
+   ],
+   "window_n_sigma": 6.0,
+   "kill_completeness_min": 0.9
+  },
+  "best_period_d": 9.407931,
+  "best_t_ref_btjd": 2997.0008,
+  "sigma_t_ref_hr": 0.264,
+  "depth_ppm": 441.5,
+  "depth_err_ppm": 334.7,
+  "depth_ratio_to_prior": 0.231,
+  "depth_zscore_vs_prior": -2.89,
+  "snr_white": 1.42,
+  "snr_red": 1.32,
+  "red_noise_beta": 1.077,
+  "fap_shift": 0.3393,
+  "fap_invert": 0.4024,
+  "fap_combined": 0.4024,
+  "n_transits_covered": 2,
+  "n_in_transit_pts": 79,
+  "per_target_injection_completeness_at_prior_depth": 0.9
+ },
+ "per_transit": [
+  {
+   "epoch": 0,
+   "t_mid_btjd": 2997.0008,
+   "n_in": 40,
+   "n_oot": 138,
+   "depth_ppm": 1381.4,
+   "depth_err_ppm": 385.8,
+   "nearest_momentum_dump_d": 1.9,
+   "nearest_gap_or_sector_edge_d": 3.927
+  },
+  {
+   "epoch": 1,
+   "t_mid_btjd": 3006.4087,
+   "n_in": 39,
+   "n_oot": 138,
+   "depth_ppm": -520.6,
+   "depth_err_ppm": 389.3,
+   "nearest_momentum_dump_d": 0.065,
+   "nearest_gap_or_sector_edge_d": 3.704
+  }
+ ],
+ "per_sector_depth": [
+  {
+   "sector": 62,
+   "depth_ppm": 408.0,
+   "depth_err_white_ppm": 252.7,
+   "n_in": 79
+  }
+ ]
+}

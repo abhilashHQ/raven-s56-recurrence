@@ -1,0 +1,40 @@
+{
+ "tic_id": 1017,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.94,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The reported odd/even difference is 0.51 sigma with three odd transits and one even transit, leaving a 10.905296 d eclipsing binary with similar eclipse depths viable. The shape comparison is inconclusive and the secondary search returned FAP 0.547. Coverage and eclipse limits at the intervening half-period windows are unavailable, so the 2.726324 d alias remains untested."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epoch -1 is 0.007 d from a momentum dump and is about 850 ppm shallower than the mean of the other three events. The other three are at least 0.977 d from recorded dumps. All reported gap or sector-edge distances exceed 0.25 d, while perigee and apogee times are unavailable. FAP_invert is 0.004, below the 0.01 gate. I would repeat the recovery and odd/even tests with epoch -1 excluded."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The Sector 81 recovery is 0.876 times the catalog depth, with a reported difference of -0.62 sigma, below the 2.5 sigma threshold. Sector 81 is the only S56+ sector available, so depth drift between later sectors is untested."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "At least one Gaia neighbour within 63 arcsec can reproduce the depth with a 7.9% eclipse, below the 50% threshold. The difference image disfavors the identified neighbour at 23.69 arcsec. The measured offset is about 0.12 TESS pixels at 1.30 sigma, below both centroid rejection thresholds. The evidence provides no neighbour-by-neighbour localization check for the other sources. Gaia RUWE and NSS were unqueried."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both photometric datasets used TESS-SPOC. The QLP Sector 94 transition and TGLC extraction do not apply. Sector-dependent aperture dilution remains untested."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Sector 81 recovered the signal, so the calibrated-null test does not apply. The reported 100% injection completeness at the prior depth has no documented timing-drift or real-gap treatment in the supplied evidence."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A 10.905296 d eclipsing binary with similar primary and secondary eclipse depths.",
+  "A 2.726324 d alias if the intervening eclipse windows lack adequate coverage or sensitivity.",
+  "An eclipsing source within the centroid localization uncertainty, including a bound companion or unresolved blend.",
+  "Momentum-dump distortion of epoch -1 that biases the inferred depth and odd/even comparison."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

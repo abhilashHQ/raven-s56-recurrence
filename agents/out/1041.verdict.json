@@ -1,0 +1,40 @@
+{
+ "tic_id": 1041,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.95,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Gate 2 reports a 1.63\u03c3 odd/even difference. Excluding the momentum-dump transit at epoch 2, I get inverse-variance weighted depths of about 417 ppm for even epochs and 353 ppm for odd epochs, a nominal 3.3\u03c3 difference assuming independent quoted errors. The 2P eclipsing-binary interpretation warrants a joint fit that accounts for sector and correlated noise. The V/U statistic has an unspecified sign convention, and the record lacks a coverage test for the intervening P/2 transit windows."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epoch 2 coincides with a momentum dump and has the shallowest measured depth, 249.5 \u00b1 45.9 ppm. Every other listed transit is at least 0.277 d from a dump, and the nearest listed gap or sector edge is 0.371 d away. FAP_invert is 0.004, below the 0.01 gate threshold. Orbit-contact times and a recovery fit with epoch 2 masked are unavailable."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The pooled depth differs from the S1\u201355 prior by 0.69\u03c3. Sector 71 is 58.5 ppm shallower than Sector 70, a nominal 2.55\u03c3 difference using the quoted white-noise errors, and 59.3 ppm shallower than Sector 86 at 2.19\u03c3. The record lacks a sector-depth refit that masks epoch 2 and accounts for correlated noise."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The sole listed Gaia neighbour within 63 arcsec would require a fractional eclipse depth of 11.70 under the supplied dilution model, above the 0.50 threshold. RUWE and Gaia NSS were unqueried. The 98.2 arcsec centroid offset has a reported significance of about 0.00020\u03c3, leaving the source location unconstrained."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both data sets used TESS-SPOC. The QLP-to-TGLC transition is outside the supplied sectors. Sector-dependent aperture dilution remains possible within TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal with red-noise SNR 28.42 and combined FAP 0.004. The reported 100% injection completeness is outside the scope of the calibrated-kill audit for this detection."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An eclipsing binary at 2P with similar primary and secondary depths",
+  "A P/2 alias if intervening transit windows lack adequate coverage",
+  "An unresolved background eclipsing binary or eclipsing bound companion",
+  "A real planet with apparent depth variation from sector-dependent dilution or momentum-dump contamination"
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

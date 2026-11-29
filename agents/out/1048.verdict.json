@@ -1,0 +1,40 @@
+{
+ "tic_id": 1048,
+ "final_verdict": "REJECT_FP_EB",
+ "confidence": 0.87,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The odd/even difference is 1.33 sigma, with many positive-depth events in both parities. Epoch 9 is absent from the table and epoch 13 has negative fitted depth, with no consistent alternating pattern. The V-shaped profile favors a grazing geometry and leaves a near-equal-depth EB at 2P viable. The half-phase secondary has FAP 1.0, leaving P/2 unsupported. Alias-specific coverage and sensitivity are unavailable."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epoch -89 has an anomalous depth of 378948 ppm from 13 in-transit and 17 out-of-transit points, 0.173 d from a momentum dump. Epoch 5 is 0.168 d from a gap or sector edge. Perigee and apogee contact times are unavailable. FAP_invert is 0.004, below the 0.01 threshold. The other recurring dips weaken a purely spacecraft-driven explanation."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The reported QLP versus TESS-SPOC depth difference is 1.81 sigma in magnitude. Sector 93 reports 19511 ppm versus 7424 to 8669 ppm in Sectors 100 to 103. The eight listed Sector 93 depths after excluding epoch -89 average about 9353 ppm. This is a simple mean, and a masked sector refit is unavailable. Sectors 101 and 102 still differ by 1245 ppm, or 3.9 sigma using the quoted white-noise errors."
+  },
+  "neighbour_neb_contamination": {
+   "status": "KILL",
+   "evidence": "At least one Gaia neighbour within 63 arcsec can mimic the signal with a 16.8% eclipse. The aggregate difference-image offset is 6.42 arcsec, about 0.31 TESS pixels, at 3.71 sigma. Sectors 101 and 103 independently place the dimming northeast of the target at about 7.0 and 6.0 arcsec. I favor an off-target blend. The Gaia candidate at 48.29 arcsec has no supplied position angle and lies well beyond the measured offset, so the source association is unverified. Target RUWE and Gaia NSS status are unavailable."
+  },
+  "pipeline_mismatch": {
+   "status": "CONCERN",
+   "evidence": "The prior uses TESS-SPOC and the recovery uses QLP on both sides of the reported Sector 94 FIPHOT-to-TGLC transition. Aperture dilution and detrending could shift the measured depth. The Sector 93 anomaly confounds attribution to the transition, and the evidence includes no matched-aperture comparison or common detrending refit."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal at red-noise SNR 57.47 and combined FAP 0.004. The reported 100% injection completeness at the prior depth is ancillary to this recovery. The evidence does not establish how the injections sampled propagated timing drift and real-sector gaps."
+  }
+ },
+ "primary_kill_reason": "The repeated northeast displacement of the dimming source exceeds the aggregate centroid thresholds. Together with a viable Gaia blend and a grazing V shape, it makes a blended eclipsing system the leading explanation. The individual source remains unidentified.",
+ "unruled_out_scenarios": [
+  "An eclipsing binary associated with a Gaia neighbour or an unresolved background source",
+  "A near-equal-depth eclipsing binary at twice the recovered period",
+  "A planet transiting an off-target star or a bound companion",
+  "An on-target grazing planet or eclipsing binary if the difference-image centroids share a systematic bias"
+ ],
+ "recommended_action": "REJECT_FP"
+}

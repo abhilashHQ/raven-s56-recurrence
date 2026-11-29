@@ -1,0 +1,40 @@
+{
+ "tic_id": 1068,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.97,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The reported odd/even difference is 1.63\u03c3 and all nine predicted epochs have coverage. Excluding epoch 0, the listed depths give even and odd means of 3108 and 2212 ppm, a nominal 2.55\u03c3 difference if the listed errors are independent. This warrants a direct 2P fit. The secondary FAP is 0.323, the V-shape statistic lacks a decision threshold, and the evidence contains no test of the intervening P/2 phases."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "All listed midpoints are more than 0.25 d from the nearest dump and listed gap or sector edge. Perigee and apogee contact times are unavailable. Epoch 0 measures 23,831 \u00b1 1,011 ppm from 14 points and is 0.28 d from a dump. Its nominal transit window overlaps the dump's 0.25 d window, though actual cadence overlap is unknown. FAP_invert is 0.004, below 0.01. The evidence contains no recurrence or false-alarm rerun excluding epoch 0."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The reported depth comparison with the catalog prior is \u22120.86\u03c3, within the 2.5\u03c3 limit. The separate Sector 92 estimate is 3300.6 \u00b1 180.3 ppm with a white-noise error. Only one S56+ sector is available, so sector-to-sector variation is untested."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "A Gaia neighbour 58.18 arcsec away could reproduce the signal with a 7.32% eclipse. The centroid offset is about 3.73 pixels at 0.13\u03c3, far below the 3.5\u03c3 threshold. The centroid cannot assign the source to a neighbour or support the recorded NEB clearance. RUWE and Gaia NSS were unqueried."
+  },
+  "pipeline_mismatch": {
+   "status": "CONCERN",
+   "evidence": "Sector 92 QLP predates the Sector 94 FIPHOT-to-TGLC transition. The fitted QLP depth is 0.823 times the TESS-SPOC prior, consistent at the reported precision. Aperture dilution and detrending remain plausible contributors to the depth difference. No matched-aperture or same-sector cross-pipeline check is supplied."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "The signal was recovered, so no calibrated rejection is at issue. The reported 95% completeness at the prior depth comes without enough injection detail to verify how the 8.544 hr timing uncertainty and real gaps were sampled."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A Gaia-resolved neighbouring eclipsing binary supplies the signal.",
+  "An unresolved blend or bound eclipsing companion supplies the signal.",
+  "An eclipsing binary at 2P produces similar primary and secondary depths, or intervening P/2 events went untested.",
+  "An instrumental or detrending excursion at epoch 0 inflates the reported recurrence significance."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

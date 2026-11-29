@@ -1,0 +1,40 @@
+{
+ "tic_id": 1021,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.91,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Both parities have detections. The odd/even difference is 0.36\u03c3 and the secondary has FAP 0.343. An equal-depth eclipsing binary at 2P remains possible. The evidence lacks a coverage and depth test at interleaved P/2 phases. The reported V-shape \u0394\u03c7\u00b2 of 8.80 has no stated sign convention or rejection cutoff."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "The deepest transit occurred 0.036 d from a momentum dump, inside its nominal transit window. It was 1,353 ppm deeper than epoch -1, a 7.0\u03c3 difference using the quoted errors. Four other events lie outside the 0.25 d window around reported dumps, gaps and sector edges. FAP_invert is 0.004, below the 0.01 gate threshold. Perigee and apogee contact times are missing. I would check how masking the dump affects the depth, morphology and alias diagnostics before promotion."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The recovered depth is 0.862 times the catalog depth, with a reported difference of -0.69\u03c3 against a 2.5\u03c3 concern threshold. Sector 69 is the only follow-up sector, so depth drift across follow-up sectors remains untested."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "Gaia DR3 returned zero neighbours within 63 arcsec. The centroid offset is 2.46 arcsec, about 0.12 pixels, at 1.38\u03c3 using the effective uncertainty. Both values fall below the rejection thresholds of 0.20 pixels and 3.5\u03c3. RUWE and NSS were unqueried, leaving unresolved companions and blends open."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The catalog prior and Sector 69 both used TESS-SPOC. The QLP FIPHOT-to-TGLC transition at Sector 94 is inapplicable."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "The signal was recovered, so calibrated-kill criteria are inapplicable. Reported injection completeness is 100% at the prior depth. The summary provides no injection details for checking how timing drift and real-sector gaps were handled."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A real planet at the reported period with the deepest event biased by the momentum dump.",
+  "An eclipsing binary at 2P with nearly equal primary and secondary eclipse depths.",
+  "A P/2 signal with interleaved events whose coverage and depths remain untested.",
+  "An unresolved background eclipsing binary or close bound companion."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

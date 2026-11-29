@@ -1,0 +1,40 @@
+{
+ "tic_id": 1018,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.92,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Gate 2 reports a 0.037\u03c3 odd/even difference from one odd and two even events. Similar eclipse depths leave a 24.55425 d eclipsing binary viable. Coverage of the predicted 6.13856 d events and the unlisted 12.27713 d epochs is unspecified. The ingress fraction of 0.438 warrants a shape review, and the sign convention for v_dchi2 = 282.5 is missing. The secondary at phase 0.51 has FAP 0.289."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "The closest reported momentum dump was 0.860 d away and the closest gap or sector edge was 0.372 d away, both outside \u00b10.25 d. FAP_invert = 0.004 is below the 0.01 gate threshold. Perigee and apogee contact times are absent, so their proximity remains unverified."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The recovered depth is 25.3% shallower than the S1\u201355 catalog prior, with a reported discrepancy of 1.26\u03c3 against the 2.5\u03c3 threshold. Sectors 70 and 71 differ by 72.8 ppm, or 0.40\u03c3 using the quoted independent white-noise errors. The prior depth uncertainty is absent, so the reported 1.26\u03c3 cannot be independently reproduced."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "Neither of the two Gaia neighbours within 63 arcsec can supply the signal under the reported dilution model. The minimum required eclipse depth is 161.8%. The combined centroid offset is about 0.080 px at 0.93\u03c3. Sector 70 reaches about 3.87\u03c3 at 0.125 px, below the 0.20 px threshold, and Sector 71 shifts in the opposite direction. The centroid analysis lists four transit uses versus three covered photometric events, with the event selections unspecified. RUWE and NSS remain unchecked."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The prior and recovery both used TESS-SPOC. The QLP Sector 94 transition and TGLC are inapplicable. Aperture and detrending metadata are absent, leaving any within-pipeline contribution to the depth difference untested."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "The signal was recovered. The reported 100% injection completeness applies at the prior depth and does not establish completeness at the alias periods or for a timing-drift or gap-sensitive null."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An on-target or unresolved eclipsing binary, including a nearly equal-depth binary at 24.55425 d.",
+  "A 6.13856 d signal if the additional predicted events fell in gaps or lacked usable coverage.",
+  "A grazing planet or an unresolved or uncatalogued eclipsing blend.",
+  "An instrumental signal associated with an unverified perigee or apogee contact."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

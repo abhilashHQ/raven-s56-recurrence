@@ -1,0 +1,40 @@
+{
+ "tic_id": 1029,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.97,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "All four predicted events at P were observed. The odd/even difference is 0.34 sigma, the V-versus-U delta chi-squared is 0.30, and the secondary search found no significant eclipse. Nearly equal eclipses at 2P (14.297830 d) could pass these checks. Coverage and depths at the intervening P/2 epochs (3.5744575 d) were unreported."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "The closest momentum dump and gap or sector edge were 0.995 d and 0.993 d away, both outside the 0.25 d window. The inversion FAP was 0.004, below the 0.01 gate. Perigee and apogee contact times were unavailable, so I could not check those coincidences."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The Sector 75 recovery depth of 1589.9 \u00b1 92.5 ppm is 0.73 sigma below the S1\u201355 catalog prior. Sector 75 is the only later sector available, so cross-sector drift is untested."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "A Gaia DR3 neighbour 10.27 arcsec away could explain the signal with a 12.3% eclipse, below the 50% threshold. The difference image yielded no usable centroid offset or uncertainty, so the 0.20 pixel and 3.5 sigma thresholds and the offset direction cannot be assessed. RUWE and NSS were unqueried. I would hold promotion pending SG1 source localization."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the S1\u201355 catalog prior and Sector 75 used TESS-SPOC. The QLP FIPHOT-to-TGLC transition does not apply."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered four events with red-noise SNR 17.18. The reported 100% injection completeness at the prior depth is therefore immaterial to a calibrated-kill decision."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A nearby eclipsing binary producing the recurring signal.",
+  "An unresolved bound companion or an eclipsing binary with nearly equal eclipses at 2P.",
+  "A P/2 signal with intervening events in gaps or below the detection threshold.",
+  "Spacecraft systematics associated with unverified perigee or apogee contacts."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

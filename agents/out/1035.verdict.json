@@ -1,0 +1,39 @@
+{
+ "tic_id": 1035,
+ "final_verdict": "UNCONSTRAINED",
+ "confidence": 0.97,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Gate 2 reports a 0.20\u03c3 odd/even difference from three events, while Gate 1 lists four covered epochs. Gate 2 supplies no epoch mapping to verify whether it included the dominant odd epoch 137. The reported shape and secondary tests provide no significant EB evidence. Coverage at the intervening P/2 phases is unavailable, and the sparse usable events leave both aliases open."
+  },
+  "momentum_dumps_systematics": {
+   "status": "KILL",
+   "evidence": "Epoch 137 supplies the only significant dip and falls 0.048 d from a momentum dump and 0.046 d from a gap or sector edge, both inside the 0.25 d window. The other three epochs lie outside that window for both reported metrics. Perigee and apogee contact times are unavailable. FAP_invert is 0.004, below the 0.01 cutoff. I reject this event as evidence of recurrence because its instrumental origin remains plausible."
+  },
+  "sector_depth_drift": {
+   "status": "KILL",
+   "evidence": "The pooled depth is 2.004 times the catalog prior and differs by 3.57\u03c3, exceeding the 2.5\u03c3 threshold. Sector 72 gives \u2212281.3 \u00b1 197.7 ppm and the entry labeled 1751 gives 10212.4 \u00b1 463.9 ppm, a 20.8\u03c3 difference using the quoted independent white-noise errors. The sector label 1751 is unverified. The reported depths fail the recurrence check."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The closest any of the three tested Gaia neighbours comes to mimicking the tested signal requires a 141.3% eclipse, above the 50% threshold. RUWE and NSS were unqueried. The combined centroid offset exceeds 0.20 pixels but has z = 0.00049. The sector 72 offset is about 1.85\u03c3 and its centroid used four transits while the recurrence table lists three there. The dominant event has no usable centroid, so its source remains unlocalized."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both photometry sets are labeled TESS-SPOC. The Sector 94 QLP transition and a TGLC pipeline mismatch do not apply. Sector-specific aperture and detrending effects remain untested."
+  },
+  "completeness_null_integrity": {
+   "status": "CONCERN",
+   "evidence": "Reported per-target injection completeness at the prior depth is 15%, below the 90% requirement. The reference-epoch uncertainty is 9.78 hr, and the packet contains no injection breakdown to verify how timing drift and actual gaps were sampled. The reported completeness leaves a real discovery-depth transit largely untested."
+  }
+ },
+ "primary_kill_reason": "The recurrence claim rests on a single 10212.4 ppm event adjacent to both a momentum dump and a gap or sector edge. The other covered sector shows no comparable dip. The discovery-depth signal remains unconstrained.",
+ "unruled_out_scenarios": [
+  "A real discovery-depth planet missed in the available coverage",
+  "A spacecraft or data-gap artifact at epoch 137, potentially superposed on a real shallower signal",
+  "An on-target eclipsing binary or an unresolved eclipsing blend, including a viable period alias"
+ ],
+ "recommended_action": "LOG_UNCONSTRAINED"
+}

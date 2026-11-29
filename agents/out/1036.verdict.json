@@ -1,0 +1,40 @@
+{
+ "tic_id": 1036,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.88,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The odd/even difference is 0.45\u03c3 across 5 odd and 7 even events, and the secondary-eclipse FAP is 0.736. Similar primary and secondary depths at 2P = 7.085176 d could pass both checks. The ingress fraction of 0.452 warrants a shape review, with no decision threshold supplied for the reported V-test \u0394\u03c7\u00b2 of 2.50. Interleaved phases at P/2 = 1.771294 d were untested in the supplied evidence. Gate 1 reports 13 covered transits, while the event table and odd/even test account for 12."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "The closest reported momentum dump was 0.476 d away, and the closest reported gap or sector edge was 0.449 d away. Inverted FAP was 0.004, below the 0.01 gate threshold. Perigee and apogee contact times and event-level diagnostics for the 13th transit were unavailable, leaving the full \u00b10.25 d check incomplete."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The recovered depth differs from the discovery prior by 1.07\u03c3, and sectors 70 and 71 differ by 0.62\u03c3 using their quoted white-noise errors. The entry labeled 1751 has a compatible depth and accounts for 15 in-transit points, with its sector identity unverified. The 12 tabulated event depths give a nominal \u03c7\u00b2 of about 30 for 11 degrees of freedom under a constant-depth fit using the quoted errors and assuming independent measurements. The excess scatter warrants review before promotion."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "Gaia DR3 returned zero catalogued neighbours within 63 arcsec, so the query identifies no source capable of matching the transit with an eclipse depth of 50% or less. The centroid offset was about 0.10 TESS pixels at 0.94\u03c3, below both thresholds, with a usable offset from only sector 71. RUWE and Gaia NSS were unqueried, and unresolved or uncatalogued blends remain viable."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both photometric datasets used TESS-SPOC. The QLP Sector 94 FIPHOT-to-TGLC transition is inapplicable. Sector-specific aperture or detrending effects within TESS-SPOC remain possible."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "The signal was recovered at red-noise SNR 22.49 and combined FAP 0.004. No calibrated kill was claimed. The reported 100% prior-depth recovery lacks a supplied breakdown of timing offsets or real-sector gaps."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A grazing or diluted eclipsing binary with near-equal eclipses at twice the reported period.",
+  "A signal at half the reported period with untested interleaved transits.",
+  "An unresolved bound companion or uncatalogued nearby source hosting the eclipse.",
+  "Event-dependent photometric bias, including a spacecraft contact coincidence or changes in aperture dilution."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

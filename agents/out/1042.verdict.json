@@ -1,0 +1,40 @@
+{
+ "tic_id": 1042,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.96,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 reports a 1.21\u03c3 odd/even difference and \u0394\u03c7\u00b2 near zero for the V-shape comparison. A simple inverse-variance comparison of the tabulated depths gives about 3.2\u03c3 when the dump-adjacent epoch 3 is included and 0.8\u03c3 when it is excluded, with the gap-clipped epoch 0 excluded in both cases. Both parities contain strong events. The phase-0.51 secondary search gives FAP 0.791, providing no support for P/2. A dedicated P/2 fit is unavailable, and a nearly equal-depth 2P eclipsing binary remains possible."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epoch 0 is 0.154 d from a momentum dump and 0.058 d from a gap or sector edge, with only four in-transit points. Epoch 3 is 0.129 d from a dump and measures 1748 \u00b1 935 ppm. The eight other listed events are outside the 0.25 d dump and gap or edge windows. FAP_invert is 0.004, below the 0.01 gate threshold. Perigee and apogee contact times are unavailable."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The Sector 61 recovery depth is 0.72 times the S1\u201355 prior, with a reported discrepancy of \u22121.38\u03c3. That is within the 2.5\u03c3 threshold. With only Sector 61 available, depth variation across S56+ sectors is untested."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "A Gaia DR3 source 22.916 arcsec away could reproduce the depth with a 23.2% eclipse, below the 50% screening threshold. The single difference-image centroid offset is 4.084 arcsec, about 0.194 px, at 2.18\u03c3, below both rejection thresholds. The directional offset is unavailable, as are target RUWE and NSS flags. I agree that the transit signal recurred and would hold the candidate pending SG1 localization."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The catalog prior and Sector 61 recovery both use TESS-SPOC. The QLP FIPHOT-to-TGLC transition is inapplicable. The dossier provides no aperture comparison across epochs."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "The signal was recovered. The reported 100% injection completeness applies at the prior depth. The dossier leaves 11 covered transits versus 10 listed events unreconciled, and the listed in-transit counts sum to 521 versus 526 reported by Gate 1."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A nearby eclipsing binary on a Gaia-resolved neighbour, including the source 22.916 arcsec away.",
+  "An eclipsing binary involving an unresolved companion.",
+  "A nearly equal-depth eclipsing binary with a true period near 4.584 d.",
+  "Local spacecraft or gap effects biasing individual transit depths."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

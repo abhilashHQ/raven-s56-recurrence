@@ -1,0 +1,40 @@
+{
+ "tic_id": 1020,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.96,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Ten events are covered at each parity, with a 6.0% odd/even depth difference at 1.85 sigma and no evident pattern of missing alternating events. The phase-0.5 feature has SNR 1.61 and FAP 0.985, which disfavors P/2. The V-shape statistic of 3.60 lacks a supplied sign convention or threshold. A 6.6652 d binary with nearly equal eclipse depths remains possible."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epochs 3 and 11 lie within 0.25 d of a gap or sector edge, at 0.235 and 0.169 d. The closest momentum dump is 0.364 d away. Separate perigee and apogee contact times are unavailable. FAP_invert is 0.004, below the 0.01 gate threshold. The other 18 events fall outside the flagged gap or edge window."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The recovered depth is 0.773 times the catalog depth, with a reported discrepancy of -1.13 sigma. The largest pairwise sector difference is 230.7 ppm between Sectors 74 and 81, or 1.26 sigma using their quoted white-noise errors."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "A Gaia DR3 neighbour 2.77 arcsec away could reproduce the signal with a 45.0% eclipse. The aggregate centroid displacement is 0.033 TESS pixels at 0.40 sigma, below the 0.20-pixel and 3.5-sigma thresholds. The neighbour itself lies only about 0.13 pixels from the target. The aggregate lists two centroid sectors, while only Sector 81 supplies a per-sector offset. RUWE and NSS were unqueried. SG1 photometry that resolves the two sources is needed to assign the eclipse."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The catalog prior and all three recovery sectors use TESS-SPOC. The QLP Sector 94 transition and TGLC mismatch checks are inapplicable."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered 20 events at red-noise SNR 64.75 and combined FAP 0.004. The reported 100% completeness at the prior depth does not enter a calibrated-kill decision for this recovery."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "Eclipsing binary on the Gaia DR3 neighbour 2.77 arcsec away",
+  "Unresolved bound eclipsing binary or stellar-mass companion",
+  "A 6.6652 d eclipsing binary with nearly equal primary and secondary eclipses",
+  "Spacecraft or data-gap effects on the depths of epochs 3 and 11"
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

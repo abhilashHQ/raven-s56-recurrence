@@ -1,0 +1,39 @@
+{
+ "tic_id": 1038,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.86,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The 1.71\u03c3 odd/even difference provides weak evidence for a 7.59622 d eclipsing binary. Both parities retain positive depths after excluding the three events flagged by proximity to dumps or gaps. The ingress fraction is 0.138, and the sign convention for v_dchi2 is unspecified. The reported secondary is insignificant and lies at phase 0.668. Coverage and depth limits at phase 0.5 are unavailable, so the 1.899055 d alias remains untested."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epochs \u22127, 2, and 8 fall within 0.25 d of momentum dumps. Epoch 2 is also 0.053 d from a gap or sector edge and shows a brightening of 517.5 \u00b1 177.8 ppm. The other 21 epoch depths are positive, and FAP_invert is 0.004, below the 0.01 threshold. A fit excluding the flagged epochs and explicit perigee and apogee contact times are unavailable."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The reported catalog-to-recovery depth difference is \u22121.25\u03c3, within the 2.5\u03c3 threshold. The largest sector-to-sector difference is 153.5 ppm between sectors 64 and 65, about 2.02\u03c3 using the quoted white-noise errors in quadrature."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The sole Gaia neighbour within 63 arcsec requires a 355% eclipse under the supplied dilution model. The aggregate centroid offset is about 0.149 pixels at 1.57\u03c3, below both rejection thresholds. Sector 65 exceeds 0.20 pixels but reaches only 2.84\u03c3. The aggregate counts three sectors, while only two sector offsets are supplied. Sector 67 has a peak SNR of 131.46 and no reported offset. I would reconcile the centroid inputs before promotion. Gaia RUWE and NSS flags remain unqueried."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both observing windows used TESS-SPOC. The QLP and TGLC cross-pipeline checks and the Sector 94 transition are inapplicable. Sector-dependent aperture dilution within TESS-SPOC remains possible."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The reported completeness is 100% at the catalog depth, and the 90% calibrated-kill threshold applies to non-detections."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved or bound eclipsing companion within the centroid localization limits.",
+  "A 7.59622 d eclipsing binary with nearly equal eclipse depths, or a 1.899055 d signal with intervening events still untested.",
+  "Bias in the recovered depth or odd/even statistic from cadences near spacecraft events."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}
