@@ -31,3 +31,15 @@ Neon reviewed C1-C5 (window, depth gate, detrend, clipping/error floor, beta): A
 11. The unfollowed run made with the old beta is superseded and was never opened (`results/superseded/pilot_unfollowed_oldbeta_UNOPENED.csv`).
 
 Control run 4 (`results/pilot_controls.csv`): Gate 1 58/58 RECOVERED, min SNR_red 6.5, 56/58 completeness >= 0.9. Gate 2 v2 58/58 PASS (run 3 v1: 42/58), 2 with grazing-V concerns. Gate 2 is not yet tested on real EBs.
+
+## 2026-11-29, Gaia neighbours wired in (Amendment v1.1), before opening any unfollowed result
+
+12. **Gaia DR3 source.** The ESA Gaia TAP endpoint hung and VizieR returned 404 on 2026-11-29, so `gaia_neighbours.py` queries the MAST Gaia DR3 mirror (`Catalogs.query_region`, 63 arcsec cone). Same catalogue, same columns.
+13. **Target self-match bug (Claude's loader).** Control run 5 (`results/pilot_controls_run5_selfmatch_bug.csv`) counted the target's own Gaia source as a neighbour when its epoch-2016 position sat more than 0.1 arcsec from the TIC position (e.g. TIC 201248411: neighbour at 0.11 arcsec, dmag 0.000). `load_neighbours` now excludes the target by Gaia source_id. No threshold changed.
+
+Run 5 also showed that 29/58 CP/KP fail `FAIL_NEB_BLEND`, mostly from real neighbours 15-45 arcsec away that could produce the depth at <=50% eclipse depth. Raised with Neon (decision pending); no change made to the NEB rule.
+
+Control run 6 (`results/pilot_controls.csv`, self-match fixed) and negatives (`results/pilot_negatives.csv`):
+- CP/KP: Gate 1 58/58 RECOVERED. Gate 2 with Gaia neighbours: 31 PASS, 27 FAIL_NEB_BLEND.
+- Negatives (53 with data): Gate 1 45 RECOVERED, 3 KILLED, 5 UNCONSTRAINED. Gate 2: 9 PASS, 28 FAIL_NEB_BLEND, 8 FAIL_EB_OE_SEC.
+- Diagnostic only (`diag/gate2_noneb.csv`): Gate 2 with neighbours=None passes 58/58 CP/KP and 36/45 recovered negatives.

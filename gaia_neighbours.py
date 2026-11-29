@@ -29,19 +29,22 @@ def fetch(tic, ra, dec, cache_dir):
     json.dump({"target_g": target_g, "sources": srcs}, open(out, "w"))
 
 
-def load_neighbours(cache_dir, tic, depth_ppm):
-    """Apply the frozen rule: target = brightest within 3"; keep G <= G_t + 6 (+7.5 if depth < 500 ppm)."""
+def load_neighbours(cache_dir, tic, depth_ppm, ra, dec):
+    """Apply the frozen rule: target = brightest within 3"; keep G <= G_t + 6 (+7.5 if depth < 500 ppm).
+    The target's own Gaia source is excluded by source_id (its epoch-2016 position can sit >0.1" from the TIC position)."""
     p = os.path.join(cache_dir, f"{tic}.json")
     if not os.path.exists(p):
         return None, None
     d = json.load(open(p))
-    tg = d["target_g"]
-    if tg is None:
+    src = d["sources"]
+    cosd = np.cos(np.radians(dec))
+    near = [s for s in src if np.hypot((s[0] - ra) * cosd, s[1] - dec) * 3600.0 <= 3.0]
+    if not near:
         return None, None
-    lim = tg + (7.5 if depth_ppm < 500 else 6.0)
-    nbs = [{"ra": s[0], "dec": s[1], "gmag": s[2], "source_id": s[3]} for s in d["sources"] if s[2] <= lim]
-    return tg, nbs
-
+    tgt = min(near, key=lambda s: s[2])
+    lim = tgt[2] + (7.5 if depth_ppm < 500 else 6.0)
+    nbs = [{"ra": s[0], "dec": s[1], "gmag": s[2], "source_id": s[3]} for s in src if s[2] <= lim and s[3] != tgt[3]]
+    return tgt[2], nbs
 
 def main():
     pri = pd.read_csv(sys.argv[1])

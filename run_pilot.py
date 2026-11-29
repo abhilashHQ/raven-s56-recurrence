@@ -157,7 +157,7 @@ def process(row_dict, lc_root, n_inj, gaia_dir=None):
         from gaia_neighbours import load_neighbours
 
         rstar = float(r.rstar) if np.isfinite(r.rstar) and r.rstar > 0 else None
-        tg, nbs = load_neighbours(gaia_dir, int(r.ticid), res.depth_ppm) if gaia_dir else (None, None)
+        tg, nbs = load_neighbours(gaia_dir, int(r.ticid), res.depth_ppm, float(r.ra), float(r.dec)) if gaia_dir else (None, None)
         g = run_gate2(t, f, e, res.best_period, res.best_t_ref, prior.duration_days, res.depth_ppm,
                       tic_id=int(r.ticid), target_rstar_rsun=rstar, target_ra=float(r.ra),
                       target_dec=float(r.dec), target_gmag=tg, neighbours=nbs)
