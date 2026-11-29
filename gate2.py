@@ -102,6 +102,7 @@ class Gate2Result:
     n_even_clean: int = 0
     implied_rp_rjup: Optional[float] = None
     concerns: List[str] = field(default_factory=list)
+    neb_centroid: Optional[Any] = None
 
 
 # ---------------------------------------------------------------------------
@@ -631,12 +632,12 @@ def check_gaia_neighbour_dilution(
         dmag = gmag - target_gmag
         fr = 10.0 ** (-0.4 * dmag)
         w = 1.0 if sep <= 10.5 else math.exp(-0.5 * ((sep - 10.5) / psf_sigma_arcsec) ** 2)
-        parsed.append((sep, dmag, fr, w, sid))
+        parsed.append((sep, dmag, fr, w, sid, ra, dec))
 
-    total_flux_norm = 1.0 + sum(w * fr for _, _, fr, w, _ in parsed)
+    total_flux_norm = 1.0 + sum(p[3] * p[2] for p in parsed)
     per_nb, min_req, worst_sep, worst_dmag, worst_id, n_flagged = [], np.inf, np.nan, np.nan, "", 0
 
-    for sep, dmag, fr, w, sid in parsed:
+    for sep, dmag, fr, w, sid, ra, dec in parsed:
         eff_frac = (w * fr) / total_flux_norm
         req_depth = obs_depth / eff_frac if eff_frac > 0 else np.inf
         flagged = req_depth <= max_eb_depth_frac
@@ -651,6 +652,9 @@ def check_gaia_neighbour_dilution(
                 "weight": round(w, 3),
                 "req_depth_frac": float(req_depth),
                 "flagged": bool(flagged),
+                "ra": ra,
+                "dec": dec,
+                "source_id": sid,
             }
         )
 
@@ -723,6 +727,7 @@ def run_gate2(
     tpf_time: Optional[np.ndarray] = None,
     tpf_flux_cube: Optional[np.ndarray] = None,
     target_rstar_rsun: Optional[float] = None,
+    diffimg_cutouts: Optional[Sequence[Any]] = None,
 ) -> Gate2Result:
     """Run all Gate 2 v2 astrophysical false-positive checks."""
     good = np.isfinite(time) & np.isfinite(flux) & np.isfinite(flux_err) & (flux_err > 0)
@@ -800,6 +805,19 @@ def run_gate2(
             tpf_time, tpf_flux_cube, p_ref, t_ref_fit, t14_fit
         )
 
+    # Amendment v1.2: a dilution-possible neighbour alone no longer kills; FAIL_NEB_BLEND needs
+    # difference-image centroid evidence pointing at that neighbour (diffimg_centroid.py).
+    neb_cen = None
+    if neb_res is not None:
+        from diffimg_centroid import evaluate_neb_centroid
+
+        neb_cen = evaluate_neb_centroid(
+            diffimg_cutouts or [], p_ref, t_ref_fit, t14_fit, target_ra, target_dec, neb_res.per_neighbour
+        )
+        flag_neb = neb_cen.kill_neb
+        flag_c = flag_c or neb_cen.kill_uncatalogued
+        concerns.extend(neb_cen.labels)
+
     if flag_oe or flag_sec:
         disp = "FAIL_EB_OE_SEC"
     elif flag_c:
@@ -840,6 +858,7 @@ def run_gate2(
         n_even_clean=n_even,
         implied_rp_rjup=implied_rp_rjup,
         concerns=concerns,
+        neb_centroid=neb_cen,
     )
 
 

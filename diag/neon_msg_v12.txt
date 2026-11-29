@@ -1,0 +1,6 @@
+2x2 is in (commit fa200bc). Self-match bug fixed (target's own Gaia source counted as neighbour; now excluded by source_id; no threshold touched).
+CP/KP 58: Gate 1 58/58. Gate 2 w/ neighbours: 31 PASS, 27 FAIL_NEB_BLEND.
+Negatives 53: Gate 1 45 REC / 3 KILLED / 5 UNC. Gate 2: 9 PASS, 28 NEB, 8 EB_OE_SEC.
+Sensitivity 53%, specificity 83%. Diagnostic: neighbours=None -> 58/58 CP pass, 36/45 neg pass.
+NEB flag fires on 47% of planets vs 62% of negatives: it is the 'not cleared' list, not blend evidence.
+Options: (A) NEB-possible -> concern NEB_NOT_EXCLUDED; (B) wire check_tpf_centroid_offset on TESScut S56+ cutouts, FAIL_NEB needs dilution-possible neighbour AND centroid shift toward it >=3 sigma. My vote B with A as fallback. Log as Amendment v1.2, rerun, then unblind. Neon to specify exact centroid kill criterion.

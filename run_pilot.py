@@ -128,7 +128,7 @@ def per_target_completeness(t, f, e, prior, best, n_inj, rng):
     return rec / n_inj
 
 
-def process(row_dict, lc_root, n_inj, gaia_dir=None):
+def process(row_dict, lc_root, n_inj, gaia_dir=None, tesscut_dir=None):
     r = pd.Series(row_dict)
     out = {"ticid": int(r.ticid), "label": r.label, "fp_class": r.fp_class, "source": r.source,
            "ntransits_prior": r.ntransits}
@@ -158,9 +158,20 @@ def process(row_dict, lc_root, n_inj, gaia_dir=None):
 
         rstar = float(r.rstar) if np.isfinite(r.rstar) and r.rstar > 0 else None
         tg, nbs = load_neighbours(gaia_dir, int(r.ticid), res.depth_ppm, float(r.ra), float(r.dec)) if gaia_dir else (None, None)
+        cuts = None
+        if tesscut_dir and os.path.isdir(os.path.join(tesscut_dir, str(int(r.ticid)))):
+            from diffimg_centroid import load_cutouts
+
+            cuts = load_cutouts(os.path.join(tesscut_dir, str(int(r.ticid))))
         g = run_gate2(t, f, e, res.best_period, res.best_t_ref, prior.duration_days, res.depth_ppm,
                       tic_id=int(r.ticid), target_rstar_rsun=rstar, target_ra=float(r.ra),
-                      target_dec=float(r.dec), target_gmag=tg, neighbours=nbs)
+                      target_dec=float(r.dec), target_gmag=tg, neighbours=nbs, diffimg_cutouts=cuts)
+        c = g.neb_centroid
+        out.update({"n_cutouts": len(cuts) if cuts else 0,
+                    "cen_snr": c.snr_max if c else None, "cen_nsec": c.n_sectors_used if c else None,
+                    "cen_d_arcsec": c.d_star if c else None, "cen_z": c.z_star if c else None,
+                    "cen_sigma_eff": c.sigma_eff if c else None,
+                    "cen_kill_by": c.killing_neighbour if c else None})
         nb = g.neb_result
         out.update({"gaia_target_g": tg, "n_neighbours": nb.n_neighbours_checked if nb else None,
                     "neb_min_req_depth": nb.min_required_depth_frac if nb else None,
@@ -187,6 +198,7 @@ def main():
     ap.add_argument("lc_root")
     ap.add_argument("out")
     ap.add_argument("--gaia-dir", default=None)
+    ap.add_argument("--tesscut-dir", default=None)
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--n-inj", type=int, default=20)
     a = ap.parse_args()
@@ -195,7 +207,7 @@ def main():
         r["fp_class"] = r["fp_class"] if isinstance(r["fp_class"], str) else ""
     results = []
     with ProcessPoolExecutor(a.workers) as ex:
-        futs = {ex.submit(process, r, a.lc_root, a.n_inj, a.gaia_dir): r["ticid"] for r in rows}
+        futs = {ex.submit(process, r, a.lc_root, a.n_inj, a.gaia_dir, a.tesscut_dir): r["ticid"] for r in rows}
         for i, fu in enumerate(as_completed(futs), 1):
             try:
                 results.append(fu.result())

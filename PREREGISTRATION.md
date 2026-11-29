@@ -62,3 +62,28 @@ From the ExoFOP TOI table of 2026-11-28:
 - All RAVEN candidates whose TIC is TFOPWG FP or FA (15), with RAVEN priors, exactly as unfollowed candidates are treated.
 - Plus 40 non-RAVEN TOIs with TFOPWG Disposition = FP, 0.5 <= P <= 16 d, 11.0 <= TESS mag <= 13.8, 300 <= depth <= 30,000 ppm, >= 1 sector in S56-S97 (tess-point), with TOI-table priors. Stratified by ExoFOP Comments: 20 tagged as blended/nearby (keywords: NEB, nearby, neighbo, off-target, centroid, faint star, contaminat, blend) and 20 as on-target EB (keywords: EB, SB1, SB2, odd-even, odd/even, secondary, V-shape, binary), NEB keywords taking precedence. Random seed 2026.
 - Score: the pipeline "passes" a negative only if Gate 1 = RECOVERED and Gate 2 = PASS_PLANET_CANDIDATE. Report the 2x2 confusion matrix (58 CP/KP vs negatives) before unblinding.
+
+## Amendment v1.2 (2026-11-29, before any unfollowed result was opened)
+
+Motivating evidence (CHANGELOG 12-14): with the v1.1 neighbour rule, FAIL_NEB_BLEND fired on 27/58 CP/KP and 28/45 recovered negatives. A dilution-possible neighbour shows a blend is not excluded; it is not evidence of one. Criterion specified by Gemini Neon, implemented in `diffimg_centroid.py`, wired into `gate2.run_gate2(diffimg_cutouts=...)`.
+
+### Difference-image centroid (per S56+ sector, 10x10 TESScut FFI cutout)
+- 7x7 substamp centred on the target's WCS pixel. Only complete, two-sided-OOT transits (in-transit coverage >= 70%, >= 5 points in each OOT window [0.75, 2.5] T14), using the Gate 2 refined ephemeris and T14.
+- Per transit: dI_k = 0.5(I_left + I_right) - I_in. Per sector stack: mean over k. Peak-pixel SNR_dI >= 4 required, else CENTROID_UNCONSTRAINED for that sector.
+- Fit a 2D isotropic Gaussian [A, xc, yc, sigma_psf in [0.6, 1.8] px, b]; Jacobian covariance scaled by chi2_nu.
+- Convert each sector's centroid to a sky offset from the target via the cutout WCS (never average raw pixels across sectors); inverse-variance combine across sectors. sigma_eff = sqrt(sigma_fit^2 + (1.7")^2).
+
+### FAIL_NEB_BLEND (all four must hold for some Gaia neighbour j)
+1. source_id != target, required eclipse depth <= 0.50 (v1.1 dilution model), 5.25" <= r_j <= 63".
+2. SNR_dI >= 4.
+3. d_star = |offset| >= 5.25" and z_star = d_star / sigma_eff >= 3.5.
+4. cos(theta_j) >= 0.70 and (d_star^2 - d_j^2) / sigma_eff^2 >= 9, with d_j = |offset - r_j|.
+
+FAIL_CENTROID (uncatalogued blend): d_star >= 10.5", z_star >= 5 and no Gaia neighbour (G <= G_target + 6) satisfies item 4.
+
+### Fallback labels (no kill, recorded in concerns)
+- Dilution-possible neighbour with r_j < 5.25", or no sector with SNR_dI >= 4 (or no cutout): PASS + NEB_NOT_EXCLUDED (needs SG1).
+- Dilution-possible neighbour at >= 5.25", SNR_dI >= 4, and the centroid does not meet 3-4: PASS + NEB_CLEARED_BY_TESS_DIFFIMG.
+
+### Go criterion (Neon)
+Rerun controls and negatives; unblind the 150 if planet sensitivity is >= 90% while NEB specificity stays high.

@@ -43,3 +43,14 @@ Control run 6 (`results/pilot_controls.csv`, self-match fixed) and negatives (`r
 - CP/KP: Gate 1 58/58 RECOVERED. Gate 2 with Gaia neighbours: 31 PASS, 27 FAIL_NEB_BLEND.
 - Negatives (53 with data): Gate 1 45 RECOVERED, 3 KILLED, 5 UNCONSTRAINED. Gate 2: 9 PASS, 28 FAIL_NEB_BLEND, 8 FAIL_EB_OE_SEC.
 - Diagnostic only (`diag/gate2_noneb.csv`): Gate 2 with neighbours=None passes 58/58 CP/KP and 36/45 recovered negatives.
+
+## 2026-11-29, Amendment v1.2 (Neon's difference-image centroid NEB rule)
+
+14. `diffimg_centroid.py` implements Neon's v1.2 criterion on 10x10 TESScut cutouts (348 cutouts, all S56+ sectors of the 103 recovered controls + negatives). `gate2.run_gate2(diffimg_cutouts=...)`: a dilution-possible neighbour alone no longer kills; neighbour records now carry ra/dec/source_id. Neon's synthetic benchmark unchanged except Blended_NEB (no pixel data in the synthetic case, so it now passes with NEB_NOT_EXCLUDED, as v1.2 specifies).
+
+v1.2 run (`results/pilot_controls.csv`, `results/pilot_negatives.csv`; v1.1 runs kept as `*_run6_v11.csv`, `*_v11.csv`):
+- CP/KP: 56/58 PASS, 2 FAIL_CENTROID (TIC 166836920, 377064495).
+- Negatives (53 with data): Gate 1 45 RECOVERED / 3 KILLED / 5 UNCONSTRAINED; Gate 2 28 PASS, 9 FAIL_NEB_BLEND, 8 FAIL_EB_OE_SEC. Pipeline passes 28/53.
+- The 2 control FAIL_CENTROIDs come from single bad epochs in 2-3-epoch stacks: a pointing-jitter dipole (166836920 epoch 311) and background-ring residuals (307809773 epochs 278, 568). Clean epochs show the expected depth centred on the star.
+- Diagnostic only (`diag/centroid_ref_compare.csv`, not adopted): OOT-image reference and a robust variant (drop epochs within 2.5 T14 of quality bits 32/128, leave-one-out epoch rejection at chi2_nu > 4, plane background).
+- TESS-SPOC labels one sector 1751 in its own headers (NASA/Ames); TESScut serves it. Kept as real data.
