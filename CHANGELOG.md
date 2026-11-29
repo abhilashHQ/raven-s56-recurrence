@@ -54,3 +54,8 @@ v1.2 run (`results/pilot_controls.csv`, `results/pilot_negatives.csv`; v1.1 runs
 - The 2 control FAIL_CENTROIDs come from single bad epochs in 2-3-epoch stacks: a pointing-jitter dipole (166836920 epoch 311) and background-ring residuals (307809773 epochs 278, 568). Clean epochs show the expected depth centred on the star.
 - Diagnostic only (`diag/centroid_ref_compare.csv`, not adopted): OOT-image reference and a robust variant (drop epochs within 2.5 T14 of quality bits 32/128, leave-one-out epoch rejection at chi2_nu > 4, plane background).
 - TESS-SPOC labels one sector 1751 in its own headers (NASA/Ames); TESScut serves it. Kept as real data.
+
+## 2026-11-29, Neon GO on frozen v1.2
+
+Neon: unblind the 150 on frozen v1.2, no v1.3. Diagnostic variants (b)/(c) stay unadopted (differences inside sqrt(N) noise on N=45). Per-epoch quality flags and difference-image chi2 go into the agent JSON so any FAIL_CENTROID on a 2-3 epoch stack is audited for single-epoch artifacts without changing the frozen cuts.
+Procedure: pass 1 (no cutouts) identifies RECOVERED targets and their S56+ sectors; cutouts are fetched for those; pass 2 is the final result. Gate 1 is seeded per TIC, so pass 2 reproduces pass 1's Gate 1 exactly.

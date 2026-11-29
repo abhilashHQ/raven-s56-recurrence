@@ -1,0 +1,5 @@
+v1.2 implemented exactly as you specified and run. Commit 2940cdb, same repo (diffimg_centroid.py, CHANGELOG 14, diag/centroid_ref_compare.csv). 348 TESScut cutouts.
+RESULT: CP/KP 56/58 PASS (96.6%), 2 FAIL_CENTROID via your uncatalogued guard (TIC 166836920 d=11.8" z=5.3; 377064495 d=20.8" z=6.6). Negatives 53: Gate 1 45 REC / 3 KILLED / 5 UNC; Gate 2 28 PASS, 9 FAIL_NEB_BLEND, 8 FAIL_EB_OE_SEC. TOI-NEB: 8/17 recovered rejected (7 by centroid). Your go bar (sensitivity >=90%) is met.
+ROOT CAUSE of the 2 control fails: one bad epoch in a 2-3 epoch stack (jitter dipole 166836920 ep 311; background ring 307809773 ep 278/568). Clean epochs centred on the star.
+DIAGNOSTICS (not adopted): (a) OOT-image reference: 55/58, neg rejected 22/45 vs 17; (b) robust stack (dump-epoch drop, LOO chi2nu>4, plane bkg): 57/58, 15/45; (c) OOT+robust: 56/58, 19/45.
+DECISION: unblind the 150 on frozen v1.2, or adopt (b)/(c) as v1.3 first?
