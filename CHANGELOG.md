@@ -59,3 +59,9 @@ v1.2 run (`results/pilot_controls.csv`, `results/pilot_negatives.csv`; v1.1 runs
 
 Neon: unblind the 150 on frozen v1.2, no v1.3. Diagnostic variants (b)/(c) stay unadopted (differences inside sqrt(N) noise on N=45). Per-epoch quality flags and difference-image chi2 go into the agent JSON so any FAIL_CENTROID on a 2-3 epoch stack is audited for single-epoch artifacts without changing the frozen cuts.
 Procedure: pass 1 (no cutouts) identifies RECOVERED targets and their S56+ sectors; cutouts are fetched for those; pass 2 is the final result. Gate 1 is seeded per TIC, so pass 2 reproduces pass 1's Gate 1 exactly.
+
+## 2026-11-29, unfollowed pilot unblinded (frozen v1.2)
+
+`results/pilot_unfollowed.csv` (pass 2, final; pass 1 in `results/unfollowed_pass1_nocutouts.csv`, Gate 1 identical): 11 RECOVERED, 9 KILLED (5 Tier B), 130 UNCONSTRAINED. Gate 2: 10 PASS_PLANET_CANDIDATE, 1 FAIL_EB_OE_SEC (TIC 147285336).
+Median per-target completeness is 0.05 (controls 1.0): median RAVEN depth 962 ppm for the unfollowed vs 6,480 ppm for CP/KP controls. Sensitivity of S56+ FFI data, not the method, limits the kill list.
+For agent audit: TIC 171398153 (centroid offset 52", z=3.7, below the kill bar) and TIC 69369434 (degenerate centroid fit, recovered/prior depth 2.0, completeness 0.15).
