@@ -1,0 +1,40 @@
+{
+ "tic_id": 1010,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.98,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "I count the phase-0.5 stack across six covered P/2 interleaved epochs as a non-detection under the rubric. Its depth is -266.2 \u00b1 190.6 ppm. The 2P odd/even test has zero clean odd epochs and four clean even epochs. Both eclipse flags are false, and the ingress fraction is 0.522."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Dropping the deepest of four epochs leaves a positive depth of 3113.3 ppm at SNR 12.05. Zero epochs lie within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sectors 60 and 74 each have two transits. Their depths differ by 0.83 sigma using the reported errors. The same-pipeline depth ratio to the discovery prior is 0.843."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed, and the Gaia search reported zero neighbours within 63 arcsec. The difference-image peak SNR is 8.10, with an offset of 2.08 arcsec at z = 0.88."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The discovery prior and recovery both use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An eclipsing binary at 2P remains possible because no clean odd epochs were covered.",
+  "An unresolved companion or contaminating eclipsing source within 5.25 arcsec remains possible. SG1 follow-up can test nearby sources, and no speckle imaging constraints were supplied.",
+  "Gaia RUWE and NSS were unqueried, so they provide no constraint on unresolved multiplicity.",
+  "No radial-velocity mass measurement is available to distinguish planetary and stellar masses."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

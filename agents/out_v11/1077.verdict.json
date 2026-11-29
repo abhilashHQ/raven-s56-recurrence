@@ -1,0 +1,40 @@
+{
+ "tic_id": 1077,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.93,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both eclipse flags are false. The 30 clean odd and 29 clean even events differ by 0.56 sigma and 1.7%. Both parity stacks show transits, and the phase-0.5 stack shows a brightening. The ingress fraction is 0.179."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004, and 9 of 66 epochs are within 0.25 d of a dump or gap edge. The reported leave-one-out SNR of 96.92 omits epoch 19. Omitting epoch \u221215, the deepest listed event, still gives an inverse-variance SNR above 15.7 from the listed epoch errors."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "major_sector_drift. The reported depth increases from 2214.9 ppm in S73 to 3037.2 ppm in S79, a 37.1% increase relative to S73 and a 5.07 sigma difference using the quoted white errors. The overall depth ratio is 0.732. The largest depth difference involving the off-target S85 centroid is 4.26 sigma, below the paired kill threshold."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "A Gaia neighbour at 30.81 arcsec could mimic the depth with a 4.65% eclipse. The aggregate difference image localizes the signal 1.32 arcsec from the target at 0.76 sigma, with peak SNR 186.07. Gate 2 passed both checks. S85 alone shows a 12.51 arcsec offset at a formal 10.69 sigma."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The discovery and recovery both used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing neighbour within 5.25 arcsec remains possible and can be tested with SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried and both fields are null.",
+  "The companion mass remains unconfirmed by radial velocities.",
+  "Close companions remain untested by ground-based speckle imaging."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

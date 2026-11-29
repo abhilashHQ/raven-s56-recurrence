@@ -1,0 +1,41 @@
+{
+ "tic_id": 1080,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.9,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both Gate 2 flags are false. The formal odd/even difference is 1.04 sigma with a fractional difference of 0.149 across 4 clean odd and 5 clean even epochs. The formal secondary SNR is 2.70 with FAP 0.851, and the ingress fraction is 0.349. Both parity stacks detect transits, and no clean missing alternating epoch is reported. The separate stack results of 10.82 sigma for odd/even and SNR 4.99 at phase 0.5 disagree with the formal diagnostics and meet none of the specified CONCERN or KILL triggers."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Dropping the deepest epoch leaves a positive depth of 12171.5 ppm at SNR 105.86. One of nine epochs is within 0.25 days of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 87 is the only out-of-sample sector, so there is no inter-sector pair to compare. The QLP-to-prior depth ratio of 0.74 is within the cross-pipeline bounds of 0.35 to 2.50."
+  },
+  "neighbour_neb_contamination": {
+   "status": "N/A",
+   "evidence": "The Gaia neighbour at 38.97 arcsec could mimic the signal with an 18.4% eclipse. The Sector 87 difference image has peak SNR -18.38 and null offsets, so the CLEAR localization criterion is unmet. Gate 2 passed, and the depth ratio of 0.74 and completeness of 1.00 fail the joint CONCERN threshold for a degenerate centroid. I used N/A because the rubric assigns no explicit status to this combination."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The TESS-SPOC to QLP depth ratio of 0.74 lies within 0.50 to 1.80. QLP coverage is limited to Sector 87 and does not cross Sector 94."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so the null-integrity check does not apply."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A blend from the Gaia neighbour at 38.97 arcsec remains possible because the difference image did not localize the transit source.",
+  "Unresolved companions or neighbours within 5.25 arcsec remain possible. SG1 or speckle imaging could help resolve them.",
+  "Gaia RUWE and NSS were unqueried, leaving astrometric evidence of multiplicity unchecked.",
+  "A 2P eclipsing-binary interpretation and a shallow phase-0.5 eclipse remain open given the conflicting stack and formal diagnostics.",
+  "The companion mass remains unconfirmed without radial velocities."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

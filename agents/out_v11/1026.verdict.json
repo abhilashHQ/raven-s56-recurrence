@@ -1,0 +1,40 @@
+{
+ "tic_id": 1026,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.95,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both eclipse flags are false. The clean odd/even comparison is 0.7 sigma and the coverage stack is 0.8 sigma. The half-phase stack has SNR -1.42 across six covered epochs. No clean alternating-epoch miss is documented."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Removing the deepest epoch leaves a positive depth of 851.8 ppm at SNR 6.62. One of five epochs lies within 0.25 d of a dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sectors 73 and 74 differ by 78.4 ppm, or 0.37 sigma using the quoted errors. The same-pipeline recovery-to-prior depth ratio is 1.253. Sector 60 has no reported depth."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "A Gaia neighbour at 27.65 arcsec could mimic the signal with a 4.70% eclipse. The combined centroid SNR is 3.13 and the best sector reaches 3.62, with no usable offset. Gate 2 passed. Neither clearance condition is met, and no enumerated concern or kill trigger fires. I use CONCERN for this gap in the rubric."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Discovery and recovery both used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so the 0.50 prior-depth injection completeness does not enter the verdict."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A diluted eclipsing binary at the Gaia neighbour 27.65 arcsec away remains possible.",
+  "Unresolved companions and any neighbours within 5.25 arcsec remain untested and need SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried, so those diagnostics provide no constraint on multiplicity.",
+  "RV mass confirmation and ground-based speckle imaging are outside the supplied evidence."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

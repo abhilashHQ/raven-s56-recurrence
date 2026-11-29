@@ -1,0 +1,40 @@
+{
+ "tic_id": 1067,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.99,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The grazing V shape meets the concern threshold with ingress fraction 0.805 and implied radius 0.355 Jupiter radii. Both eclipse flags are false. The cleaned odd/even difference is 0.12 sigma, and the raw 9.75-sigma difference includes three unusually deep odd epochs near momentum dumps. The phase-0.5 stack has SNR 0.96 across 47 covered epochs."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Dropping the deepest epoch leaves a positive depth of 696.7 ppm at SNR 21.17. Eight of 45 epochs (17.8%) fall within 0.25 d of a dump or gap edge. The reported leave-one-out test removes only epoch 5, leaving the deep dump-adjacent epochs 11 and 17 in the stack."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "major_sector_drift applies. Sectors 64 and 101 differ by 1015.6 ppm, or 8.73 sigma using the reported white-noise errors, a 243% increase relative to Sector 64. The overall depth ratio is 0.979. Multiple sectors show the signal, and the available centroid results provide no support for an off-target shift at the kill threshold."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "A neighbour at 23.67 arcsec could reproduce the depth with a 16.1% eclipse. Gate 2 fired neither blend nor centroid failure. The aggregate offset is 3.15 arcsec at z = 0.80, and the Sector 64 difference-image peak independently meets the localization criterion with SNR 4.13 and an offset of 3.96 arcsec."
+  },
+  "pipeline_mismatch": {
+   "status": "CONCERN",
+   "evidence": "The TESS-SPOC to QLP depth ratio is 0.979. Inverse-variance weighting of the reported QLP depths gives 816.0 \u00b1 42.4 ppm for post-S94 Sectors 99\u2013101 versus 417.6 \u00b1 77.0 ppm for pre-S94 Sector 64, a 4.53-sigma shift across the boundary."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal at red-noise SNR 19.36 and combined FAP 0.004. The null-completeness check applies only to non-recoveries."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "Unresolved companions or a nearby eclipsing binary within 5.25 arcsec remain unexcluded and need SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried, leaving astrometric evidence for multiplicity unassessed.",
+  "The supplied evidence has no radial-velocity mass constraint or ground-based speckle imaging.",
+  "The source of the excess depth in Sectors 100 and 101 remains unlocalized because both sector centroid offsets are null."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

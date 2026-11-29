@@ -1,0 +1,41 @@
+{
+ "tic_id": 1033,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.98,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The grazing V shape meets the concern threshold with ingress fraction 0.762 and implied radius 0.617 R_Jup. Both odd-even and secondary flags are false. The 18 odd and 20 even clean epochs differ by 0.55 sigma in Gate 2 and 0.32 sigma in the phase-coverage stacks. There is no clean missing alternating transit, and the phase-0.5 stack has SNR 1.0."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Removing epoch -9, the deepest transit and 0.013 d from a momentum dump, leaves a depth of 4027.3 ppm at SNR 120.43. The stack reports 6 of 38 epochs within 0.25 d of a dump or gap. Counting all 41 listed rows gives 9 of 41, also below 50%. Gate 1 separately reports 39 covered transits."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sectors 68 and 69 differ by 108.2 ppm, or 1.58 sigma using the quoted white-noise errors in quadrature. The depth ratio to the discovery prior is 0.759, within the same-pipeline range of 0.50 to 1.80."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed without a blend or centroid failure. The minimum required eclipse depth among catalogued neighbours is 0.581, above the 0.50 threshold. The combined difference-image centroid has SNR 30.25, offset 3.64 arcsec, and significance 2.03 sigma."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The discovery prior and out-of-sample measurements both use TESS-SPOC. The QLP Sector 94 boundary check is inapplicable."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The completeness criterion applies to non-recoveries."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "NEB_NOT_EXCLUDED for source attribution within 5.25 arcsec, including the Gaia neighbour at 3.78 arcsec and any unresolved companion. This requires SG1 follow-up.",
+  "Unresolved multiplicity that Gaia RUWE or NSS could help assess. Both fields were unqueried.",
+  "Companion mass remains unconfirmed without radial velocities.",
+  "Close companions that ground-based speckle imaging could resolve remain untested.",
+  "A probabilistic false-positive assessment remains unavailable because TRICERATOPS was not run."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

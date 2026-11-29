@@ -20,7 +20,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from agent_prompts import (AGENT1_SYSTEM_PROMPT, AGENT1_USER_TEMPLATE, AGENT2_SYSTEM_PROMPT,  # noqa: E402
+from agent_prompts import (PROMPT_VERSION, AGENT1_SYSTEM_PROMPT, AGENT1_USER_TEMPLATE, AGENT2_SYSTEM_PROMPT,  # noqa: E402
                            AGENT2_USER_TEMPLATE, VERDICT_SCHEMA)
 
 CODEX = shutil.which("codex") or shutil.which("codex.cmd")

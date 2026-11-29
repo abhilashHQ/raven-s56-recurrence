@@ -1,0 +1,41 @@
+{
+ "tic_id": 1029,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.97,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "All four consecutive primary epochs show transits, with two clean events per parity. The Gate 2 odd/even difference is 0.34 sigma with fractional difference 0.039, and the independent parity stacks differ by 1.39 sigma. Both odd/even and secondary flags are false. The four covered half-phase epochs stack to SNR 0.04, and the ingress fraction is 0.231."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted-search FAP is 0.004. Dropping the deepest epoch leaves a positive stacked depth of 1515.9 ppm at SNR 21.48. Zero of four epochs fall within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 75 is the only out-of-sample sector, so the rubric's single-sector exception applies. The recovered-to-prior depth ratio is 0.85, within the same-pipeline bounds of 0.50 to 1.80."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "A Gaia neighbour at 10.27 arcsec could reproduce the signal with a 12.3% eclipse. The difference-image peak SNR is 229.47, but the centroid offset and significance are null, leaving neither CLEAR path satisfied. Gate 2 passed, and the combination falls outside the explicit CONCERN and KILL triggers. I record this rubric gap as one non-major concern."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the discovery and recovery used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so the rubric exempts it from the null-integrity check."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An eclipsing binary on the Gaia neighbour at 10.27 arcsec remains possible. SG1 photometry could localize the dimming.",
+  "An unresolved companion or eclipsing source within 5.25 arcsec remains possible. No speckle imaging constraint is provided.",
+  "Gaia RUWE and NSS were unqueried, leaving astrometric evidence of multiplicity unassessed.",
+  "The transiting object's mass remains unconfirmed without radial velocities.",
+  "Depth changes across out-of-sample sectors remain untested because only Sector 75 was observed in this analysis."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

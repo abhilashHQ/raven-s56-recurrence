@@ -1,0 +1,40 @@
+{
+ "tic_id": 1062,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.96,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The all-epoch odd/even comparison has one transit per parity and a reported 17.66\u03c3 depth difference. The 3592 ppm difference is 59.6% of the deeper transit, meeting the low-count concern thresholds. The clean comparison has zero odd transits. Both Gate 2 flags are false."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "One of two epochs (50%) lies within 0.25 d of a momentum dump, at 0.076 d. This is the same odd epoch that drives the parity concern. The inverted FAP is 0.004, and dropping the deeper epoch leaves a positive signal at SNR 13.63."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Only Sector 82 has out-of-sample coverage. The same-pipeline depth ratio of 0.707 is within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed. The minimum required neighbour eclipse depth is 1.035, above the 0.50 threshold. The difference-image centroid has SNR 22.65, offset 1.20 arcsec, and z = 0.65."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Discovery and recovery both used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing neighbour within 5.25 arcsec remains possible and needs SG1 follow-up.",
+  "Astrometric multiplicity remains untested because Gaia RUWE and NSS were unqueried.",
+  "The companion mass remains unconfirmed by radial velocities.",
+  "Close companions remain untested by ground-based speckle imaging."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

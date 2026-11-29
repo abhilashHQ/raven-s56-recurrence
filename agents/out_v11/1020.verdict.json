@@ -1,0 +1,40 @@
+{
+ "tic_id": 1020,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.98,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both flags are false. The 10 clean epochs of each parity differ by 1.85\u03c3 and 6%. The phase-0.5 stack has SNR 1.86 across 23 covered epochs, and no clean alternating-epoch non-detection is documented. The ingress fraction is 0.29."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "FAP_invert is 0.004, and 2 of 20 epochs are within 0.25 d of a dump or gap edge. The reported leave-one-out SNR is 83.89, but the summary names epoch 1 and the deepest listed event is epoch \u221248. Excluding epoch \u221248 leaves 19 positive depths, each above 16\u03c3 using its quoted error. An inverse-variance stack using those errors has SNR above 63."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The largest pairwise depth difference is 230.7 ppm between sectors 74 and 81, or 1.26\u03c3 using the quoted white-noise errors in quadrature. The same-pipeline depth ratio to the discovery prior is 0.773."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Neither Gate 2 failure fired. The aggregate difference image has SNR 22.16 and an offset of 0.694 arcsec at z = 0.398. Only sector 81 has a tabulated offset despite an aggregate sector count of two. Sector 81 independently gives SNR 21.22 and an offset of 0.59 arcsec, satisfying the on-target criterion."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the discovery prior and the out-of-sample light curve use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An eclipsing Gaia neighbour at 2.77 arcsec could reproduce the signal with a 45.0% eclipse. SG1 is needed to localize the event.",
+  "An unresolved companion could host or dilute the eclipses. Gaia RUWE and NSS were unqueried, and no speckle imaging is supplied.",
+  "The transiting object's mass remains unconfirmed by radial velocities.",
+  "The residual astrophysical false-positive probability remains unquantified by TRICERATOPS."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

@@ -1,0 +1,41 @@
+{
+ "tic_id": 1004,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.94,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both Gate 2 flags are false. The clean odd/even comparison gives 1.08 sigma and a 3.7% depth difference across 37 odd and 35 even epochs. Both parity stacks show a transit, and the apparent non-detection at epoch 69 has only three in-transit points. The midpoint dip reaches SNR 16.19 in the phase-0.5 stack. The Gate 2 secondary fit gives SNR 12.14 and FAP 0.0083, outside the rubric's 3.5 to 4.5 SNR concern band, with the secondary flag false. The ingress fraction is 0.377."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "The inverted FAP is 0.004, and the summary puts 18.7% of epochs within 0.25 d of a dump or gap. Dropping epoch 10 leaves a positive depth of 15011.9 ppm at SNR 173.53. The per-transit table gives the largest depth to epoch -27. Using the reported stack and inverse-variance weights, omitting epoch -27 leaves an estimated SNR of 173.7."
+  },
+  "sector_depth_drift": {
+   "status": "N/A",
+   "evidence": "The v1.1 thresholds leave this combination unclassified. Sectors 61 and 62 differ by 2400.5 ppm, or 7.77 sigma using the quoted white-noise errors. The change is 17.35% even relative to the shallower sector, below the 25% concern threshold. The same-pipeline depth ratio is 0.684. The signal appears in all seven sectors, and the combined centroid offset is 0.396 arcsec at z = 0.231. No major drift or kill criterion is met."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "A neighbour at 34.55 arcsec could match the depth with a 14.6% eclipse. The combined difference image localizes the signal to 0.396 arcsec from the target at SNR 100.26 and z = 0.231. Neither Gate 2 contamination failure fired."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Discovery and recovery both use TESS-SPOC. The QLP Sector 94 boundary is inapplicable."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The masked, off-phase injection run recovered 20 of 20 injections at the prior depth."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing blend within 5.25 arcsec remains possible and needs SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried, so astrometric evidence for multiplicity is unavailable.",
+  "Companion mass remains unconfirmed by radial velocities.",
+  "No ground-based speckle imaging is available to test for close companions.",
+  "The physical origin of the phase-0.5 dip remains unresolved, including a possible stellar eclipse."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

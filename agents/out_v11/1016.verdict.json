@@ -1,0 +1,40 @@
+{
+ "tic_id": 1016,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.98,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The grazing V shape meets the concern threshold with f_ing = 0.811 and implied radius = 0.791 R_Jup. Both eclipse flags are false, the 9 odd and 8 even epochs have positive stacked depths consistent within 0.86 sigma, and the phase-0.5 stack shows a brightening."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004, and 0 of 17 epochs lie within 0.25 d of a dump or gap edge. The reported LOO SNR of 33.61 drops epoch 413. Epoch -2 has the largest listed depth. Dropping epoch -2 gives an inverse-variance stacked SNR above 26 using the 16 remaining depths and their quoted uncertainties, assuming independent errors."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sectors 64 and 102 differ by 149.5 ppm, or 0.39 sigma using the quoted white-noise errors. The cross-pipeline depth ratio of 0.665 falls within [0.35, 2.50]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "A neighbour at 21.49 arcsec could mimic the signal with a 39.2% eclipse. The combined difference image has SNR 26.09, a target offset of 0.607 arcsec, and z = 0.343. Both sector offsets are below 5.25 arcsec and reverse direction. Gate 2 passed both the blend and centroid checks."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The TESS-SPOC to QLP depth ratio is 0.665, within [0.50, 1.80]. The QLP sectors on either side of Sector 94 differ by 0.39 sigma, below the 3.0 sigma threshold."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or neighbouring eclipsing binary within 5.25 arcsec remains possible and requires SG1 follow-up to localize the transit.",
+  "Gaia RUWE and NSS were unqueried and remain unavailable as multiplicity diagnostics.",
+  "Radial-velocity mass confirmation is unavailable.",
+  "Ground-based speckle imaging constraints are unavailable."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

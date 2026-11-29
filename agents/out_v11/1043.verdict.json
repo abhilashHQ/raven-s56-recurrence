@@ -1,0 +1,41 @@
+{
+ "tic_id": 1043,
+ "final_verdict": "UNCONSTRAINED",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "N/A",
+   "evidence": "Gate 1 failed with combined FAP 0.0439 above 0.01. The phase-0.5 decrement has SNR 14.78 across 8 covered epochs. Its origin and the period aliases remain unresolved."
+  },
+  "momentum_dumps_systematics": {
+   "status": "N/A",
+   "evidence": "Gate 1 failed. The reported leave-one-out SNR of 43.99 comes from dropping epoch -71. Epoch -70 has the largest individual fitted depth at 27821.3 ppm and lies 0.04 d from a momentum dump. Its leave-one-out result is unavailable."
+  },
+  "sector_depth_drift": {
+   "status": "N/A",
+   "evidence": "Gate 1 failed. Sector 94 has the shallowest QLP depth at 23488.4 ppm. The supplied sector errors are white-noise errors."
+  },
+  "neighbour_neb_contamination": {
+   "status": "N/A",
+   "evidence": "Gate 1 failed. The evidence includes no Gate 2 centroid result or neighbour dilution test."
+  },
+  "pipeline_mismatch": {
+   "status": "N/A",
+   "evidence": "Gate 1 failed. The reported depth ratio of 0.704 compares the QLP recurrence fit with the TESS-SPOC catalog prior. No matched-epoch pipeline comparison was supplied."
+  },
+  "completeness_null_integrity": {
+   "status": "KILL",
+   "evidence": "Prior-depth injection completeness was 0.10, below the 0.80 integrity floor and the 0.90 calibrated-kill threshold. The documented protocol used 20 injections with real transits masked, off-primary and off-secondary phases, and prior-sampled periods and reference times. The low completeness leaves the failed recovery unconstrained under Case B."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A recurring signal at the discovery depth remains viable given 10% injection completeness.",
+  "An eclipsing binary or a P/2 or 2P alias remains possible. The phase-0.5 decrement is unlocalized.",
+  "Unresolved companions or Gaia neighbours within 5.25 arcseconds remain possible. Nearby eclipsing-binary contamination requires SG1 follow-up.",
+  "Gaia RUWE and NSS status are unqueried in the supplied evidence.",
+  "Radial-velocity mass confirmation and ground-based speckle imaging are unavailable in the supplied evidence."
+ ],
+ "recommended_action": "LOG_UNCONSTRAINED"
+}

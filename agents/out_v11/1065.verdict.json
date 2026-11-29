@@ -1,0 +1,41 @@
+{
+ "tic_id": 1065,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Two clean odd and three clean even transits give a Gate 2 difference of 0.83 sigma and a fractional difference of 0.017. The independent stack gives 1.88 sigma. The odd/even, secondary, and V-shape flags are false. The phase-0.5 stack has SNR -0.31, and the evidence reports no clean non-detection at a predicted transit of the recovered ephemeris."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Dropping the deepest of five epochs leaves a positive depth of 18,298.3 ppm at SNR 98.56. Zero epochs are within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 67 is the sole out-of-sample sector, so pairwise depth drift cannot be measured. The depth ratio to the same-pipeline discovery prior is 0.804, within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed with both blend and centroid flags false. The Sector 67 difference-image peak SNR is 64.82, and the aggregate centroid offset is 0.99 arcsec at z = 0.56."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Discovery and recovery both used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The injection completeness check applies to non-recoveries."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An eclipsing binary on the Gaia neighbour at 4.645 arcsec could mimic the signal with a 24.3% eclipse. This is the recorded NEB_NOT_EXCLUDED case and needs SG1.",
+  "An unresolved companion could host the eclipse or dilute the transit.",
+  "Gaia RUWE and NSS were unqueried, leaving astrometric evidence for a companion unassessed.",
+  "Radial velocities have yet to establish the transiting object's mass.",
+  "Ground-based speckle constraints on close companions are unavailable in the supplied evidence."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

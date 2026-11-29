@@ -1,0 +1,41 @@
+{
+ "tic_id": 1009,
+ "final_verdict": "REJECT_FP_EB",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The V-shaped fit has an ingress fraction of 0.768 and an implied radius of 0.367 R_Jup, meeting the grazing-shape concern threshold. Both eclipse flags are false. The cleaned odd/even difference is 2.42 sigma, and the phase-0.5 stack has SNR 1.06 across 24 covered epochs."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted-search FAP is 0.004. Dropping the deepest epoch leaves a positive depth of 1725.8 ppm at SNR 22.26. Three of 26 epochs (11.5%) lie within 0.25 days of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Using the reported white-noise errors in quadrature, I calculate a maximum pairwise depth difference of 2.39 sigma between Sectors 59 and 79. The recovered-to-prior depth ratio is 0.803, within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "KILL",
+   "evidence": "Gate 2 and its rerun both returned FAIL_NEB_BLEND. A Gaia neighbour 9.98 arcsec away could reproduce the signal with a 29.6% eclipse. The aggregate difference-image centroid is offset by 13.51 arcsec at 6.92 sigma, with similar southwest offsets in Sectors 58 and 79."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the catalog prior and the out-of-sample photometry use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": "Gate 2 returned FAIL_NEB_BLEND. A dilution-capable Gaia neighbour lies within the testable separation range, and the difference images place the dimming source off target.",
+ "unruled_out_scenarios": [
+  "The exact dimming source remains unidentified. The Gaia neighbour at 9.98 arcsec is a viable blend source.",
+  "An unresolved companion or a blend within 5.25 arcsec remains possible and needs SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried, leaving astrometric evidence of multiplicity unassessed.",
+  "The transiting body's mass remains unconstrained without radial-velocity measurements.",
+  "Close companions detectable through ground-based speckle imaging remain untested."
+ ],
+ "recommended_action": "REJECT_FP"
+}

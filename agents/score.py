@@ -25,7 +25,7 @@ for f in glob.glob(os.path.join(sys.argv[1], "*.verdict.json")):
                  "action": v["recommended_action"], "kill_reason": v["primary_kill_reason"],
                  **{f"r_{n}": c["status"] for n, c in v["rubric_checks"].items()}})
 df = pd.DataFrame(rows).sort_values(["set", "ticid"])
-df.to_csv(os.path.join(ROOT, "results", "agent_layer.csv"), index=False)
+df.to_csv(os.path.join(ROOT, "results", "agent_layer" + ("_v11" if "v11" in sys.argv[1] else "") + ".csv"), index=False)
 
 bench = df[df.set != "unfollowed"]
 gt = {int(r.anon_id): ("CP" if r.label == "CP/KP" else "FP") for r in bench.itertuples()}

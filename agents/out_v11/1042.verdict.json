@@ -1,0 +1,40 @@
+{
+ "tic_id": 1042,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.97,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 reports 1.21\u03c3 odd/even significance and a 0.181 fractional difference across 5 odd and 4 even epochs. Both eclipse flags are false, and the ingress fraction is 0.16. The separate phase-coverage stacks differ by 3.18\u03c3, but both parities show significant dips. The two shallow epochs are affected by a gap or a nearby momentum dump. The phase-0.5 stack has SNR \u22120.5 across 10 covered epochs."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Dropping the deepest epoch leaves 8290 ppm at SNR 25.6. The stack summary reports 1 of 9 epochs within 0.25 d of a dump or gap. Counting both affected epochs among all 10 listed events gives 20%, still below 50%. Gate 1 reports 11 covered transits, and the JSON leaves these counts unreconciled."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 61 is the only out-of-sample sector. The same-pipeline depth ratio of 0.72 falls within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "A neighbour at 22.92\u2033 could mimic the dip with a 23.2% eclipse. The difference-image peak SNR is 66.71, and the aggregate centroid offset is 4.08\u2033 at 2.18\u03c3. Gate 2 returned neither blend nor centroid failure."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Discovery and recurrence photometry both use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing neighbour within 5.25\u2033 could contribute the signal. SG1 follow-up remains pending.",
+  "Gaia RUWE and NSS were unqueried, leaving astrometric evidence for multiplicity untested.",
+  "Radial-velocity mass confirmation is unavailable.",
+  "Ground-based speckle imaging constraints on close companions are unavailable."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

@@ -1,0 +1,40 @@
+{
+ "tic_id": 1066,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "The odd/even and secondary flags are false. Eight clean epochs of each parity give a 0.44\u03c3 depth difference and a fractional difference of 0.023. No clean non-detection at an alternating epoch is reported. The phase-0.5 stack has SNR 0.1 across 17 covered epochs. The ingress fraction is 0.242."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. After dropping the deepest epoch, the remaining 15 epochs give a positive stacked depth of 5930.7 ppm and SNR 70.81. Zero of 16 epochs lie within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 98 is the sole out-of-sample sector, so the rubric's single-sector allowance applies. The cross-pipeline depth ratio of 0.67 is within [0.35, 2.50]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed. The dilution-possible neighbour lies 43.64 arcsec away and would require a 43.2% eclipse. The difference image has peak SNR 58.57, and the Gate 2 centroid offset is 2.46 arcsec at 1.38\u03c3."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The TESS-SPOC to QLP depth ratio of 0.67 is within [0.50, 1.80]. The QLP data are confined to Sector 98 and do not cross the Sector 94 boundary."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so the completeness test for non-recoveries does not apply."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or a neighbour within 5.25 arcsec could host the eclipse. SG1 follow-up is needed to test close blends.",
+  "Gaia RUWE and NSS were unqueried, leaving Gaia astrometric signs of multiplicity unassessed.",
+  "The companion mass remains unconfirmed by radial velocities.",
+  "No speckle imaging is provided to test for close companions."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

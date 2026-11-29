@@ -1,0 +1,40 @@
+{
+ "tic_id": 1076,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.96,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both flags are false. The 5 clean odd and 6 clean even transits differ by 0.85\u03c3 and 3.5%. Both parity stacks recover the transit, and the 14 covered phase-0.5 epochs show no eclipse. The ingress fraction is 0.286."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Dropping the deepest epoch leaves 4385.5 ppm at SNR 69.08. Only 2 of 12 epochs lie within 0.25 d of a dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The reported sector fits differ by 5.24\u03c3 using white-noise errors, with a 13.4% decrease from S71 to S72, below the 25% concern threshold. I used the rubric's 0.25 d gap-edge window to screen clean epochs. Excluding epochs 2 and 5 leaves six S71 and four S72 transits, whose inverse-variance-weighted depths differ by about 0.71\u03c3. The recovered-to-prior depth ratio is 0.739."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed without blend or centroid flags. The minimum required neighbour eclipse depth is 52.31%, above the 50% cutoff. The available centroid is offset by 1.57 arcsec at 0.87\u03c3. S72 has no fitted offset."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Discovery and recovery both used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "Unresolved companions or blends within 5.25 arcsec remain possible and require SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried, leaving astrometric evidence of binarity unassessed.",
+  "The companion mass remains unconfirmed by radial velocities.",
+  "Close companions detectable by ground-based speckle imaging remain untested."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

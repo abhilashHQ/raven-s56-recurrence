@@ -1,0 +1,40 @@
+{
+ "tic_id": 1056,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.98,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both Gate 2 flags are false. Gate 2 measured an odd/even difference of 0.15 sigma and a fractional difference of 0.041. The 19-epoch stacks for each parity differ by 1.1 sigma and show no missing alternating signal. The fixed phase-0.5 stack has SNR 4.73. The Gate 2 secondary statistic used by the rubric has SNR 3.19 and FAP 0.124. The ingress fraction is 0.581."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted-signal FAP is 0.004. Dropping the deepest epoch leaves a positive stacked depth of 4164.5 ppm at SNR 13.0. Six of 38 epochs (15.8%) lie within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "I calculate a maximum pairwise depth difference of 2.55 sigma between Sectors 63 and 64 using the supplied white-noise errors. The cross-pipeline depth ratio of 0.741 falls within [0.35, 2.50]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed with both blend and centroid flags false. A neighbour at 20.80 arcsec could reproduce the depth in dilution alone, with a required eclipse depth of 0.0118. The difference image localizes the dimming 1.70 arcsec from the target at peak SNR 13.81 and offset significance z = 0.90."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The TESS-SPOC to QLP depth ratio of 0.741 falls within [0.50, 1.80]. The QLP sectors are 63, 64, and 90, all before the Sector 94 boundary."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so the null-integrity check does not apply."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved eclipsing blend or bound companion, including a Gaia neighbour within 5.25 arcsec, remains possible pending SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried and both fields are null, leaving astrometric evidence for multiplicity unevaluated.",
+  "The transiting body's mass remains unconfirmed by radial velocities.",
+  "Close companions accessible to ground-based speckle imaging remain unconstrained by the supplied evidence."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

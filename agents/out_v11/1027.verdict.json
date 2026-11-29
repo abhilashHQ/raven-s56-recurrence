@@ -1,0 +1,40 @@
+{
+ "tic_id": 1027,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.97,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both eclipse flags are false. Nine clean epochs per parity give an odd/even difference of 0.16 sigma and a fractional difference of 0.017. Both parity stacks recover the signal, with no documented clean alternating non-detection. The phase-0.5 stack has SNR 2.52, the secondary search has SNR 3.35 and FAP 0.289, and the ingress fraction is 0.30."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inversion FAP is 0.004. Dropping the deepest epoch leaves a positive depth of 363.5 ppm at SNR 20.95. Three of 18 epochs are within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sectors 63 and 64 differ by 28.0 ppm, or 0.84 sigma using the quoted uncertainties in quadrature. The recovered-to-prior depth ratio is 0.896."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "Gate 2 passed without blend or centroid failure. A neighbour at 35.22 arcsec could mimic the transit with a 2.54% eclipse. The combined difference-image SNR is 3.63 and no offset is reported. Sector 64 reaches SNR 4.05 with an offset of 9.48 arcsec at 3.70 sigma. This falls between the rubric's explicit centroid concern ranges and fails the CLEAR conditions. I assign one non-major CONCERN because localization is insufficient to clear the dilution-feasible neighbour."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The catalog prior and out-of-sample photometry both use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so the completeness criterion for non-recoveries does not apply."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A diluted eclipsing binary at the Gaia neighbour 35.22 arcsec away remains viable pending SG1 localization.",
+  "Unresolved companions or neighbours within 5.25 arcsec could host the eclipse. SG1 follow-up and speckle imaging constraints are unavailable.",
+  "Astrometric evidence of multiplicity remains unassessed because Gaia RUWE and NSS were unqueried.",
+  "The companion mass remains unmeasured by radial velocities."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

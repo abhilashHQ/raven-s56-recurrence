@@ -1,0 +1,40 @@
+{
+ "tic_id": 1031,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.98,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Two clean epochs per parity give a 1.0\u03c3 odd/even difference, and the coverage summary reports no clean nondetection at an expected alternating epoch. Both formal flags are false. The secondary search meets the concern threshold with SNR 4.264 and FAP 0.00995. The separate phase-0.5 stack reaches SNR 5.59. The ingress fraction of 0.81 and implied radius of 1.132 Jupiter radii also meet the grazing concern threshold. Both findings count under this single rubric item."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Removing the deepest epoch leaves a positive depth of 6016.2 ppm at SNR 11.19. One of four epochs is within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 69 is the only eligible sector. The same-pipeline depth ratio to the discovery prior is 0.742, within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 triggered neither blend nor centroid failure. The minimum required eclipse-depth fraction among catalogued neighbours within 63 arcsec is 4.070, above the 0.50 threshold. The Sector 69 difference image has peak SNR 0.02 and provides no usable centroid."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The discovery and recovery light curves both use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so the null-result completeness criterion does not apply."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A grazing eclipsing binary at the recovered period remains possible, and the origin of the half-phase dip remains unresolved.",
+  "An unresolved companion or contaminating eclipsing source within 5.25 arcsec remains possible and requires SG1 follow-up. The supplied evidence provides no speckle imaging constraint.",
+  "Gaia RUWE and NSS were unqueried and reported as null, leaving astrometric evidence for multiplicity unassessed.",
+  "The companion's mass remains unconfirmed by radial velocities."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

@@ -1,0 +1,41 @@
+{
+ "tic_id": 1002,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both odd/even and secondary flags are false. Two clean odd and three clean even epochs are detected, with an odd/even difference of 0.42 sigma and a fractional difference of 0.008. All five consecutive epochs show transits. The phase-0.5 stack has SNR -0.91 across six covered epochs, and the ingress fraction is 0.348."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Dropping the deepest of five epochs leaves a positive stacked depth of 14352.2 ppm at SNR 116.09. Zero epochs fall within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 64 is the only out-of-sample sector. The same-pipeline recovered-to-prior depth ratio is 0.819, within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed with both blend and centroid flags false. The minimum required eclipse depth among queried Gaia neighbours is 3.377, above the 0.50 threshold. The aggregate difference-image centroid has SNR 61.05, an offset of 2.42 arcsec, and an effective significance of 1.37 sigma."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The discovery prior and the Sector 64 recovery both use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing blend within 5.25 arcsec remains possible. SG1 follow-up is needed to localize the transit.",
+  "Gaia RUWE and NSS were unqueried, leaving astrometric multiplicity unassessed.",
+  "Radial-velocity mass confirmation and ground-based speckle imaging are unavailable in the supplied evidence.",
+  "Depth variation across S56+ sectors remains untested because only Sector 64 was observed out of sample.",
+  "TRICERATOPS was unrun, leaving its statistical false-positive probability unassessed."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

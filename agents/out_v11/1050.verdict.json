@@ -1,0 +1,40 @@
+{
+ "tic_id": 1050,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.98,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both flags are false. The clean Gate 2 odd/even difference is 2.26 sigma and 7.4% across 6 odd and 5 even epochs. The separate 6/6 stack gives 4.78 sigma and a 13.2% difference relative to the mean depth, which meets no concern or kill threshold. Both parity stacks show transits, and the phase-0.5 stack has SNR -0.24 across 10 covered windows, disfavoring P/2."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004, and 2 of 12 epochs lie within 0.25 d of a dump or gap. The supplied LOO drops epoch 5 at SNR 68.66. Epoch -3 has the deepest listed fit. Removing it leaves a mean depth of 9703 ppm and a nominal SNR of about 68 from the listed errors assuming independent epochs."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 68 is the only out-of-sample sector, so no pairwise drift test applies. The recovered-to-prior depth ratio of 0.73 is within the same-pipeline interval [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed with neither blend nor centroid failure. The Gaia query returned zero neighbours within 63 arcsec. The difference-image peak SNR is 64.37, with an aggregate offset of 1.19 arcsec at z = 0.66."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Discovery and recovery both used TESS-SPOC. The QLP Sector 94 boundary check does not apply."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "NEB_NOT_EXCLUDED for unresolved companions or neighbours within 5.25 arcsec. SG1 follow-up is needed to test these blends.",
+  "Gaia RUWE and NSS were unqueried, leaving astrometric multiplicity untested.",
+  "Companion mass remains unconfirmed by radial velocities.",
+  "Close companions remain untested by ground-based speckle imaging."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

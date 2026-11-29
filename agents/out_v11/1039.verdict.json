@@ -1,0 +1,42 @@
+{
+ "tic_id": 1039,
+ "final_verdict": "CALIBRATED_KILL",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "N/A",
+   "evidence": "Gate 1 failed. The odd-even difference was 2.22 sigma, with only one even epoch in the diagnostic stack."
+  },
+  "momentum_dumps_systematics": {
+   "status": "N/A",
+   "evidence": "Gate 1 failed. Dropping the deepest epoch, 0.049 d from a momentum dump, reduced the diagnostic stack SNR from 2.71 to 1.32. Gate 1 reports five covered transits, and the per-transit diagnostic lists four."
+  },
+  "sector_depth_drift": {
+   "status": "N/A",
+   "evidence": "Gate 1 failed. The Sector 57 and 84 depths differ by 0.42 sigma using the quoted white-noise uncertainties."
+  },
+  "neighbour_neb_contamination": {
+   "status": "N/A",
+   "evidence": "Gate 1 failed. The supplied evidence contains no Gaia dilution or difference-image centroid results."
+  },
+  "pipeline_mismatch": {
+   "status": "N/A",
+   "evidence": "Gate 1 failed. Both data sets use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "CLEAR",
+   "evidence": "Completeness was 0.95 at the catalog depth and duration, above the 0.90 threshold. The protocol used 20 injections in the observed cadences, masked the Gate 1 best-fit transit windows, sampled period and epoch from their priors, and offset the injection phases away from primary and secondary eclipse."
+  }
+ },
+ "primary_kill_reason": "Gate 1 failed the red-noise SNR and combined FAP cuts (3.87 versus a minimum of 5.0 and 0.5896 versus a maximum of 0.01). Injection completeness of 0.95 supports rejecting recurrence at the catalog depth and duration under the tested model and observed coverage.",
+ "unruled_out_scenarios": [
+  "Recurrence at a shallower depth than the catalog value.",
+  "NEB_NOT_EXCLUDED for unresolved companions or Gaia neighbours within 5.25 arcsec. Source localization requires SG1 follow-up.",
+  "Contamination from wider neighbours remains unassessed because dilution and centroid diagnostics are absent.",
+  "Companions indicated by Gaia RUWE or NSS remain possible because those fields were unqueried.",
+  "Mass confirmation by radial velocity remains outstanding.",
+  "Close companions detectable by ground-based speckle imaging remain unruled out."
+ ],
+ "recommended_action": "LOG_TO_KILL_LIST"
+}

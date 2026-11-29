@@ -1,0 +1,39 @@
+{
+ "tic_id": 1034,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.98,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both odd-even and secondary flags are false. Six clean epochs of each parity show a Gate 2 depth difference of 0.82 sigma. Both parity stacks show transits, and the 13 covered phase-0.5 epochs show no positive eclipse. The secondary peak has SNR 2.81 and FAP 0.083. The ingress fraction is 0.261."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted-search FAP is 0.004. Removing the deepest epoch leaves a positive depth of 566.4 ppm at SNR 11.34. One of 12 epochs lies within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sectors 56 and 83 each cover six transits. Their depths differ by 28.1 ppm, or 0.30 sigma using the quoted white-noise uncertainties. The recovered-to-prior depth ratio is 1.009."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "The Gaia neighbour at 44.34 arcsec would require a 29.9% eclipse. The aggregate difference image has SNR 6.25 and an offset of 2.27 arcsec at z = 0.99. Gate 2 passed both blend and centroid checks. The Sector 83 offset is 9.04 arcsec, about 4.0 times its quoted uncertainty and below the 10.5 arcsec threshold for major centroid tension. Sector 56 has no reported offset."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the discovery prior and the recovery photometry use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. This check applies only to non-recoveries."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or a Gaia neighbour within 5.25 arcsec could host the eclipse. SG1 follow-up and speckle imaging were not provided.",
+  "Astrometric evidence for unresolved multiplicity remains unassessed because Gaia RUWE and NSS were unqueried.",
+  "The transiting object's mass remains unconfirmed without radial-velocity measurements."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

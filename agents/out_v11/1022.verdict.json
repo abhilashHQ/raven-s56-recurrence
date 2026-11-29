@@ -1,0 +1,41 @@
+{
+ "tic_id": 1022,
+ "final_verdict": "UNCONSTRAINED",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover. The odd/even depth difference was 0.44 sigma, and the phase-0.5 stack had SNR -2.91."
+  },
+  "momentum_dumps_systematics": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover. Combined FAP was 0.2311 against a maximum of 0.01. The reported leave-one-out test removed epoch -2 (763.3 ppm). Epoch +1 had the deepest listed transit (916.1 ppm)."
+  },
+  "sector_depth_drift": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover. Sector 97 is the only out-of-sample sector."
+  },
+  "neighbour_neb_contamination": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover. The JSON contains no Gate 2 verdict, centroid measurement, or neighbour dilution estimate."
+  },
+  "pipeline_mismatch": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover. The TESS-SPOC to QLP depth ratio was 0.641, and QLP coverage was limited to Sector 97."
+  },
+  "completeness_null_integrity": {
+   "status": "KILL",
+   "evidence": "The reported protocol meets the stated requirements, with 20 injections, real-transit masking, off-primary and off-secondary phases, and prior-sampled period and epoch. Zero of 20 injections recovered, yielding completeness of 0.0, below the 0.80 rubric cutoff."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "Unresolved companions or eclipsing neighbours within 5.25 arcseconds.",
+  "Resolved neighbour contamination without centroid or dilution diagnostics.",
+  "Companions potentially indicated by Gaia RUWE or NSS, for which no results were supplied.",
+  "Companions detectable with ground-based speckle imaging.",
+  "Companion mass and stellar or substellar nature without radial-velocity measurements."
+ ],
+ "recommended_action": "LOG_UNCONSTRAINED"
+}

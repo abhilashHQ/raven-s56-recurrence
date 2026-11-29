@@ -1,0 +1,41 @@
+{
+ "tic_id": 1073,
+ "final_verdict": "REJECT_SYSTEMATIC",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The grazing V-shape meets the concern threshold with f_ing = 0.999 and implied radius = 0.589 Jupiter radii. Both eclipse flags are false. The 4.2\u03c3 odd/even difference comes from the phase-coverage stack that includes anomalous even epoch 120. The clean odd/even difference is 0.31\u03c3."
+  },
+  "momentum_dumps_systematics": {
+   "status": "KILL",
+   "evidence": "Epoch 120 is 0.029 d from a momentum dump and 0.036 d from a gap or sector edge. Its measured depth is 29,733.4 \u00b1 892.2 ppm. Removing it drops the stack from SNR 5.7 to 0.57, leaving 79.1 ppm of stacked depth. The inversion FAP is 0.004."
+  },
+  "sector_depth_drift": {
+   "status": "KILL",
+   "evidence": "The reported QLP depths differ by 1,933.7 ppm, or 6.83\u03c3 using the quoted white-noise errors. Sector 56 is consistent with zero, and the recovered signal collapses when the anomalous Sector 83 epoch is removed. This meets the single-sector artifact criterion. The centroid provides no support for an off-target classification."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 fired neither blend nor centroid failure. A Gaia neighbour at 24.97 arcsec could mimic the depth with a 7.67% eclipse. The Sector 83 difference image meets the localization threshold with peak SNR 6.5 and a 0.90 arcsec offset. The aggregate centroid is unavailable."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The TESS-SPOC to QLP depth ratio is 0.756, within [0.50, 1.80]. QLP coverage is limited to Sectors 56 and 83."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 returned RECOVERED, so the injection completeness of 0.80 does not enter the verdict."
+  }
+ },
+ "primary_kill_reason": "The recovered signal depends on a single Sector 83 epoch adjacent to a momentum dump and a gap or sector edge. The eight remaining epochs give a stacked SNR of 0.57, below the 2.0 systematic rejection threshold.",
+ "unruled_out_scenarios": [
+  "Unresolved companions or eclipsing neighbours within 5.25 arcsec remain untested and would require SG1 follow-up.",
+  "An eclipse on the dilution-viable Gaia neighbour at 24.97 arcsec remains possible.",
+  "A grazing eclipsing binary remains possible.",
+  "Gaia RUWE and NSS were not queried.",
+  "Radial-velocity mass confirmation and ground-based speckle imaging are unavailable."
+ ],
+ "recommended_action": "REJECT_FP"
+}

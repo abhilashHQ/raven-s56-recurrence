@@ -1,0 +1,40 @@
+{
+ "tic_id": 1078,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both parity stacks recover transits. The full-stack odd/even difference is 2.76 sigma, and the clean sample of 10 odd and 8 even epochs gives 0.99 sigma with a fractional difference of 0.073. No clean missing primary epoch is reported. The phase-0.5 stack has SNR -0.26 across 16 covered epochs, disfavoring P/2. The odd/even and secondary flags are false, and the ingress fraction is 0.382."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004, and 3 of 19 epochs (15.8%) are within 0.25 d of a dump or gap edge. The deepest epoch is 0.035 d from an edge. Removing it leaves a positive stacked depth of 3357.5 ppm at SNR 33.81."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 75 measures 3537.7 \u00b1 127.7 ppm and Sector 76 measures 3384.1 \u00b1 129.4 ppm. Their difference is 0.85 sigma using the reported white-noise uncertainties. The recovered-to-catalog depth ratio is 0.918."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed with both blend and centroid flags false. The Gaia search returned zero neighbours within 63 arcsec. The combined difference image has peak SNR 14.16 and a centroid offset of 1.03 arcsec at z = 0.56."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The discovery prior and the Sectors 75 and 76 recovery both use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The completeness criterion applies to non-recoveries."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing source within 5.25 arcsec could mimic or dilute the transit. SG1 follow-up is needed to test this.",
+  "Gaia RUWE and NSS were unqueried, leaving those astrometric multiplicity diagnostics unevaluated.",
+  "The companion mass remains unconfirmed by radial velocities.",
+  "Close companions detectable with ground-based speckle imaging remain untested."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

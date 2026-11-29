@@ -1,0 +1,40 @@
+{
+ "tic_id": 1068,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.97,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "The all-epoch odd/even difference was 5.99 sigma and included epoch 0 at 23,831 ppm. The clean comparison used 4 odd and 4 even epochs and gave 1.63 sigma with a fractional difference of 0.202. All nine epochs at the recovered period had positive depths. The phase-0.5 stack had SNR -0.95 across eight covered epochs, disfavoring P/2. Both eclipse flags were false, and the ingress fraction was 0.181."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "The inversion FAP was 0.004. Dropping epoch 0 left a depth of 2660.2 ppm at SNR 15.15. Zero of nine epochs were within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 92 was the sole out-of-sample sector, so no inter-sector comparison was available. The out-of-sample depth ratio to the discovery prior was 0.823, within the cross-pipeline bounds."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "A Gaia neighbour at 58.18 arcsec could mimic the depth with a 7.32% eclipse. Gate 2 passed, and the difference image met the rubric's clearance criterion with peak SNR 88.27 and aggregate centroid z = 0.13. The measured offset was 78.34 arcsec with an effective uncertainty of 603.25 arcsec, leaving the source position poorly constrained."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The TESS-SPOC to QLP depth ratio was 0.823, within [0.50, 1.80]. QLP coverage was limited to Sector 92."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The reported injection completeness was 0.95 across 20 injections."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing neighbour within 5.25 arcsec could host the signal. SG1 follow-up could test nearby sources, and speckle imaging could test for close companions.",
+  "The dilution-capable Gaia neighbour at 58.18 arcsec remains a possible source given the centroid uncertainty.",
+  "Gaia RUWE and NSS were unqueried, leaving astrometric evidence for multiplicity unassessed.",
+  "The companion mass remains unconfirmed without radial-velocity measurements."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

@@ -1,0 +1,40 @@
+{
+ "tic_id": 1032,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.96,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both flags are false. Gate 2 measured a 0.44 sigma odd/even difference and a fractional difference of 0.137 with 10 clean epochs per group. Both parity stacks show dimming across 11 covered epochs each. The 23 covered phase-0.5 epochs show no stacked dimming."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inversion FAP is 0.004. Dropping epoch 9, the deepest event, leaves a positive depth of 328.4 ppm at SNR 7.05. Only 2 of 22 epochs lie within 0.25 d of a dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The S87 and S98 depths differ by 67.1 ppm, or 0.64 sigma using the quoted errors in quadrature. The recovered-to-prior depth ratio is 0.849."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "Sector 87 meets major_centroid_tension. Its offset is 16.46 arcsec at z=4.76, with difference-image peak SNR 9.02. Sector 98 measures 2.97 arcsec at z=1.02. The combined centroid is 4.55 arcsec at z=1.73, and Gate 2 passed. The Sector 87 displacement requires human review."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The TESS-SPOC to QLP depth ratio is 0.849. The pre- and post-S94 QLP depths differ by 0.64 sigma."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing neighbour within 5.25 arcsec remains possible and requires SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried.",
+  "Radial-velocity mass confirmation and ground-based speckle constraints are unavailable in the supplied evidence.",
+  "TRICERATOPS was unrun, so the dossier contains no probabilistic false-positive assessment from that tool."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

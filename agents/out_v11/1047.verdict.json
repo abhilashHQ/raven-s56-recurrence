@@ -1,0 +1,39 @@
+{
+ "tic_id": 1047,
+ "final_verdict": "REJECT_FP_EB",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "KILL",
+   "evidence": "Gate 2 set flag_odd_even=true. Four clean events of each parity differ by 12.97 sigma with a fractional depth difference of 0.65. The phase-coverage stacks show a 25.3 sigma difference, supporting an eclipsing binary at 2P. The secondary flag is false."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inversion FAP is 0.004. Dropping the deepest of nine epochs leaves a positive depth of 1490.9 ppm at SNR 40.15. Two of nine epochs are within 0.25 d of a dump or gap."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "Major sector depth drift. Sector 83 is 45.4% deeper than Sector 56 at 7.76 sigma using the reported white-noise errors. The same-pipeline depth ratio is 0.444. The isolated off-target centroid comes from one Sector 57 epoch, while the combined centroid offset is 1.55 arcsec at z=0.86."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 fired neither FAIL_NEB_BLEND nor FAIL_CENTROID. A neighbour at 32.32 arcsec could mimic the signal on dilution grounds, and the combined difference image localizes the dimming to within 1.55 arcsec of the target at SNR 26.13 and z=0.86."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the discovery and out-of-sample photometry use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": "The flagged clean odd/even depth difference of 12.97 sigma triggers the eclipsing-binary rejection rule and supports an orbital period of approximately 15.21 d.",
+ "unruled_out_scenarios": [
+  "An unresolved companion or neighbour within 5.25 arcsec could host the eclipses. Ground-based transit localization (SG1) or speckle imaging could constrain this.",
+  "Gaia RUWE and NSS were unqueried, leaving those astrometric multiplicity diagnostics unassessed.",
+  "The eclipsing companion's mass remains unmeasured without radial-velocity follow-up."
+ ],
+ "recommended_action": "REJECT_FP"
+}

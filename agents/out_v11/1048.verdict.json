@@ -1,0 +1,40 @@
+{
+ "tic_id": 1048,
+ "final_verdict": "REJECT_FP_EB",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The grazing shape meets the concern threshold with ingress fraction 0.867 and implied radius 1.168 Jupiter radii. Both eclipse flags are false. The clean odd/even comparison gives 1.33 sigma and a 0.099 fractional difference across 20 epochs per parity. The 20.29-sigma full-stack difference includes extreme odd epoch -89. At phase 0.5, the 40-epoch stack is only 863 ppm, about 9% of the recovered primary depth. The separate secondary search has FAP 1.0."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004 and only 2 of 42 epochs lie within 0.25 d of a dump or gap. Dropping epoch -89, which lies 0.173 d from a dump, leaves a positive 8508.1 ppm stack at SNR 59.03."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The reported Sector 93 and 102 depths differ by 6.20 sigma and 62% relative to Sector 93, triggering major_sector_drift on the supplied depths. Sector 93 contains extreme epoch -89, and its cleaned sector depth is unavailable. The aggregate centroid offset is 6.42 arcsec, below the 10.5 arcsec drift-kill threshold, and the signal recurs across sectors."
+  },
+  "neighbour_neb_contamination": {
+   "status": "KILL",
+   "evidence": "Gate 2 and its rerun both return FAIL_NEB_BLEND with flag_neb_blend true. A Gaia neighbour at 48.29 arcsec could reproduce the depth with a 16.8% eclipse. The difference-image signal has SNR 195.86 and an aggregate offset of 6.42 arcsec at z = 3.71. The supplied centroid does not identify the specific contaminating source."
+  },
+  "pipeline_mismatch": {
+   "status": "CONCERN",
+   "evidence": "The TESS-SPOC to QLP depth ratio is 0.636. The reported pre-S94 Sector 93 depth exceeds the inverse-variance-weighted post-S94 depth by about 5.8 sigma. Sector 94 itself is unobserved, and the pre-S94 estimate includes extreme epoch -89, leaving the cause of the apparent shift uncertain."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so the reported 20-injection completeness does not enter the verdict."
+  }
+ },
+ "primary_kill_reason": "Gate 2 confirmed FAIL_NEB_BLEND on rerun, which independently triggers REJECT_FP_EB under the rubric.",
+ "unruled_out_scenarios": [
+  "An unresolved companion or Gaia neighbour within 5.25 arcsec could host the event. Ground-based SG1 photometry and speckle imaging constraints are unavailable.",
+  "Gaia RUWE and NSS were unqueried, leaving astrometric evidence for multiplicity unassessed.",
+  "Radial-velocity mass confirmation is unavailable.",
+  "The specific source of the dimming remains unidentified. The 48.29 arcsec neighbour is viable by dilution."
+ ],
+ "recommended_action": "REJECT_FP"
+}

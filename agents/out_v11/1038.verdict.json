@@ -1,0 +1,40 @@
+{
+ "tic_id": 1038,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both flags are false. The clean odd/even difference is 1.71\u03c3 across 11 odd and 12 even epochs, and both parity stacks show positive depth. The phase-0.5 stack has SNR 0.08 across 25 covered epochs, disfavoring P/2. The negative depth at epoch 2 lies 0.053 d from a gap or edge, so it does not qualify as a clean missed transit."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Dropping the deepest epoch leaves a positive depth of 646.3 ppm at SNR 20.77. Three of 24 epochs (12.5%) are within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Using the reported white-noise errors, the largest pairwise difference is 2.02\u03c3 between sectors 64 and 65. The recovered depth is 0.746 times the supplied discovery prior, within the same-pipeline bounds."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed both blend and centroid checks. The neighbour at 55.34 arcsec requires an eclipse fraction of 3.55, above the 0.50 threshold. The aggregate centroid offset is 3.14 arcsec at 1.57\u03c3. The aggregate reports three sectors, and the per-sector table lists two usable offsets. Both listed offsets are below 5.25 arcsec."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The discovery prior and recovery both use TESS-SPOC. The QLP Sector 94 test is inapplicable."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The reported 20-injection completeness is 1.0."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or a neighbouring eclipsing source within 5.25 arcsec remains possible pending SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried, leaving Gaia astrometric and multiplicity diagnostics unknown.",
+  "The companion mass remains unconfirmed by radial velocities.",
+  "Close companions detectable by ground-based speckle imaging remain untested."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

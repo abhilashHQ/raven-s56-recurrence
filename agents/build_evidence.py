@@ -73,6 +73,56 @@ def epoch_table(t, f, e, P, T, t14, dumps):
     return rows
 
 
+def _stack(rows):
+    rows = [x for x in rows if x["depth_ppm"] is not None and x["depth_err_ppm"]]
+    if not rows:
+        return None, None
+    w = np.array([1 / x["depth_err_ppm"] ** 2 for x in rows])
+    d = np.array([x["depth_ppm"] for x in rows])
+    return float(np.sum(w * d) / np.sum(w)), float(1 / np.sqrt(np.sum(w)))
+
+
+def transit_summary(rows):
+    """Leave-the-deepest-out check and dump/gap proximity over epochs with >= 5 in-transit points."""
+    ok = [x for x in rows if x["n_in"] >= 5]
+    out = {"n_epochs": len(ok)}
+    if not ok:
+        return out
+    d, e = _stack(ok)
+    out["stacked_depth_ppm"], out["stacked_snr"] = r(d, 1), r(d / e, 2)
+    if len(ok) >= 2:
+        deepest = max(ok, key=lambda x: x["depth_ppm"] / x["depth_err_ppm"])
+        d2, e2 = _stack([x for x in ok if x is not deepest])
+        out["loo_drop_deepest_epoch"] = deepest["epoch"]
+        out["loo_depth_ppm"], out["loo_snr"] = r(d2, 1), r(d2 / e2, 2)
+    near = [x for x in ok if (x["nearest_momentum_dump_d"] is not None and x["nearest_momentum_dump_d"] <= 0.25)
+            or x["nearest_gap_or_sector_edge_d"] <= 0.25]
+    out["frac_epochs_within_0p25d_of_dump_or_gap"] = r(len(near) / len(ok), 3)
+    out["epochs_within_0p15d_of_dump"] = [x["epoch"] for x in ok if x["nearest_momentum_dump_d"] is not None
+                                          and x["nearest_momentum_dump_d"] <= 0.15]
+    return out
+
+
+def alias_coverage(t, f, e, rows, P, T, t14):
+    """2P test: odd vs even epoch stacks. P/2 test: stacked depth at phase 0.5 (where the
+    missing alternating transits of a true P/2 signal would sit)."""
+    ok = [x for x in rows if x["n_in"] >= 5]
+    od, oe = _stack([x for x in ok if x["epoch"] % 2])
+    ed, ee = _stack([x for x in ok if not x["epoch"] % 2])
+    out = {"n_odd_epochs": sum(1 for x in ok if x["epoch"] % 2), "n_even_epochs": sum(1 for x in ok if not x["epoch"] % 2),
+           "odd_stack_depth_ppm": r(od, 1), "odd_stack_err_ppm": r(oe, 1),
+           "even_stack_depth_ppm": r(ed, 1), "even_stack_err_ppm": r(ee, 1)}
+    if od is not None and ed is not None:
+        out["odd_even_stack_diff_sigma"] = r(abs(od - ed) / np.hypot(oe, ee), 2)
+    half = epoch_table(t, f, e, P, T + 0.5 * P, t14, np.array([]))
+    hd, he = _stack([x for x in half if x["n_in"] >= 5])
+    out["phase_0p5_n_epochs_covered"] = sum(1 for x in half if x["n_in"] >= 5)
+    out["phase_0p5_stack_depth_ppm"], out["phase_0p5_stack_err_ppm"] = r(hd, 1), r(he, 1)
+    if hd is not None:
+        out["phase_0p5_snr"] = r(hd / he, 2)
+    return out
+
+
 def sector_depths(t, f, e, sec_of_t, P, T, t14):
     out = []
     ph = np.abs(((t - T + 0.5 * P) % P) - 0.5 * P)
@@ -104,6 +154,29 @@ def sector_of_times(tdir, t):
         if len(tt):
             lab[(t >= tt.min()) & (t <= tt.max())] = s
     return lab
+
+
+def gate2_flags(row, t, f, e, res, prior):
+    """Re-run Gate 2 exactly as run_pilot.process does (it is deterministic) for the boolean flags."""
+    from diffimg_centroid import load_cutouts
+    from gaia_neighbours import load_neighbours
+    from gate2 import run_gate2
+
+    tic = int(row["ticid"])
+    rstar = float(row["rstar"]) if pd.notna(row["rstar"]) and row["rstar"] > 0 else None
+    tg, nbs = load_neighbours(os.path.join(DATA, "gaia"), tic, res.depth_ppm, float(row["ra"]), float(row["dec"]))
+    cdir = os.path.join(DATA, "tesscut", str(tic))
+    cuts = load_cutouts(cdir) if os.path.isdir(cdir) else None
+    g = run_gate2(t, f, e, res.best_period, res.best_t_ref, prior.duration_days, res.depth_ppm, tic_id=tic,
+                  target_rstar_rsun=rstar, target_ra=float(row["ra"]), target_dec=float(row["dec"]),
+                  target_gmag=tg, neighbours=nbs, diffimg_cutouts=cuts)
+    return {"disposition_rerun": g.disposition, "flag_odd_even": bool(g.flag_odd_even),
+            "flag_secondary": bool(g.flag_secondary), "flag_v_shape": bool(g.flag_v_shape),
+            "flag_neb_blend": bool(g.flag_neb_blend), "flag_centroid": bool(g.flag_centroid),
+            "odd_even_sigma": r(g.odd_even_sigma, 2), "odd_even_frac_diff": r(g.odd_even_frac_diff, 3),
+            "n_odd_clean": g.n_odd_clean, "n_even_clean": g.n_even_clean, "f_ing": r(g.ingress_frac, 3),
+            "implied_rp_rjup": r(g.implied_rp_rjup, 3) if g.implied_rp_rjup is not None else None,
+            "gaia_ruwe": None, "gaia_nss_flag": None}
 
 
 def build(row, csvrow, set_name, anon):
@@ -138,10 +211,23 @@ def build(row, csvrow, set_name, anon):
         "fap_shift": r(res.fap_shift, 4), "fap_invert": r(res.fap_invert, 4), "fap_combined": r(res.fap_combined, 4),
         "n_transits_covered": int(res.n_transits_covered), "n_in_transit_pts": int(res.n_in_transit_pts),
         "per_target_injection_completeness_at_prior_depth": r(csvrow["completeness_at_prior_depth"], 3),
+        "injection_protocol": {
+            "n_inj": 20, "real_transits_masked": True,
+            "mask": "points within +-1.0 T14 of the Gate 1 best-fit ephemeris removed before injecting",
+            "injection_phase": "uniform in +-(0.2-0.4) P from the prior T0 (avoids primary 0.0 and secondary 0.5)",
+            "P_T0_sampling": "P_true ~ N(P_prior, sigma_P), T0_true ~ N(T0_prior, sigma_T0) + shift; search window "
+                             "is the same 6-sigma posterior-predictive window shifted by the same phase",
+            "real_gaps": "injected into the real S56+ cadences, so real sector/orbit gaps are included",
+            "model": "trapezoid at the prior depth and duration",
+            "recovery_criterion": "same Gate 1 cuts (SNR_red >= 5, FAP <= 0.01 with 200 null shifts, depth ratio "
+                                  "in [0.35, 2.5]) and |t_ref - t_true| <= 0.5 T14",
+        },
     }
     P, T, t14 = res.best_period, res.best_t_ref, prior.duration_days
     ev["per_transit"] = epoch_table(t, f, e, P, T, t14, dump_times(tdir))
     ev["per_sector_depth"] = sector_depths(t, f, e, sector_of_times(tdir, t), P, T, t14)
+    ev["per_transit_summary"] = transit_summary(ev["per_transit"])
+    ev["p2_2p_phase_coverage"] = alias_coverage(t, f, e, ev["per_transit"], P, T, t14)
     if csvrow["verdict"] == "RECOVERED":
         g2 = {k: csvrow.get(k) for k in ["gate2", "oe_sigma", "oe_frac", "n_odd", "n_even", "sec_snr", "sec_fap",
                                          "sec_phase", "ingress_frac", "v_dchi2", "rp_rjup", "beta_gate2", "concerns",
@@ -149,6 +235,7 @@ def build(row, csvrow, set_name, anon):
                                          "neb_worst_dmag", "n_cutouts", "cen_snr", "cen_nsec", "cen_d_arcsec",
                                          "cen_z", "cen_sigma_eff", "cen_kill_by"]}
         g2 = {k: (None if isinstance(v, float) and not np.isfinite(v) else v) for k, v in g2.items()}
+        g2.update(gate2_flags(row, t, f, e, res, prior))
         g2["notes"] = ("neb_min_req_depth = smallest eclipse depth any Gaia DR3 neighbour within 63\" would need "
                        "(<=0.50 means it could mimic the signal). cen_* = TESScut difference-image centroid "
                        "offset of the dimming source from the target (arcsec), z = offset/sigma_eff. "

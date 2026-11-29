@@ -1,0 +1,40 @@
+{
+ "tic_id": 1052,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.96,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both flags are false. The clean odd/even test gives 0.5 sigma and a 0.8% depth difference across 13 odd and 14 even epochs. The all-epoch difference is 3.78 sigma at about 1.0%. The 30 covered half-phase epochs give SNR 0.86, disfavoring P/2. The secondary search gives SNR 2.06 and FAP 0.960. The ingress fraction is 0.244."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004, and 7 of 30 epochs lie within 0.25 d of a dump or gap edge. The reported leave-one-out SNR of 712.31 drops epoch 27. Epoch 5 has the largest listed depth. Excluding epoch 5 still leaves 29 positive depths, each above 79 times its quoted error, so the inverse-variance stack remains well above SNR 3."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sectors 61 and 65 differ by 989.3 ppm, or 16.25 sigma using the quoted white-noise errors and 8.5% relative to Sector 61. The same-pipeline depth ratio is 0.842. The nominal significance exceeds the CLEAR cutoff, while the fractional change falls below both drift triggers. I assigned CLEAR for verdict purposes because the rubric gives no status for this interval."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed. The only queried neighbour is 29.01 arcsec away and requires an eclipse depth fraction of 3.326, above the 0.50 threshold. The combined difference-image centroid has SNR 133.21, offset 0.985 arcsec, and z = 0.570."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the discovery prior and the recovery use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so the calibrated-null test does not apply."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or a contaminating neighbour within 5.25 arcsec could host the signal. SG1 follow-up is needed to resolve its origin.",
+  "Gaia RUWE and NSS were unqueried, leaving astrometric and non-single-star indicators unevaluated.",
+  "A stellar-mass companion remains possible without radial-velocity mass confirmation.",
+  "Close companions detectable through ground-based speckle imaging remain untested."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

@@ -1,0 +1,42 @@
+{
+ "tic_id": 1051,
+ "final_verdict": "UNCONSTRAINED",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "N/A",
+   "evidence": "Gate 1 failed. The odd/even difference was 0.26 sigma. The phase-0.5 dip had SNR 5.25, and no secondary-eclipse flag or dedicated P/2 fit was supplied."
+  },
+  "momentum_dumps_systematics": {
+   "status": "N/A",
+   "evidence": "Gate 1 failed. The remaining epochs had a stacked SNR of 13.18 after dropping the deepest epoch. One of seven epochs was within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "N/A",
+   "evidence": "Gate 1 failed. Sector 60 was the only out-of-sample sector, so there was no inter-sector depth comparison."
+  },
+  "neighbour_neb_contamination": {
+   "status": "N/A",
+   "evidence": "Gate 1 failed. The supplied evidence contains no Gate 2 disposition, Gaia neighbour dilution analysis, or difference-image centroid."
+  },
+  "pipeline_mismatch": {
+   "status": "N/A",
+   "evidence": "Gate 1 failed. The TESS-SPOC to QLP depth ratio was 0.763, and the QLP data covered Sector 60 only."
+  },
+  "completeness_null_integrity": {
+   "status": "KILL",
+   "evidence": "Combined FAP was 0.0479, above the Gate 1 maximum of 0.01. The protocol masked real transits, sampled periods and epochs from the priors, and injected away from primary and secondary phases. It recovered 0 of 20 injections at the prior depth. Completeness of 0.0 is below the 0.80 rubric threshold and leaves the null result unconstrained."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or a nearby eclipsing binary within 5.25 arcsec remains possible and would require SG1 follow-up to assess.",
+  "Contamination from a wider neighbour remains possible because Gaia dilution and centroid diagnostics were not supplied.",
+  "Gaia RUWE and NSS diagnostics are unavailable in the supplied evidence.",
+  "The phase-0.5 dip leaves a secondary eclipse or P/2 alias open.",
+  "The companion mass remains unconstrained by radial velocities.",
+  "Close companions remain untested by ground-based speckle imaging."
+ ],
+ "recommended_action": "LOG_UNCONSTRAINED"
+}

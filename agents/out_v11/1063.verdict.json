@@ -1,0 +1,40 @@
+{
+ "tic_id": 1063,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.98,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The grazing V-shape meets the concern threshold with an ingress fraction of 0.775 and an implied radius of 0.943 Jupiter radii. Both odd/even and secondary flags are false. The separate phase-0.5 stack has SNR 11.41, and the Gate 2 secondary peak has SNR 6.84 and FAP 0.02985. These secondary diagnostics do not meet a separate v1.1 trigger."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Dropping the deepest epoch leaves a positive depth of 4915.2 ppm at SNR 31.58. Only 11 of 66 epochs lie within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The largest pairwise difference is between S61 and S64. Depth falls from 7144.3 to 4381.1 ppm, a 38.7% drop at 3.98 sigma using the reported white-noise errors in quadrature. The depth ratio to the catalog prior is 1.20. The grazing shape and sector drift meet the two-concern threshold for human review."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "A dilution-possible neighbour at 17.47 arcsec requires a 1.01% eclipse. The combined difference image localizes the signal 0.348 arcsec from the target at peak SNR 10.23 and z = 0.19. Neither Gate 2 contamination failure fired."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the discovery and recovery used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so the completeness rule for non-recoveries does not apply."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "NEB_NOT_EXCLUDED for unresolved companions or neighbours within 5.25 arcsec. SG1 follow-up is needed to localize the eclipse at these separations.",
+  "Gaia RUWE and NSS were unqueried, leaving astrometric evidence for unresolved multiplicity unassessed.",
+  "The companion mass remains unconfirmed by radial velocities.",
+  "No ground-based speckle imaging was supplied to test for close companions."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

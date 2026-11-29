@@ -1,0 +1,41 @@
+{
+ "tic_id": 1023,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.97,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Odd/even, secondary, and V-shape flags are false. The odd/even comparison is untestable with 2 clean odd epochs and 0 clean even epochs. The rubric exempts alternating-transit coverage with only 2 covered primary transits. The three-epoch phase-0.5 stack measured 48.8 \u00b1 15.7 ppm, disfavoring comparable-depth P/2 transits. The secondary search returned SNR 2.79 and FAP 0.622. The ingress fraction is 0.189."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inversion FAP is 0.004. Both epochs are at least 1.431 d from a momentum dump and 3.648 d from a gap or sector edge. No nearby quality-32 or quality-128 flags are reported. The leave-one-out field labeled as dropping the deepest epoch actually drops the shallower epoch. The rubric's leave-one-out requirement applies from 3 epochs onward."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 61 is the only out-of-sample sector. The same-pipeline depth ratio is 0.897, within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed. The sole Gaia neighbour is 53.67 arcsec away and would require a fractional eclipse depth of 14.37, above the 0.50 threshold. The difference image has peak SNR 1493.36, and the Gate 2 offset is 4.61 arcsec at z = 1.86. The centroid stack lists 3 transits while the photometric fit lists 2. The input leaves that discrepancy unexplained."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the discovery prior and Sector 61 recovery used TESS-SPOC. The QLP Sector 94 boundary test does not apply."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The injection completeness criterion applies to non-recoveries."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing source within 5.25 arcsec remains possible and would require SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried and are null, leaving astrometric multiplicity untested.",
+  "The 2P alias remains unresolved because no even epochs were covered. Shallow alternating events at P/2 remain possible.",
+  "Depth variation across later sectors remains untested because only Sector 61 was analyzed.",
+  "The companion mass remains unconfirmed without radial velocities, and no ground-based speckle imaging constrains close companions."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

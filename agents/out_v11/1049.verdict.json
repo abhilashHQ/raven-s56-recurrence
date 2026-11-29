@@ -1,0 +1,42 @@
+{
+ "tic_id": 1049,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "All nine epochs at the recovered period show positive depths. Odd/even and secondary flags are false. The Gate 2 odd/even difference is 0.44 sigma with a fractional difference of 0.078 across four odd and five even clean epochs. The phase-0.5 stack has SNR 1.8 across nine covered epochs, and the ingress fraction is 0.152."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted-light-curve FAP is 0.004. Dropping the deepest epoch leaves a positive stacked depth of 2107.5 ppm at SNR 41.34. Zero of nine epochs lie within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Only Sector 92 contributes out-of-sample transits, so the inter-sector comparison is unavailable and the single-sector allowance applies. The depth ratio to the discovery prior is 0.654, within the cross-pipeline bounds of 0.35 to 2.50."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 returned PASS_PLANET_CANDIDATE with no blend or centroid failure. The Gaia query found zero catalogued neighbours within 63 arcsec, satisfying the no-neighbour clearance criterion. Centroid offset and significance are null."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The TESS-SPOC to QLP depth ratio is 0.654, within 0.50 to 1.80. QLP coverage is limited to Sector 92 and does not cross Sector 94."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so the completeness criterion for non-recoveries does not apply."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing blend within 5.25 arcsec remains possible. The difference image yielded no usable centroid offset, and sub-5.25 arcsec localization needs SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried, leaving their astrometric multiplicity diagnostics unavailable.",
+  "The companion mass remains unconfirmed by radial velocities.",
+  "Close companions remain untested by ground-based speckle imaging.",
+  "TRICERATOPS false-positive probabilities are unavailable because the analysis was not run.",
+  "Depth variability across out-of-sample sectors remains untested because coverage includes only Sector 92."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

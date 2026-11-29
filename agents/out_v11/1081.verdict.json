@@ -1,0 +1,40 @@
+{
+ "tic_id": 1081,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.96,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both Gate 2 flags are false. Gate 2 odd_even_sigma is 1.0 with two clean odd and three clean even epochs, and all five covered primary epochs show dips. The separate parity stack reports 8.11 sigma. The phase-0.5 stack has SNR 5.11 with no reported FAP. The Gate 2 secondary search has SNR 6.57 and FAP 0.2314. These stack discrepancies do not meet a v1.1 trigger."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Dropping the deepest epoch leaves a positive depth of 4158.7 ppm at SNR 62.95. Zero of five epochs lie within 0.25 d of a momentum dump, gap, or sector edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Only Sector 98 contributes S56+ transits. The cross-pipeline depth ratio of 0.678 is within [0.35, 2.50]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 fired neither blend nor centroid failure. The only catalogued neighbour within 63 arcsec is at 50.86 arcsec and requires a fractional eclipse depth of 11.05, above the 0.50 cutoff. The difference image yielded no usable centroid."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The TESS-SPOC to QLP depth ratio of 0.678 is within [0.50, 1.80]. QLP coverage is confined to Sector 98, so there is no QLP comparison across Sector 94."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing neighbour within 5.25 arcsec remains possible. The difference image does not localize the source, and SG1 follow-up or speckle imaging could test close blends.",
+  "Gaia RUWE and NSS were unqueried, leaving those indicators of multiplicity untested.",
+  "An eclipsing-binary interpretation remains possible given the discrepant parity statistics and the phase-0.5 signal with unreported FAP.",
+  "The companion mass remains unconfirmed by radial velocities."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

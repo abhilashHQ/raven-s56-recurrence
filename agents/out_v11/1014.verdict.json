@@ -1,0 +1,40 @@
+{
+ "tic_id": 1014,
+ "final_verdict": "REJECT_FP_EB",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "KILL",
+   "evidence": "Gate 2 set flag_secondary=true for an eclipse at phase 0.4825 with SNR 18.59 and FAP 0.00826. The exact phase-0.5 stack shows a separate brightening at SNR -7.92. The odd/even difference is 0.61 sigma, and the grazing fit has f_ing=0.752 and an implied radius of 0.82 Jupiter radii."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "The inversion FAP is 0.004. Dropping the deepest epoch leaves a positive depth of 6279.2 ppm at SNR 21.64. Two of 13 epochs are within 0.25 d of a dump or gap."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The largest pairwise depth difference is between Sectors 62 and 68. Using the quoted white errors in quadrature, 4881.8 versus 8009.6 ppm differs by 3.64 sigma and 39.1% of the deeper value. Each sector has two transits in the centroid diagnostics. The same-pipeline depth ratio is 0.653."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "All five sector centroids shift southwest, with a combined offset of 16.54 arcsec at z=9.01. A neighbour at 57.40 arcsec could reproduce the depth with a 9.45% eclipse. The blend flag is true and the recorded Gate 2 disposition is FAIL_EB_OE_SEC. Both contamination KILL criteria require a matching Gate 2 failure code. I applied the verdict rule's major_centroid_tension threshold because the item 4 CONCERN band ends at z=5."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the discovery and recovery used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The injection completeness rubric applies to non-recoveries."
+  }
+ },
+ "primary_kill_reason": "The flagged secondary eclipse at phase 0.4825 independently triggers REJECT_FP_EB under rubric item 1.",
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing Gaia neighbour within 5.25 arcsec could contribute the signal. This requires SG1 follow-up.",
+  "The source of the displaced dimming remains unidentified, including whether the dilution-viable Gaia neighbour at 57.40 arcsec contributes.",
+  "Gaia RUWE and NSS were unqueried, leaving astrometric evidence of multiplicity unassessed.",
+  "Radial-velocity mass confirmation and ground-based speckle imaging remain unavailable in the supplied evidence."
+ ],
+ "recommended_action": "REJECT_FP"
+}

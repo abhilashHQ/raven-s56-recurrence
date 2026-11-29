@@ -1,0 +1,40 @@
+{
+ "tic_id": 1015,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.98,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The phase-coverage stack has one epoch per parity. The depths differ by 10.85 sigma and by 32.6% of the deeper event, exceeding the low-sample thresholds of 3.5 sigma and 30%. Gate 2 had zero clean odd epochs. Its odd/even and secondary flags were false."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "One of two epochs is 0.161 d from a momentum dump, so exactly 50% of epochs fall within the 0.25 d concern window. The inversion FAP is 0.004, and the shallower event remains at SNR 24.54 after dropping the deeper one."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 61 is the only out-of-sample sector. The same-pipeline depth ratio to the discovery prior is 0.788, within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed both blend and centroid checks. The minimum required eclipse depth among catalogued neighbours is 0.602, above the 0.50 threshold. The aggregate centroid offset is 3.24 arcsec at z = 1.77."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Discovery and recovery both used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing neighbour within 5.25 arcsec could host or dilute the signal. This remains NEB_NOT_EXCLUDED and requires SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried, so those astrometric checks leave unresolved multiplicity open.",
+  "The companion mass remains unmeasured by radial velocities.",
+  "Ground-based speckle imaging has yet to constrain close companions."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

@@ -1,0 +1,40 @@
+{
+ "tic_id": 1013,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both odd/even and secondary flags are false. The 2 odd and 4 even clean epochs differ by 0.94 sigma and 2.7% in Gate 2. The separate parity stacks differ by 1.72 sigma. No clean alternating non-detection is reported. The phase-0.5 stack has SNR 0.17 across 5 covered epochs. The ingress fraction is 0.249."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inversion FAP is 0.004. Dropping the deepest of 6 epochs leaves a positive depth of 12115.9 ppm at SNR 103.98. Zero epochs lie within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 70 is the sole out-of-sample sector, so no inter-sector depth comparison is available. The same-pipeline depth ratio of 0.847 is within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed. The Gaia neighbour at 52.02 arcsec requires an eclipse-depth fraction of 26.07, above the 0.50 threshold. The difference-image centroid offset is 0.743 arcsec at z = 0.422 with SNR 9.46. The centroid and photometry diagnostics report 7 and 6 transits, respectively."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The discovery and recovery both used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing blend within 5.25 arcsec remains possible (NEB_NOT_EXCLUDED, requires SG1 follow-up).",
+  "Unresolved multiplicity that Gaia RUWE or NSS might flag remains unassessed because both fields were unqueried.",
+  "A brown dwarf or low-mass stellar companion remains possible without radial-velocity mass confirmation.",
+  "Close companions detectable with ground-based speckle imaging remain untested."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

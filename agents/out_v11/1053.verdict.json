@@ -1,0 +1,41 @@
+{
+ "tic_id": 1053,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.98,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "I count the clean stacked non-detection at phase 0.5 as the rubric's alternating-epoch concern under the P/2 trial. The 39 covered windows give \u2212191.4 \u00b1 39.9 ppm where that trial predicts dimming. Both Gate 2 flags are false, and the recovered-period odd/even difference is 0.02 sigma across 19 clean odd and 20 clean even epochs."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inversion FAP is 0.004. Dropping the deepest epoch leaves a positive depth of 323.1 ppm at SNR 8.23. Eight of 40 epochs (20%) fall within 0.25 d of a dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 63 is the only out-of-sample sector, so there is no inter-sector pair to compare. The recovered-to-prior depth ratio of 1.093 is within the same-pipeline bounds of [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "A Gaia neighbour at 28.67 arcsec could mimic the signal with a 37.4% eclipse. Gate 2 passed both blend and centroid checks. The difference-image peak SNR is 8.06, and the Gate 2 offset of 24.14 arcsec has z = 1.50, below the 3.0 threshold."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both discovery and recovery photometry use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The 0.45 injection completeness applies to interpreting a non-recovery."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "Unresolved companions or eclipsing neighbours within 5.25 arcsec (NEB_NOT_EXCLUDED, needs SG1).",
+  "Gaia astrometric multiplicity signatures because RUWE and NSS were unqueried.",
+  "Companion mass and planetary nature pending radial-velocity confirmation.",
+  "Close companions below TESS resolution that ground-based speckle imaging could test.",
+  "Depth changes across additional out-of-sample sectors."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

@@ -1,0 +1,42 @@
+{
+ "tic_id": 1061,
+ "final_verdict": "UNCONSTRAINED",
+ "confidence": 1.0,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal. The phase-0.5 stack has SNR 4.5, with no reported secondary FAP or independent P/2 fit."
+  },
+  "momentum_dumps_systematics": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal. No covered epoch lies within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal. Out-of-sample coverage consists of Sector 98 alone."
+  },
+  "neighbour_neb_contamination": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal. The supplied JSON contains no neighbour dilution or difference-image centroid measurements."
+  },
+  "pipeline_mismatch": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal. The TESS-SPOC to QLP depth ratio was 0.179, below the Gate 1 lower bound of 0.35."
+  },
+  "completeness_null_integrity": {
+   "status": "KILL",
+   "evidence": "The protocol used 20 injections, masked real transits, avoided primary and secondary phases, and sampled period and T0 from their priors. Completeness at the discovery depth was 0.30, below the 0.80 integrity threshold, so the non-recovery cannot support a calibrated kill."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A recurring transit at the discovery depth of 678.7 ppm.",
+  "A secondary eclipse, a P/2 alias, or noise as the source of the phase-0.5 feature.",
+  "An unresolved companion or a contaminating neighbour within 5.25 arcsec (NEB_NOT_EXCLUDED, needs SG1).",
+  "Contamination from a wider neighbour given the missing dilution and centroid measurements.",
+  "Companionship that Gaia RUWE or NSS could help assess. Neither field is supplied.",
+  "Companion mass and close companions that would require radial-velocity or ground-based speckle observations."
+ ],
+ "recommended_action": "LOG_UNCONSTRAINED"
+}

@@ -76,3 +76,18 @@ For agent audit: TIC 171398153 (centroid offset 52", z=3.7, below the kill bar) 
   - KILLED: 6/6 downgraded to UNCONSTRAINED because the evidence did not describe the injection protocol.
   - Unfollowed: 100519629 is REJECT_SYSTEMATIC (single deep event next to a dump) and 69369434 is UNCONSTRAINED (single event). Both were flags we expected. 171398153 is HOLD, and the agent found a 5.2σ sector-71 vs 72 depth drift.
 - Root cause: the rubric gives no CLEAR thresholds and no promotion criterion, so any unquantified alternative (2P alias, unresolved companion) becomes a CONCERN and then a HOLD. Taken to Neon before changing anything.
+
+## 16. Agent prompts v1.1 (Neon), partial run 81/131, 2026-11-29
+- Neon's agent_prompts.py v1.1 adopted verbatim. v1.0 kept as agent_prompts_v1_0.py; the schema and scorer are identical.
+- Evidence extended for the v1.1 rubric (agents/evidence_v11):
+  - injection_protocol.
+  - per_transit_summary: LOO SNR with the deepest epoch dropped, and the fraction of epochs within 0.25 d of a dump or gap.
+  - p2_2p_phase_coverage: odd/even epoch stacks and the phase-0.5 stack.
+  - Gate 2 boolean flags from a deterministic re-run of run_gate2. Its disposition matches the pilot.
+- Anonymous ids are the same as run 1. The second Codex account also capped, at 81/131.
+- Partial result (results/agent_layer_v11.csv):
+  - Controls (40, all Gate 2 PASS): 33 PROMOTE, 6 HOLD, 1 REJECT_SYSTEMATIC (53498154, one epoch next to a gap drives it). Strict recall 82.5%.
+  - Negatives that passed Gate 2 (14): 12 PROMOTE, 2 HOLD, 0 rejected. So the agent layer adds no astrophysical specificity beyond Gate 2.
+  - Gate 2 FAIL negatives: 9/9 REJECT_FP_EB.
+  - Unfollowed: 100519629 and 69369434 are REJECT_SYSTEMATIC (single-epoch recoveries, LOO SNR 0.57 and ~0). 166077852, 129490242, 270984673 and 313303774 are PROMOTE. 398829215 and 21435135 are HOLD.
+  - KILLED unfollowed: 5/5 CALIBRATED_KILL.

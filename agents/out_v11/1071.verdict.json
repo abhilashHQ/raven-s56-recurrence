@@ -1,0 +1,42 @@
+{
+ "tic_id": 1071,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.99,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both odd/even and secondary flags are false. Coverage includes two odd epochs and zero even epochs, so the alternating-epoch test is inapplicable. Four P/2 windows give a stacked SNR of -1.59. The secondary SNR is 1.70 and the ingress fraction is 0.35."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. The two epochs are 0.899 and 1.007 days from the nearest momentum dumps and at least 3.752 days from a gap or sector edge. Dropping the deeper epoch leaves a positive depth of 1158 ppm at SNR 8.27. The JSON leaves proximity to quality flags 32 or 128 unverified."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 67 is the only eligible sector. The recovered-to-prior depth ratio of 1.114 is within the same-pipeline interval [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The two-transit difference-image stack gives a 19.88 arcsec offset at z = 4.43, triggering major_centroid_tension and mandatory human review despite the Gate 2 pass. A neighbour at 17.55 arcsec could mimic the signal with a 5.34% eclipse. The stack provides no per-epoch confirmation of the shift."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Discovery and recovery both used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The reported 0.95 injection completeness therefore has no role in the null-verdict check."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or a blend within 5.25 arcsec remains possible and needs SG1 follow-up.",
+  "The resolved neighbour at 17.55 arcsec remains a possible eclipse source. The two-transit centroid stack leaves the source identity uncertain.",
+  "Gaia RUWE and NSS were unqueried, leaving those astrometric binary diagnostics unevaluated.",
+  "The 2P odd/even comparison remains untested because no even epochs were covered.",
+  "The JSON leaves quality flags 32 or 128 near the two transit epochs unverified.",
+  "Radial-velocity mass confirmation and ground-based speckle imaging are outside the supplied evidence."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

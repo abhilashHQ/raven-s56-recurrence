@@ -1,0 +1,41 @@
+{
+ "tic_id": 1019,
+ "final_verdict": "CALIBRATED_KILL",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "N/A",
+   "evidence": "Gate 1 failed. The odd/even difference was 1.34 sigma. The phase-0.5 stack had SNR 4.94, with no secondary flag or secondary FAP supplied."
+  },
+  "momentum_dumps_systematics": {
+   "status": "N/A",
+   "evidence": "Gate 1 failed. Dropping the deepest epoch left a positive stack of 826.8 ppm at SNR 8.81. Two of seven epochs were within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "N/A",
+   "evidence": "Gate 1 failed. Sectors 70 and 71 have reported depths. The coverage list also includes sector 1751, which has no corresponding depth entry."
+  },
+  "neighbour_neb_contamination": {
+   "status": "N/A",
+   "evidence": "Gate 1 failed. The JSON provides no Gate 2 verdict, Gaia neighbour dilution results, or difference-image centroid measurements."
+  },
+  "pipeline_mismatch": {
+   "status": "N/A",
+   "evidence": "Gate 1 failed. Both the discovery catalog and the out-of-sample photometry used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "CLEAR",
+   "evidence": "All 20 prior-depth injections were recovered, yielding completeness of 1.00 against the 0.90 threshold. The protocol masked the fitted real transits, sampled period and reference time from their priors, injected away from primary and secondary phases, and applied the same Gate 1 cuts."
+  }
+ },
+ "primary_kill_reason": "The out-of-sample depth of 899.9 ppm was 0.328 times the catalog depth of 2740 ppm, below the Gate 1 lower bound of 0.35 despite passing the SNR and FAP cuts. The calibrated kill applies to recurrence at the catalog depth under the tested injection protocol.",
+ "unruled_out_scenarios": [
+  "An unresolved companion or Gaia neighbour within 5.25 arcsec could contribute blended light. Ground-based SG1 follow-up is needed.",
+  "Gaia RUWE and NSS values are unavailable, leaving astrometric evidence of multiplicity unassessed.",
+  "The companion mass remains unconfirmed by radial velocities.",
+  "Close companions detectable through ground-based speckle imaging remain unruled out.",
+  "The origin of the recurring shallower signal and the phase-0.5 dimming remains unresolved, including a possible eclipsing binary or an off-target blend."
+ ],
+ "recommended_action": "LOG_TO_KILL_LIST"
+}

@@ -1,0 +1,40 @@
+{
+ "tic_id": 1057,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.98,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both odd/even and secondary flags are false. The clean 3-odd/3-even comparison gives 0.4\u03c3 and a 6.4% depth difference. Both parity stacks show positive depths, and the supplied coverage shows no clean alternating-epoch non-detection. The phase-0.5 stack has SNR \u22121.67, and the ingress fraction is 0.197."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. After dropping the deepest epoch, the stacked depth is 702.4 ppm at SNR 12.19. Only 1 of 7 epochs lies within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 69 and 70 depths differ by 71.1 ppm, or 0.68\u03c3 using the quoted errors. The recovered-to-prior depth ratio is 0.786, within the same-pipeline bounds of [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 fired neither blend nor centroid failure. The sole catalogued neighbour at 57.28 arcsec would require a fractional eclipse depth of 4.074, above the 0.50 threshold. The usable centroid gives SNR 4.99 and an offset of 4.10 arcsec at 1.58\u03c3. Sector 70 reports peak SNR \u221245.26 and has no usable centroid."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both discovery and recovery used TESS-SPOC. The QLP Sector 94 boundary test is inapplicable."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so the completeness check for a null result does not apply."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A blended eclipsing source within 5.25 arcsec remains unresolved and requires SG1 follow-up.",
+  "Unresolved multiplicity remains possible. Gaia RUWE and NSS were unqueried and are null.",
+  "The transiting object's mass remains unconfirmed without radial velocities.",
+  "Close companions detectable by ground-based speckle imaging remain untested."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

@@ -1,0 +1,42 @@
+{
+ "tic_id": 1001,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.96,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both eclipse flags are false. Gate 2 reports a 0.89\u03c3 odd/even difference across 14 odd and 11 even clean epochs. Both parity stacks recover a dip with a 1.63\u03c3 depth difference. The phase-0.5 stack gives SNR \u22120.17 across 23 covered epochs, disfavoring P/2. The ingress fraction is 0.575, below the 0.75 threshold."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "The inverted FAP is 0.004. Dropping epoch 21 leaves a positive depth of 2710 ppm at SNR 10.8. The summary reports 5 of 25 epochs within 0.25 d of a dump or gap edge. Counting all individual records, including the partial epoch 12, gives 6 of 26. Both fractions are below 50%."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 74 is the sole out-of-sample sector. The same-pipeline depth ratio to the discovery prior is 1.047, within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The Sector 74 difference image has peak SNR 13.0. The reported offset components give a radial offset of 7.12 arcsec and z = 3.39, meeting the concern threshold. The aggregate centroid separately reports 96.75 arcsec and z = 0.059. The two summaries remain unreconciled. Gate 2 passed, and neither centroid reaches the major-tension threshold."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Discovery and recovery both used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing neighbour within 5.25 arcsec remains untested and needs SG1 follow-up.",
+  "The Gaia neighbour at 12.97 arcsec could mimic the signal with an eclipse of about 0.45%. The supplied localization summaries leave its contribution unresolved.",
+  "Gaia RUWE and NSS were unqueried and both fields are null.",
+  "The companion mass remains unconfirmed by radial velocities.",
+  "Ground-based speckle imaging was unavailable to constrain close companions.",
+  "Depth changes across out-of-sample sectors remain untested because only Sector 74 was supplied."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

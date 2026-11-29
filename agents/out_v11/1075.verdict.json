@@ -1,0 +1,41 @@
+{
+ "tic_id": 1075,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.97,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both flags are false. The 4 clean odd and 5 clean even transits differ by 0.16 sigma and 1.6% in depth. The phase-coverage stacks differ by 0.03 sigma and report no clean non-detection at a covered alternating epoch. The half-phase stack has SNR -0.35, and the ingress fraction is 0.401."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Removing deepest epoch 6 leaves a positive depth of 11045.3 ppm at SNR 35.92. Two of ten epochs lie within 0.25 d of a dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 67 is the only out-of-sample sector, so the pairwise drift criterion is inapplicable. The recovered-to-prior depth ratio is 0.882, within the same-pipeline bounds."
+  },
+  "neighbour_neb_contamination": {
+   "status": "N/A",
+   "evidence": "Gate 2 triggered neither failure. A neighbour at 30.33 arcsec could mimic the signal with an eclipse depth of 0.228. The difference-image peak SNR is 415.22, but the offset and its significance are null. Neither CLEAR branch can be established, and the degenerate-fit CONCERN criterion is unmet at depth ratio 0.882 and completeness 1.0. I use N/A for this gap in the numeric rubric."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Discovery and recovery both used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The reported completeness was 1.0 from 20 injections with real transits masked."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An eclipsing binary on the Gaia neighbour 30.33 arcsec away remains possible because the difference-image centroid did not localize the dimming.",
+  "Unresolved companions or eclipsing neighbours within 5.25 arcsec remain possible. Spatially resolved ground-based photometry can test the transit source.",
+  "Gaia RUWE and NSS were unqueried, leaving astrometric indications of multiplicity unassessed.",
+  "The companion mass remains unconfirmed by radial velocities.",
+  "Close companions detectable by speckle imaging remain untested."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

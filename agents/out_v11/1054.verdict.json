@@ -1,0 +1,41 @@
+{
+ "tic_id": 1054,
+ "final_verdict": "REJECT_SYSTEMATIC",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Epoch +1 is covered at 2P after the deep epoch \u22121 and has a depth of \u221284.3 \u00b1 99.1 ppm. This is a clean non-detection at the expected alternating epoch. The formal odd/even and secondary flags are false."
+  },
+  "momentum_dumps_systematics": {
+   "status": "KILL",
+   "evidence": "Epoch \u22121 is 0.07 d from a gap or sector edge and drives the three-epoch detection. Dropping it leaves a depth of \u221251.2 ppm and an SNR of \u22120.74, below the 2.0 kill threshold. The inversion FAP is 0.004."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The photometry covers one epoch in Sector 75 and two in Sector 76, leaving no eligible pair of multi-transit sectors. The depth ratio of 0.671 is within the same-pipeline interval."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The Sector 75 difference-image offset is 81.2 arcsec with z \u2248 4.09, meeting major_centroid_tension. The 41.24 arcsec Gaia neighbour could mimic the dip with a 5.33% eclipse. The aggregate centroid is unavailable, and Gate 2 issued neither centroid nor blend failure."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the discovery and recovery used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so the 0.55 injection completeness does not enter the verdict."
+  }
+ },
+ "primary_kill_reason": "A single 4455.8 ppm dip 0.07 d from a gap or sector edge drives the recovery. Removing it leaves the two remaining epochs consistent with zero stacked depth at SNR \u22120.74.",
+ "unruled_out_scenarios": [
+  "An eclipse on the resolved Gaia neighbour at 41.24 arcsec remains possible and needs SG1 follow-up.",
+  "An unresolved companion or eclipsing neighbour within 5.25 arcsec remains possible and needs SG1 follow-up.",
+  "Multiplicity remains untested because Gaia RUWE and NSS were unqueried.",
+  "Radial-velocity mass confirmation is unavailable.",
+  "Ground-based speckle imaging constraints are unavailable."
+ ],
+ "recommended_action": "REJECT_FP"
+}

@@ -1,0 +1,39 @@
+{
+ "tic_id": 1003,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.95,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both Gate 2 flags are false. The clean odd/even test gives 0.21 sigma and a 0.6% depth difference across 9 odd and 5 even epochs. The separate phase-coverage stacks differ by 12.95 sigma and about 9% in depth, with both parities detected and no documented clean alternating miss. The fixed half-phase stack has SNR 4.12 without a reported FAP. The Gate 2 secondary search has SNR 3.26 and FAP 0.0744. The ingress fraction is 0.32."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inversion FAP is 0.004. Five of 18 listed epochs (27.8%) are within 0.25 d of a dump or gap, compared with 4 of 17 (23.5%) in the summary. The reported leave-one-out test drops epoch -114 at SNR 276.45. Removing the deepest listed epoch, 109, leaves an inverse-variance stack of about 6130 ppm at formal SNR about 280 using the listed epoch errors."
+  },
+  "sector_depth_drift": {
+   "status": "N/A",
+   "evidence": "I used N/A for a gap in the rubric. Sectors 59 and 86 differ by 530.4 ppm, about 9.0 sigma using the quoted white-noise errors and 8.9% relative to Sector 59. The significance exceeds the CLEAR limit, while the fractional change falls below the 25% CONCERN and 35% major-drift thresholds. The depth ratio is 0.785. No qualifying centroid shift or single-sector artifact is shown."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed and the Gaia query found zero catalogued neighbours within 63 arcsec. The combined difference-image centroid has SNR 93.04 and an offset of 4.06 arcsec at 2.29 sigma."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Discovery and out-of-sample photometry both use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so the null-integrity check does not apply."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing source within 5.25 arcsec remains possible. SG1 follow-up and ground-based speckle imaging are outside the supplied evidence.",
+  "Astrometric evidence of multiplicity remains untested because Gaia RUWE and NSS were unqueried.",
+  "The companion mass remains unconfirmed by radial velocities."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

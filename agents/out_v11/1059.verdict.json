@@ -1,0 +1,40 @@
+{
+ "tic_id": 1059,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both eclipse flags are false. Two clean epochs per parity show positive transit depths, with an odd/even difference of 0.70 sigma in Gate 2 and 1.24 sigma in the phase-coverage stacks. The phase-0.5 stack has SNR 1.85, and the ingress fraction is 0.319."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted-search FAP is 0.004. Dropping the deepest of four epochs leaves a positive depth of 456.9 ppm at SNR 9.88. Zero epochs fall within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 64 is the sole recovered sector, so the rubric's one-sector allowance applies. The recovered-to-prior depth ratio is 0.808, within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed both the neighbour-blend and centroid checks. The minimum required neighbour eclipse depth is 0.7045, above the 0.50 threshold. The Gate 2 centroid offset is 7.65 arcsec at z = 2.9903, below the 3.0 concern threshold."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Discovery and recovery both used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal at red-noise SNR 9.82 and combined FAP 0.004. The completeness criterion applies only to non-recoveries."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or a neighbour within 5.25 arcsec could host or dilute the eclipse. SG1 follow-up can help localize the source.",
+  "Gaia RUWE and NSS were unqueried, leaving astrometric evidence of multiplicity unassessed.",
+  "The companion mass remains unconfirmed by radial velocities.",
+  "Close companions that ground-based speckle imaging could detect remain unexcluded."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

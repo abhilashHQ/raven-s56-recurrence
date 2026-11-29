@@ -1,0 +1,40 @@
+{
+ "tic_id": 1017,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both formal flags are false. The formal odd/even difference is 0.51\u03c3 with a fractional difference of 0.043. The separate 3.0\u03c3 stack difference is about 6% and uses one even transit. The phase-0.5 stack has SNR 1.05. The JSON leaves epoch \u22122 coverage unspecified and reports no clean alternating non-detection."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Dropping the deepest epoch leaves a positive depth of 6186.2 ppm at SNR 97.15. One of four epochs (25%) falls within 0.25 d of a dump or gap. That epoch is the shallowest and lies 0.007 d from a dump."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 81 is the only out-of-sample sector, so pairwise drift is unmeasured. The same-pipeline Gate 1 depth ratio of 0.876 is within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "The Gaia neighbour at 23.69 arcsec could mimic the depth with a 7.89% eclipse. The difference image has peak SNR 29.61, and the aggregate centroid offset is 2.46 arcsec at z = 1.30. Gate 2 fired neither blend nor centroid failure."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both discovery and recovery photometry use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing neighbour within 5.25 arcsec remains possible (NEB_NOT_EXCLUDED, needs SG1).",
+  "Gaia astrometric indications of multiplicity remain unassessed because RUWE and NSS were unqueried.",
+  "The companion mass remains unconfirmed by radial velocities.",
+  "Close companions detectable with ground-based speckle imaging remain untested."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

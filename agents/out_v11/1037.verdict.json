@@ -1,0 +1,42 @@
+{
+ "tic_id": 1037,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.96,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both eclipse flags are false. The 30 clean epochs per parity give an odd/even difference of 0.04 sigma and a fractional difference of 0.007. Both parity stacks show transits. The 62 covered half-phase epochs give SNR 0.16, disfavoring P/2. The ingress fraction is 0.378."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Dropping the deepest epoch leaves a positive depth of 1038.4 ppm at SNR 15.59. Only 6.3% of epochs fall within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sectors 87 and 98 differ by 93.1 ppm, or 0.51 sigma using the quoted errors. The depth ratio to the discovery prior is 0.861."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "A Gaia neighbour at 22.94 arcsec could reproduce the signal with a 10.77% eclipse. The combined difference-image SNR is -1.79 and the offset is unavailable, so neither CLEAR criterion is met. The rubric leaves this case unspecified among its CONCERN triggers. I assign one concern for the viable resolved blend. Neither Gate 2 failure fired."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The TESS-SPOC to QLP depth ratio is 0.861. The pre- and post-S94 QLP depths differ by 0.51 sigma, below the 3.0 sigma threshold."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A blended eclipsing binary at the Gaia neighbour 22.94 arcsec away. SG1 follow-up can test the source.",
+  "A 2P eclipsing binary with nearly equal eclipse depths.",
+  "An unresolved companion or a contaminating Gaia neighbour within 5.25 arcsec, if present. SG1 follow-up can test the source.",
+  "Astrometric evidence of multiplicity in Gaia RUWE or NSS. Both fields were unqueried.",
+  "Companion mass remains unmeasured by radial velocity.",
+  "A close companion detectable with ground-based speckle imaging."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

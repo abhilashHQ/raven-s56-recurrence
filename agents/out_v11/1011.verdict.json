@@ -1,0 +1,41 @@
+{
+ "tic_id": 1011,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.98,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both odd/even and secondary flags are false. The 4 clean odd and 3 clean even epochs differ by 0.22 sigma and 1.4% in depth. All 8 covered primary epochs show positive depths, and the phase-0.5 stack has SNR -0.94 across 7 covered epochs. The secondary search has SNR 1.88 and FAP 0.796. The ingress fraction is 0.304."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004, and 2 of 8 epochs lie within 0.25 d of a dump or gap edge. The reported leave-one-out test drops epoch -9, although epoch 0 has the deepest listed fit at 5764.9 ppm. Inverse-variance stacking of the seven listed fits after dropping epoch 0 gives approximately 5067 ppm at SNR 33.9, above the 3.0 threshold."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The largest depth difference across the reported sector pairs is 1.77 sigma between S65 and S69, using the quoted white-noise errors in quadrature. The same-pipeline depth ratio to the discovery prior is 0.733, within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed both blend and centroid checks. The minimum required Gaia neighbour eclipse depth is 0.631, above the 0.50 cutoff. The combined difference image has SNR 13.51 and a 2.24 arcsec offset at z = 1.24. S62 has no usable centroid offset."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The discovery prior and out-of-sample photometry both use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing source within 5.25 arcsec could produce the signal. SG1 follow-up is needed to test this.",
+  "Gaia RUWE and NSS were unqueried, leaving potential astrometric or binary signatures unassessed.",
+  "A catalogued neighbour with a sufficiently deep eclipse could mimic the signal under the reported dilution calculation. The minimum required depth is 63.1%.",
+  "The companion mass remains unconfirmed by radial velocities.",
+  "Close companions remain untested by ground-based speckle imaging."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

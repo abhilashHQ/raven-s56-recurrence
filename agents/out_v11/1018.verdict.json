@@ -1,0 +1,40 @@
+{
+ "tic_id": 1018,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.98,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Odd/even, secondary, and V-shape flags are false. The separate odd/even stacks differ by 1.52\u03c3 with 1 odd and 2 even epochs. The fixed phase-0.5 stack has SNR 1.22, and the free-phase secondary search has FAP 0.289. Ingress fraction is 0.438. Coverage for skipped epochs is unspecified, and the summary reports no clean non-detection at an expected alternating epoch."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Dropping the deepest of 3 epochs leaves a positive depth of 19979.1 ppm at SNR 185.99. Zero epochs fall within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Only sector 70 has at least 2 clean light-curve transits. The two reported sector depths differ by 0.40\u03c3 using their white-noise errors. The same-pipeline depth ratio of 0.747 is within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed. The smallest eclipse depth required among screened Gaia neighbours is 1.618, above the 0.50 dilution threshold. The combined centroid offset is 1.681 arcsec at z = 0.933."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Discovery and recovery both use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or blended eclipsing source within 5.25 arcsec remains possible at TESS resolution.",
+  "Gaia RUWE and NSS were unqueried, so those diagnostics provide no constraint on multiplicity.",
+  "The companion's mass remains unconstrained by radial velocities.",
+  "Close companions remain untested by ground-based speckle imaging."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

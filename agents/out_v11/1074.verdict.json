@@ -1,0 +1,41 @@
+{
+ "tic_id": 1074,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.92,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both flags are false. The 16 clean odd and 15 clean even epochs differ by 1.4 sigma, below the 3.0 threshold. Both parity stacks recover the transit, and the phase-0.5 stack has SNR 1.32 across 38 covered epochs."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Dropping the deepest epoch leaves a positive depth of 629.9 ppm at SNR 20.32. Four of 33 epochs (12.1%) fall within 0.25 days of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "I estimated the largest pairwise difference from the reported white-noise errors. Sectors 76 and 83 differ by 411.0 ppm, or 2.62 sigma using their errors in quadrature. The same-pipeline depth ratio is 0.964."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "A neighbour at 41.75 arcsec could mimic the transit with a 4.45% eclipse. I count the Sector 86 offset of 62.15 arcsec at z = 3.46 in the first concern band. The aggregate offset is 8.68 arcsec at z = 3.76, below the 10.5 arcsec major-tension threshold. Gate 2 passed both blend and centroid vetting."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both discovery and recovery used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The reported injection completeness is 1.0 across 20 injections."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing neighbour within 5.25 arcsec remains possible and needs SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried, leaving astrometric evidence for multiplicity untested.",
+  "Radial-velocity mass confirmation is unavailable.",
+  "Ground-based speckle constraints on close companions are unavailable.",
+  "TRICERATOPS was unrun, so no statistical false-positive probability is available."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

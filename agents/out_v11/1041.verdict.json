@@ -1,0 +1,40 @@
+{
+ "tic_id": 1041,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.98,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both odd/even and secondary flags are false. The clean odd/even difference is 1.63 sigma and 0.14 in fractional depth. Both parity stacks contain seven epochs and show positive depths, with no clean alternating non-detection reported. The phase-0.5 stack has SNR -1.78 across 16 covered epochs, and the ingress fraction is 0.322."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Dropping the deepest epoch leaves a positive depth of 366.6 ppm at SNR 36.59. One of 14 epochs falls within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The largest pairwise difference is between Sectors 70 and 71 at 2.55 sigma using the quoted white-noise errors in quadrature. The same-pipeline depth ratio to the discovery prior is 0.861."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed without a blend or centroid failure. The sole catalogued neighbour is 57.49 arcsec away and would require an eclipse depth of 11.70 as a fraction of its flux, above the 0.50 threshold. The centroid fit provides weak localization, with a 98.20 arcsec offset at z = 0.00020."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the discovery and recovery light curves used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or contaminating source within 5.25 arcsec remains possible. SG1 follow-up is needed.",
+  "Gaia RUWE and NSS were unqueried, leaving astrometric indicators of multiplicity unassessed.",
+  "Radial-velocity mass confirmation remains outstanding.",
+  "Ground-based speckle imaging constraints on close companions are unavailable."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

@@ -1,0 +1,40 @@
+{
+ "tic_id": 1012,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.92,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The grazing V-shape meets the concern threshold with ingress fraction 0.864 and implied radius 0.355 R_Jup. The odd/even and secondary flags are false. The alternating stacks differ by 0.64 sigma, and the 56-epoch half-phase stack has SNR -0.02."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Dropping the deepest epoch leaves a positive depth of 707.1 ppm at SNR 12.81. Eleven of 56 epochs (19.6%) lie within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The largest pairwise depth difference is 0.97 sigma, between Sectors 65 and 68. The recovered-to-prior depth ratio is 0.756, within the same-pipeline bounds."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "major_centroid_tension. Sector 65 has a difference-image peak SNR of 24.35 and a centroid offset of 26.68 arcsec. Dividing by its quoted uncertainty of 7.27 arcsec gives 3.67 sigma, crossing the 10.5 arcsec and 3.5 sigma review thresholds. The combined offset is 3.95 arcsec at 1.65 sigma, and Gate 2 passed. The evidence does not establish a consistent off-target shift across clean epochs."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The discovery prior and recovery both use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so the null-result completeness check does not apply."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An eclipsing source within 5.25 arcsec, including an unresolved companion or a close Gaia neighbour, remains possible and requires SG1 follow-up.",
+  "Astrometric multiplicity remains untested because Gaia RUWE and NSS were not queried.",
+  "The companion mass remains unconfirmed by radial velocity.",
+  "Close companions remain untested by ground-based speckle imaging."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

@@ -1,0 +1,40 @@
+{
+ "tic_id": 1055,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.96,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both odd/even and secondary flags are false. The clean comparison gives 0.52 sigma and a 5% fractional difference with one odd and two even epochs. The 11.14-sigma all-epoch comparison includes epoch -1, a negative-depth fit 0.084 d from a gap edge. No clean alternating non-detection is shown. The phase-0.5 stack has SNR 1.91, and the ingress fraction is 0.281."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Removing the deepest epoch leaves a positive depth of 1149.2 ppm at SNR 41.14. The four-epoch summary places 25% of epochs within 0.25 d of a dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Only sector 72 has two clean transits. The raw sector 71 versus 72 depth difference is 12.77 sigma using the reported white-noise errors, and the sector 71 depth includes the gap-adjacent negative-depth epoch. The same-pipeline depth ratio of 0.619 is within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "The neighbour at 37.20 arcsec could mimic the depth with a 0.385 eclipse fraction. The combined difference image localizes the signal within 4.00 arcsec of the target at SNR 20.06 and offset significance 2.12 sigma. Gate 2 passed both blend and centroid checks."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Discovery and recovery both used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "Unresolved companions or eclipsing blends within 5.25 arcsec remain possible and need SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried.",
+  "Radial-velocity mass confirmation is unavailable.",
+  "Ground-based speckle constraints on close companions are unavailable."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

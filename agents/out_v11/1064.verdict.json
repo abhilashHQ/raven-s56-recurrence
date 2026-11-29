@@ -1,0 +1,40 @@
+{
+ "tic_id": 1064,
+ "final_verdict": "REJECT_FP_EB",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "KILL",
+   "evidence": "Gate 2 set flag_secondary=true. The secondary at phase 0.5010 has SNR 10.07 and FAP 0.00826. The independent phase-0.5 stack measures 3018.6 \u00b1 278.5 ppm across 12 covered epochs. The odd/even flag is false."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inversion FAP is 0.004. Removing the deepest epoch leaves a positive depth of 9401.5 ppm at SNR 33.09. Four of 12 epochs lie within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The largest pairwise depth difference is 2.25 sigma between sectors 62 and 67. The recovered-to-prior depth ratio of 0.592 is within the same-pipeline interval [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "The combined difference image has peak SNR 782.44, offset 0.57 arcsec, and z=0.31. Gate 2 fired neither neighbour-blend nor centroid failure. Sector 67 alone reports a 45.23 arcsec offset at z\u22488.16. The three other sector centroids are within 1.30 arcsec of the target, and the sector 67 discrepancy remains unexplained."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the discovery prior and the recovery use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": "The flagged near-half-phase secondary triggers the period and eclipse rubric's KILL criterion.",
+ "unruled_out_scenarios": [
+  "An unresolved companion or Gaia neighbour within 5.25 arcsec could host the eclipses. Ground-based SG1 follow-up would be needed to test this.",
+  "Gaia RUWE and NSS were unqueried, leaving those astrometric multiplicity diagnostics unevaluated.",
+  "The companion mass remains unconfirmed by radial velocities.",
+  "Companions detectable by ground-based speckle imaging remain untested."
+ ],
+ "recommended_action": "REJECT_FP"
+}

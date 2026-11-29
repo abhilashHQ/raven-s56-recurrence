@@ -1,0 +1,40 @@
+{
+ "tic_id": 1045,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both odd/even and secondary flags are false. Eight clean epochs of each parity give a Gate 2 odd/even difference of 1.4 sigma and a fractional difference of 0.023. The independent stack gives 2.24 sigma. No clean alternating non-detection is reported. The phase-0.5 stack has SNR -0.45 across 16 covered epochs, and the ingress fraction is 0.34."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted-signal FAP is 0.004. Six of 16 epochs (37.5%) lie within 0.25 d of a momentum dump or gap edge. Removing the deepest epoch leaves a positive stacked depth of 20,915.8 ppm at SNR 237.69."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 69 is the only out-of-sample sector, so no inter-sector comparison is available. The same-pipeline depth ratio to the discovery prior is 0.807, within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed both blend and centroid checks. The minimum required fractional eclipse depth among queried neighbours is 5.554, above 0.50. The difference-image peak SNR is 141.36, and the aggregate centroid offset is 1.89 arcsec at 1.09 sigma using the effective centroid uncertainty."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The discovery prior and Sector 69 recovery both use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so the rubric does not apply the completeness criterion for non-recoveries."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing neighbour within 5.25 arcsec could contribute the signal. This remains NEB_NOT_EXCLUDED and requires SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried, leaving astrometric evidence for multiplicity unassessed.",
+  "The transiting object's mass remains unconfirmed pending radial-velocity measurements.",
+  "Close companions remain possible pending ground-based speckle imaging."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

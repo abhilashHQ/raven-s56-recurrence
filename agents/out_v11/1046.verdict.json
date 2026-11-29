@@ -1,0 +1,42 @@
+{
+ "tic_id": 1046,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.95,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both odd/even and secondary flags are false. The clean 6-odd, 6-even comparison gives 0.83 sigma and a 5.6% depth difference. The broader stack gives 8.05 sigma with only about 7% depth separation. The phase-0.5 stack gives SNR 1.84, and the supplied coverage identifies no clean missed alternating transit."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004, and 5 of 14 epochs fall within 0.25 d of a dump or gap edge. The reported leave-one-out SNR is 206.86 after dropping epoch -3. Epoch 12 has the largest listed depth, and inverse-variance restacking after dropping it still gives about 3361 ppm at SNR 208."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The reported Sector 62 and 69 depths are 3849.6 and 2359.5 ppm, a 38.7% decrease at 26.4 sigma using the quoted white-noise errors. This triggers major_sector_drift. The Sector 69 fit includes edge-adjacent epochs and lacks a centroid offset. The evidence does not establish an off-target shift tied to the shallowing or a single-sector artifact. The aggregate depth ratio is 0.814."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 raised neither a blend nor a centroid flag. The minimum required neighbour eclipse depth is 52.16%, above the 50% threshold. The aggregate difference-image centroid offset is 3.60 arcsec at 2.06 sigma, with peak SNR 352.78."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The discovery and recovery both use TESS-SPOC, with a depth ratio of 0.814."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The injection completeness check applies to non-recoveries."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or nearby eclipsing binary within 5.25 arcsec remains possible and requires SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried, so those diagnostics leave astrometric multiplicity unconstrained.",
+  "Radial-velocity mass confirmation is unavailable.",
+  "Ground-based speckle imaging constraints on close companions are unavailable.",
+  "Sector 69 has no usable centroid offset, so the dimming source in that sector remains unlocalized.",
+  "Residual astrophysical false-positive probability was unquantified because TRICERATOPS was unrun."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

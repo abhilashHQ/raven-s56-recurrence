@@ -1,0 +1,40 @@
+{
+ "tic_id": 1036,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.98,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Odd/even and secondary flags are false. The 5 odd and 7 even clean epochs differ by 0.15 sigma in the phase-coverage stacks. Gate 2 gives 0.45 sigma and a fractional difference of 0.054. All 12 profiled epochs show positive depths, and no clean non-detection is documented at an expected alternating epoch. The phase-0.5 stack has SNR -1.86. The secondary search has SNR 2.45 and FAP 0.736. The ingress fraction is 0.452."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted-search FAP is 0.004. Dropping the deepest epoch leaves a positive depth of 1553.7 ppm at SNR 28.42. Zero of the 12 profiled epochs lie within 0.25 d of a momentum dump or gap edge. Gate 1 reports 13 covered transits."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The maximum pairwise depth difference is 0.62 sigma using the quoted white-noise errors, between sectors 70 and 71. The same-pipeline depth ratio to the discovery prior is 0.782, within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed and reported zero Gaia neighbours within 63 arcsec. The aggregate centroid has SNR 7.09, offset 2.08 arcsec, and z = 0.94. Sector 71 supplied the only measured sector centroid. Sector 70 returned a negative difference-image peak with no fitted offset, and the entry labeled sector 1751 used zero transits for its centroid."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Discovery and recovery both used TESS-SPOC. The QLP Sector 94 crossover check is inapplicable."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so the null-integrity rubric does not apply."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing neighbour within 5.25 arcsec could produce or dilute the signal. SG1 follow-up could help localize it.",
+  "Astrometric or spectroscopic evidence of multiplicity remains unassessed because Gaia RUWE and NSS were unqueried.",
+  "The transiting object's mass and planetary nature remain unconfirmed by radial velocities.",
+  "Close companions detectable with ground-based speckle imaging remain untested."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

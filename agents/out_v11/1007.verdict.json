@@ -1,0 +1,42 @@
+{
+ "tic_id": 1007,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.88,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Odd/even and secondary flags are false. Gate 1 covered one transit, so the alternating-epoch coverage requirement is waived. The phase-0.5 stack has SNR -0.51, and the ingress fraction of 0.307 is below the grazing threshold."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. The per-transit summary reports zero diagnostic epochs, so neither epoch-count clause applies to that summary. Dump, gap-edge, and quality-flag proximity remain unknown for the one covered transit."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Only Sector 74 was available, which satisfies the rubric exception for fewer than two multi-transit sectors. The same-pipeline depth ratio to the catalog prior is 0.991, within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "N/A",
+   "evidence": "A Gaia neighbour at 10.223 arcsec could mimic the signal with a 31.7% eclipse. The signed difference-image peak SNR is -31.11, with no usable centroid offset, so neither CLEAR pathway is met. Gate 2 passed, and no listed CONCERN or KILL threshold is met. I treated the localization check as inconclusive."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the catalog prior and Sector 74 use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so the null-result completeness check is inapplicable."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An eclipsing binary at the Gaia neighbour 10.223 arcsec away could produce the observed depth. SG1 photometry would help locate the source.",
+  "An unresolved companion or a blend within 5.25 arcsec remains possible. Gaia RUWE and NSS were unqueried, and speckle imaging is unavailable.",
+  "An alternating-depth 2P signal remains untested because there were no clean odd or even diagnostic epochs.",
+  "The single covered transit could be affected by a momentum dump, gap edge, or flagged cadence. Its proximity to those features is unavailable.",
+  "Depth variation across sectors remains untested with only Sector 74.",
+  "The transiting body's mass remains unconstrained by radial velocities."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

@@ -1,0 +1,40 @@
+{
+ "tic_id": 1024,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.96,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both eclipse flags are false. The 9 clean odd and 8 clean even events differ by 0.25 sigma and 0.8%. Both parity stacks show transits, with a 2.16 sigma depth difference. The phase-0.5 stack covers 19 epochs and has SNR -2.46, disfavoring P/2. The secondary SNR of 1.56 and ingress fraction of 0.569 are below concern thresholds."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Dropping epoch 6 leaves a positive depth of 12380.1 ppm at SNR 161.37. Excluding epoch 46, which has two in-transit points and zero baseline points, reconciles the 21 rows with the reported 20 epochs, 693 in-transit points, 6 of 20 events near a dump or gap, and epoch 6 as the deepest. All 21 rows still give only 7 of 21 near a dump or gap."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sectors 73 and 79 give the largest pairwise difference, 1307.7 ppm or 6.59 sigma using the quoted white errors, with an 11.2% change relative to the shallower sector. The prior depth ratio is 0.713. This falls in a rubric gap because it exceeds the CLEAR sigma bound while staying below the 25% CONCERN threshold and the 35% major-drift threshold. I used CLEAR because no escalation criterion is met and the signal recurs across all four sectors."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed. The minimum required eclipse depth among checked Gaia neighbours is 1.415. The combined difference-image centroid has SNR 60.96, offset 1.55 arcsec, and z 0.90."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the prior and out-of-sample photometry use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "Unresolved companion or contaminating eclipsing source within 5.25 arcsec, requiring SG1 or other higher-resolution follow-up.",
+  "Multiplicity that could be flagged by Gaia RUWE or NSS. Both fields are null and were unqueried.",
+  "A stellar or substellar eclipsing companion whose mass would require radial-velocity measurements to distinguish.",
+  "Close companions that ground-based speckle imaging could resolve."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

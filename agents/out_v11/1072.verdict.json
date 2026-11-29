@@ -1,0 +1,42 @@
+{
+ "tic_id": 1072,
+ "final_verdict": "CALIBRATED_KILL",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal."
+  },
+  "momentum_dumps_systematics": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal. Dropping epoch 64, which was 0.204 d from a momentum dump, reduced the stacked SNR from 3.63 to 1.72."
+  },
+  "sector_depth_drift": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal."
+  },
+  "neighbour_neb_contamination": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal, and the JSON supplies no Gate 2 centroid or neighbour dilution result."
+  },
+  "pipeline_mismatch": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal. Both datasets used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "CLEAR",
+   "evidence": "All 20 injections were recovered at the catalog depth, giving completeness of 1.0 against the required 0.90. The protocol masked transit windows around the Gate 1 best-fit ephemeris, sampled period and reference time from the prior uncertainties, and used signed offsets of 0.2 to 0.4 orbital cycles to avoid primary and secondary phases."
+  }
+ },
+ "primary_kill_reason": "The signal failed to recur at the catalog depth and duration under the tested ephemeris model. Gate 1 measured a red-noise SNR of 2.26, a combined FAP of 0.9761, and a depth ratio of 0.155, all outside the recovery cuts. The catalog-depth injections recovered 20 of 20 signals in the sampled cadences.",
+ "unruled_out_scenarios": [
+  "A shallower recurring transit or a signal with an ephemeris outside the tested window.",
+  "P/2 or 2P aliases, a secondary eclipse, or another eclipsing-binary interpretation of the discovery signal.",
+  "Contamination from an unresolved companion or a Gaia neighbour within 5.25 arcsec, which requires SG1 follow-up to test.",
+  "Gaia RUWE and NSS constraints, which are absent from the supplied evidence.",
+  "Companions detectable through ground-based speckle imaging.",
+  "The mass of any putative transiting body, which requires radial-velocity follow-up to constrain."
+ ],
+ "recommended_action": "LOG_TO_KILL_LIST"
+}

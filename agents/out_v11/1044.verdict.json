@@ -1,0 +1,42 @@
+{
+ "tic_id": 1044,
+ "final_verdict": "CALIBRATED_KILL",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal."
+  },
+  "momentum_dumps_systematics": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal."
+  },
+  "sector_depth_drift": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal."
+  },
+  "neighbour_neb_contamination": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal."
+  },
+  "pipeline_mismatch": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal."
+  },
+  "completeness_null_integrity": {
+   "status": "CLEAR",
+   "evidence": "Completeness was 0.95 at the 776.3 ppm prior depth, above the 0.90 threshold. The protocol used 20 injections, masked real transits, sampled P and T0 from their priors, and placed injections away from primary and secondary phases."
+  }
+ },
+ "primary_kill_reason": "Gate 1 combined FAP was 0.0239, above the 0.01 maximum. The valid injection test calibrated this non-recovery at the catalog depth.",
+ "unruled_out_scenarios": [
+  "A recurring transit shallower than the 776.3 ppm catalog depth.",
+  "An unresolved companion or eclipsing neighbour within 5.25 arcseconds remains possible and needs SG1 follow-up.",
+  "Contamination from wider neighbours remains unassessed because dilution and centroid diagnostics were unreported.",
+  "Companions potentially indicated by Gaia RUWE or NSS remain unassessed because those fields were unqueried.",
+  "The companion mass remains unconfirmed by radial velocities.",
+  "Close companions remain untested by ground-based speckle imaging."
+ ],
+ "recommended_action": "LOG_TO_KILL_LIST"
+}

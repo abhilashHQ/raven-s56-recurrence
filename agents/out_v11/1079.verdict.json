@@ -1,0 +1,40 @@
+{
+ "tic_id": 1079,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.97,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both flags are false. The 10 clean odd and 14 clean even transits differ by 0.54 sigma and 2.7%. Both parity stacks recover the signal with no clean alternating non-detection in the supplied diagnostics. The 31 phase-0.5 windows yield SNR 1.14, and the secondary search peaks at SNR 1.71 with FAP 0.995. The ingress fraction is 0.304."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004, and 9 of 31 epochs lie within 0.25 d of a dump or gap edge. The reported SNR of 61.83 comes from dropping epoch 4. The deepest listed transit is epoch -5 at 7011.1 ppm. Removing its inverse-variance contribution from the reported stack gives an estimated depth of 5473 ppm at SNR 61.9."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "Sectors 76 and 79 differ by 1222.9 ppm, or 3.41 sigma using the quoted white-noise errors in quadrature. The change is 25.75% relative to the shallower sector. Sector 76's depth includes a gap-adjacent transit. The shift stays below the 4.5-sigma major-drift threshold, and the same-pipeline recovery-to-prior depth ratio is 0.62."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "The neighbour at 13.99 arcsec would need a 19.8% eclipse. The combined difference-image centroid has SNR 28.76 and lies 0.92 arcsec from the target at z = 0.53. Gate 2 passed with both blend and centroid flags false."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the discovery and recovery use TESS-SPOC. The recovery uses sectors 73 through 86 and has no QLP Sector 94 crossing."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The completeness rule applies to non-recoveries."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or a neighbour within 5.25 arcsec could host the eclipse. SG1 follow-up could test this.",
+  "Astrometric evidence of multiplicity remains unassessed because Gaia RUWE and NSS were unqueried.",
+  "The companion's mass remains unconfirmed by radial velocities.",
+  "Close companions detectable with ground-based speckle imaging remain untested."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

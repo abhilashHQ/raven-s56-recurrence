@@ -1,0 +1,114 @@
+{
+ "tic_id": 1070,
+ "raven_id": null,
+ "discovery": {
+  "pipeline": "TESS-SPOC S1-55 (catalog prior)",
+  "period_d": 9.407931,
+  "t0_btjd": 2263.1986,
+  "duration_hr": 2.193,
+  "depth_ppm": 1908.6,
+  "rstar_rsun": 0.701
+ },
+ "deterministic_verdict": "KILLED",
+ "out_of_sample": {
+  "sectors": [
+   62
+  ],
+  "pipeline": "TESS-SPOC",
+  "n_points": 9572
+ },
+ "gate1": {
+  "passed": false,
+  "thresholds": {
+   "snr_red_min": 5.0,
+   "fap_max": 0.01,
+   "depth_ratio_bounds": [
+    0.35,
+    2.5
+   ],
+   "window_n_sigma": 6.0,
+   "kill_completeness_min": 0.9
+  },
+  "best_period_d": 9.407931,
+  "best_t_ref_btjd": 2997.0008,
+  "sigma_t_ref_hr": 0.264,
+  "depth_ppm": 441.5,
+  "depth_err_ppm": 334.7,
+  "depth_ratio_to_prior": 0.231,
+  "depth_zscore_vs_prior": -2.89,
+  "snr_white": 1.42,
+  "snr_red": 1.32,
+  "red_noise_beta": 1.077,
+  "fap_shift": 0.3393,
+  "fap_invert": 0.4024,
+  "fap_combined": 0.4024,
+  "n_transits_covered": 2,
+  "n_in_transit_pts": 79,
+  "per_target_injection_completeness_at_prior_depth": 0.9,
+  "injection_protocol": {
+   "n_inj": 20,
+   "real_transits_masked": true,
+   "mask": "points within +-1.0 T14 of the Gate 1 best-fit ephemeris removed before injecting",
+   "injection_phase": "uniform in +-(0.2-0.4) P from the prior T0 (avoids primary 0.0 and secondary 0.5)",
+   "P_T0_sampling": "P_true ~ N(P_prior, sigma_P), T0_true ~ N(T0_prior, sigma_T0) + shift; search window is the same 6-sigma posterior-predictive window shifted by the same phase",
+   "real_gaps": "injected into the real S56+ cadences, so real sector/orbit gaps are included",
+   "model": "trapezoid at the prior depth and duration",
+   "recovery_criterion": "same Gate 1 cuts (SNR_red >= 5, FAP <= 0.01 with 200 null shifts, depth ratio in [0.35, 2.5]) and |t_ref - t_true| <= 0.5 T14"
+  }
+ },
+ "per_transit": [
+  {
+   "epoch": 0,
+   "t_mid_btjd": 2997.0008,
+   "n_in": 40,
+   "n_oot": 138,
+   "depth_ppm": 1381.4,
+   "depth_err_ppm": 385.8,
+   "nearest_momentum_dump_d": 1.9,
+   "nearest_gap_or_sector_edge_d": 3.927
+  },
+  {
+   "epoch": 1,
+   "t_mid_btjd": 3006.4087,
+   "n_in": 39,
+   "n_oot": 138,
+   "depth_ppm": -520.6,
+   "depth_err_ppm": 389.3,
+   "nearest_momentum_dump_d": 0.065,
+   "nearest_gap_or_sector_edge_d": 3.704
+  }
+ ],
+ "per_sector_depth": [
+  {
+   "sector": 62,
+   "depth_ppm": 408.0,
+   "depth_err_white_ppm": 252.7,
+   "n_in": 79
+  }
+ ],
+ "per_transit_summary": {
+  "n_epochs": 2,
+  "stacked_depth_ppm": 439.0,
+  "stacked_snr": 1.6,
+  "loo_drop_deepest_epoch": 0,
+  "loo_depth_ppm": -520.6,
+  "loo_snr": -1.34,
+  "frac_epochs_within_0p25d_of_dump_or_gap": 0.5,
+  "epochs_within_0p15d_of_dump": [
+   1
+  ]
+ },
+ "p2_2p_phase_coverage": {
+  "n_odd_epochs": 1,
+  "n_even_epochs": 1,
+  "odd_stack_depth_ppm": -520.6,
+  "odd_stack_err_ppm": 389.3,
+  "even_stack_depth_ppm": 1381.4,
+  "even_stack_err_ppm": 385.8,
+  "odd_even_stack_diff_sigma": 3.47,
+  "phase_0p5_n_epochs_covered": 2,
+  "phase_0p5_stack_depth_ppm": 277.9,
+  "phase_0p5_stack_err_ppm": 274.3,
+  "phase_0p5_snr": 1.01
+ }
+}

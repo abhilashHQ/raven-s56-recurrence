@@ -1,0 +1,39 @@
+{
+ "tic_id": 1030,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.98,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Odd/even and secondary flags are false. The clean odd/even samples contain 9 epochs each, with a depth difference of 0.64 sigma and a fractional difference of 0.075. Neither parity stack shows a missing alternating signal. Phase 0.5 has coverage at all 19 epochs and SNR 1.92. The ingress fraction of 0.739 is below the 0.75 threshold."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004, and 2 of 19 epochs lie within 0.25 d of a dump or gap edge. The reported omission dropped epoch -8. I recalculated the inverse-variance stack after dropping the deepest listed epoch, -3, and obtained approximately 5801 ppm at SNR 30.1."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The Sector 58 and 78 depths differ by 394.1 ppm, or 1.05 sigma using the quoted errors. The same-pipeline depth ratio to the discovery prior is 0.746."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed. A neighbour at 16.34 arcsec could reproduce the depth with a 12.1% eclipse. The combined difference image localizes the dimming to within 2.70 arcsec of the target at SNR 40.80, with a centroid offset significance of 1.46 sigma. Sector 58 has a 6.08 arcsec offset, and Sector 78 has no reported standalone centroid. The combined result meets the CLEAR criterion."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Discovery and recovery both used TESS-SPOC photometry."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so the completeness criterion for a null result does not apply."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing neighbour within 5.25 arcsec could produce the signal. SG1 follow-up and speckle imaging are absent.",
+  "Gaia RUWE and NSS were unqueried, so those diagnostics leave unresolved multiplicity open.",
+  "The transiting object's mass remains unconfirmed by radial velocities."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

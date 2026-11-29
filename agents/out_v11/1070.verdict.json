@@ -1,0 +1,40 @@
+{
+ "tic_id": 1070,
+ "final_verdict": "CALIBRATED_KILL",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal. The 3.47-sigma odd/even difference comes from one epoch per parity."
+  },
+  "momentum_dumps_systematics": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal. One of two epochs was 0.065 d from a momentum dump. Dropping the deepest epoch left a depth of -520.6 ppm."
+  },
+  "sector_depth_drift": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal. Sector 62 was the only out-of-sample sector."
+  },
+  "neighbour_neb_contamination": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal. The supplied evidence contains no Gate 2 centroid or neighbour dilution measurements."
+  },
+  "pipeline_mismatch": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal. Both datasets used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "CLEAR",
+   "evidence": "The protocol used 20 injections at the 1908.6 ppm catalog depth, masked the real transit windows, avoided primary and secondary phases, and sampled period and epoch from their priors. The recovery fraction of 0.90 meets the inclusive 0.90 threshold."
+  }
+ },
+ "primary_kill_reason": "Gate 1 failed in Sector 62. Red-noise SNR was 1.32, combined FAP was 0.4024, and the depth ratio was 0.231. Valid injections recovered 90% of catalog-depth signals, so the calibrated kill applies at the catalog depth under the tested protocol.",
+ "unruled_out_scenarios": [
+  "Unresolved companions or contaminating Gaia neighbours within 5.25 arcsec remain unexcluded. SG1 follow-up would be needed.",
+  "Gaia RUWE and NSS fields were unqueried or unavailable in the supplied evidence.",
+  "Radial-velocity mass confirmation and ground-based speckle imaging remain unassessed.",
+  "A weaker recurring transit remains possible because completeness was measured at the catalog depth."
+ ],
+ "recommended_action": "LOG_TO_KILL_LIST"
+}
