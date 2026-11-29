@@ -112,3 +112,10 @@ For agent audit: TIC 171398153 (centroid offset 52", z=3.7, below the kill bar) 
   - REJECT_SYSTEMATIC (2): 69369434, 100519629.
   - REJECT_FP_EB (2): 147285336 (Gate 2 FAIL), 171398153.
   - CALIBRATED_KILL: 9/9 KILLED.
+
+## 18. Visual check of the 5 agent-promoted unfollowed targets, 2026-11-29
+`results/promote_plots/` holds folded S56+ light curves and per-epoch panels.
+- 166077852: clear in every epoch. Depth is 5,569 ppm against a prior of 8,371.
+- 32152429: visible across 124 epochs. There are isolated 5-15% dips, but they repeat every 12-14 d, the TESS orbit, which makes them scattered-light ramps at orbit boundaries at random phases, not the signal.
+- 129490242: visible.
+- 270984673 (one sector) and 313303774 (5 epochs): faint and marginal.
