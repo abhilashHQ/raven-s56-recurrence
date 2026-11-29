@@ -1,0 +1,40 @@
+{
+ "tic_id": 1128,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "All five consecutive epochs show transits, with two clean odd and three clean even epochs. The Gate 2 odd/even difference is 0.06 sigma with a fractional difference of 0.003. The independent stacks differ by 0.32 sigma. The phase-0.5 stack has SNR -2.53, disfavoring P/2. The odd/even, secondary, and V-shape flags are false."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Removing the deepest epoch leaves a positive depth of 5445.3 ppm at SNR 38.51. Zero of five epochs lie within 0.25 d of a momentum dump, gap, or sector edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sectors 78 and 79 differ by 71.4 ppm, or 0.28 sigma using the quoted white-noise uncertainties added in quadrature. The depth ratio to the same-pipeline catalog prior is 0.708."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 triggered neither blend nor centroid failure. The sole catalogued neighbour is 25.59 arcsec away and requires a 71.0% eclipse, above the 50% rubric cutoff. The reported centroid offset is 1.48 arcsec at 0.80 sigma, with peak SNR 87.95. Sector 79 has no reported offset."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The catalog prior and recovery both use TESS-SPOC. Recovery uses Sectors 78 and 79, so the QLP Sector 94 test is inapplicable."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so the null-integrity rubric does not apply."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or a blended eclipsing source within 5.25 arcsec remains possible and requires SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried and are null, leaving Gaia astrometric multiplicity diagnostics unevaluated.",
+  "No radial-velocity mass measurement is available to distinguish a planet from a more massive companion.",
+  "No ground-based speckle imaging constraints are available for close companions."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

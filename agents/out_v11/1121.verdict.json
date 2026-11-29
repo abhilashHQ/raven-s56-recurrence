@@ -1,0 +1,40 @@
+{
+ "tic_id": 1121,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.98,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "The odd/even, secondary, and V-shape flags are false. The 2 odd and 1 even clean epochs differ by 0.05 sigma and a fractional depth of 0.004. The phase-0.5 stack covers 5 epochs and has SNR 0.37. The supplied coverage reports no clean non-detection at an expected alternating epoch."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "The inverted FAP is 0.004. Dropping the deepest of 3 epochs leaves a positive depth of 9525.1 ppm at SNR 52.61. Zero epochs lie within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Only Sector 60 has out-of-sample transits, so the rubric waives the pairwise sector comparison. The same-pipeline depth ratio of 0.887 is within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed without a blend or centroid failure. The minimum required eclipse fraction among catalogued neighbours is 1.291, above 0.50. The difference-image peak SNR is 24.73, and the Gate 2 centroid offset is 1.43 arcsec at 0.79 sigma."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the discovery and Sector 60 recurrence photometry use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "Eclipsing contamination from an unresolved companion or a source within 5.25 arcsec remains possible and requires SG1 follow-up.",
+  "Gaia astrometric evidence for multiplicity remains untested because RUWE and NSS were unqueried.",
+  "Companion mass remains unconfirmed by radial velocities.",
+  "Close companions remain untested by ground-based speckle imaging."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

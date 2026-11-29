@@ -1,0 +1,40 @@
+{
+ "tic_id": 1129,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.96,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both Gate 2 flags are false. With two clean epochs per parity, the designated odd_even_sigma of 0.73 passes the <3.0 criterion. The separate parity stack reports 13.44 sigma, an unresolved discrepancy between estimators. Both observed parities show transits, and the four covered half-phase epochs give a stacked SNR of 0.69."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inversion FAP is 0.004. Dropping the deepest epoch leaves a positive depth of 3527.5 ppm at SNR 130.37. One of four epochs lies within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 69 is the only holdout sector, so the rubric applies its single-sector allowance. The same-pipeline depth ratio of 0.747 is within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "FAIL_CENTROID gives an 11.82 arcsec offset at z = 5.33, meeting the verdict rule's major_centroid_tension threshold. The sole difference image combines three transits and lacks per-epoch diagnostics, so it cannot establish a consistent offset across two clean epochs or isolate a single bad epoch. This meets the human-review threshold and leaves Agent 1's likely false-positive verdict unconfirmed."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Discovery and holdout both use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. This check applies to non-recoveries."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing source within 5.25 arcsec remains possible (NEB_NOT_EXCLUDED, needs SG1).",
+  "Gaia RUWE and NSS were unqueried.",
+  "Radial-velocity mass confirmation and speckle-imaging constraints are unavailable.",
+  "The combined difference image cannot distinguish a repeatable off-target shift from a centroid artifact driven by one epoch."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

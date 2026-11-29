@@ -1,0 +1,41 @@
+{
+ "tic_id": 1098,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.96,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Odd-even, secondary, and V-shape flags are false. The phase-coverage diagnostic contains two odd epochs and zero even epochs, so the alternating-epoch test is N/A for the two listed epochs. Gate 1 reports three covered transits overall."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "Epoch 73 lies 0.135 d from a momentum dump, placing 1 of 2 listed epochs within 0.25 d. Inversion FAP is 0.004, and dropping the deepest epoch leaves a positive depth of 611.1 ppm at SNR 7.97."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The reported sector diagnostics show two transits in sector 72 and one in sector 1751, below the requirement for two multi-transit sectors. The same-pipeline depth ratio of 0.684 is within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "Gate 2 returned FAIL_CENTROID at 20.83 arcsec and z = 6.64, meeting the verdict rule's major_centroid_tension thresholds. Sector 1751 supplies the only significant offset, at about 7.73 sigma from one transit. The two-transit sector 72 offset is about 0.64 sigma. The JSON lacks evidence of a consistent shift across two clean epochs and lacks per-epoch diagnostics that establish a centroid artifact."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Discovery and recovery both use TESS-SPOC. The QLP Sector 94 boundary test is inapplicable."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The reported injection completeness of 1.0 from 20 trials applies at the prior depth."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing neighbour within 5.25 arcsec could contribute the signal. SG1 follow-up could test this.",
+  "Gaia RUWE and NSS were unqueried, leaving astrometric evidence of multiplicity unassessed.",
+  "A 2P alias remains incompletely tested because the phase diagnostic covers zero even epochs.",
+  "A single-epoch centroid artifact and a genuine off-target source both remain possible.",
+  "Radial-velocity mass confirmation and ground-based speckle imaging are unavailable in the supplied evidence."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

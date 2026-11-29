@@ -1,0 +1,40 @@
+{
+ "tic_id": 1118,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.97,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both eclipse flags are false. Gate 2 reports a 1.27 sigma odd/even difference and a 13.8% fractional difference across 15 clean epochs per parity. The phase coverage shows no clean missing alternating transit. The fixed phase-0.5 stack has SNR 5.25, while the Gate 2 secondary search has SNR 4.43 and FAP 0.109, above the 0.03 concern cutoff. The ingress fraction is 0.622."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Dropping epoch 21 leaves a positive 2478.5 ppm stack at SNR 28.55. The summary has 6 of 30 epochs near a dump or gap, and the detailed rows have 7 of 31. The extra row, epoch 19, has two in-transit points and the largest listed depth. Excluding it reconciles the epoch and point totals, though the JSON does not document that exclusion."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "Sectors 65 and 66 differ by 682 ppm, or 3.03 sigma using the quoted white-noise errors. The change is 26.6% relative to their mean depth. The same-pipeline prior-depth ratio is 1.035, and the drift is below the 4.5 sigma major threshold."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed both blend and centroid checks. The combined difference-image SNR is 26.45 with an offset of 1.00 arcsec at 0.52 sigma. All three reported sector centroids lie within 5.25 arcsec of the target."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "TESS-SPOC supplied both the discovery prior and the out-of-sample photometry."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An eclipsing source within 5.25 arcsec, including an unresolved companion, remains possible and needs SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried, leaving their astrometric companion diagnostics untested.",
+  "The transiting object's mass remains unconfirmed by radial velocities.",
+  "Close companions remain untested by ground-based speckle imaging."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

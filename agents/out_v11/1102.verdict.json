@@ -1,0 +1,40 @@
+{
+ "tic_id": 1102,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.98,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both odd/even and secondary flags are false. The clean odd/even comparison uses 10 odd and 11 even transits and gives 0.63 sigma with a fractional difference of 0.047. Both parity stacks recover the signal, and phase 0.5 has SNR -1.12 across 22 covered epochs. The isolated shallow epoch 9 has only 20 in-transit points and is 0.206 d from a momentum dump, so it fails the clean non-detection criterion."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inversion FAP is 0.004. Dropping the deepest epoch leaves a positive stacked depth of 2166.6 ppm at SNR 40.25. Four of 22 epochs (18.2%) are within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The largest pairwise depth difference is between sectors 82 and 83, at 2.41 sigma using the reported white-noise errors. The recovered-to-prior depth ratio is 0.855, within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed both blend and centroid checks. The sole Gaia neighbour at 48.36 arcsec requires an eclipse-depth fraction of 4.90, above the 0.50 limit. The aggregate difference image has SNR 13.17 and an offset of 2.98 arcsec at z = 1.63."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both discovery and recovery used TESS-SPOC. The recovery sectors were 56, 82, and 83."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so the null-integrity rubric does not apply."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing neighbour within 5.25 arcsec remains possible (NEB_NOT_EXCLUDED, needs SG1).",
+  "Gaia RUWE and NSS were unqueried, so they provide no constraint on multiplicity.",
+  "Radial-velocity mass confirmation and ground-based speckle imaging are absent from the supplied evidence.",
+  "TRICERATOPS was unrun, so its false-positive probability is unavailable."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

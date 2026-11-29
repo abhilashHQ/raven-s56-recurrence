@@ -1,0 +1,42 @@
+{
+ "tic_id": 1099,
+ "final_verdict": "CALIBRATED_KILL",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "N/A",
+   "evidence": "Gate 1 failed to recover the signal."
+  },
+  "momentum_dumps_systematics": {
+   "status": "N/A",
+   "evidence": "Gate 1 failed to recover the signal. The deepest epoch was 0.19 d from a gap or sector edge, and dropping it reduced the stacked SNR to 1.7."
+  },
+  "sector_depth_drift": {
+   "status": "N/A",
+   "evidence": "Gate 1 failed to recover the signal. Sector 70 was the only out-of-sample sector."
+  },
+  "neighbour_neb_contamination": {
+   "status": "N/A",
+   "evidence": "Gate 1 failed to recover the signal. The evidence contains no Gate 2 centroid or neighbour dilution results."
+  },
+  "pipeline_mismatch": {
+   "status": "N/A",
+   "evidence": "Gate 1 failed to recover the signal. Both data sets used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "CLEAR",
+   "evidence": "The 20 injections masked the best-fit transit windows, used offsets away from primary and secondary phases, and sampled period and epoch from their priors. Completeness at the prior depth was 0.95, exceeding the 0.90 threshold."
+  }
+ },
+ "primary_kill_reason": "Sector 70 failed Gate 1 with red-noise SNR 4.19 below 5.0 and combined FAP 0.1437 above 0.01. The valid injections recovered 95% of signals at the discovery depth of 484.2 ppm and duration of 2.438 hr.",
+ "unruled_out_scenarios": [
+  "Unresolved companions or Gaia neighbours within 5.25 arcsec (NEB_NOT_EXCLUDED, requires SG1).",
+  "Off-target blends without centroid or neighbour dilution diagnostics.",
+  "Companions indicated by unqueried Gaia RUWE or NSS fields.",
+  "Companions detectable with ground-based speckle imaging.",
+  "Companion mass and planetary or stellar nature pending radial-velocity measurements.",
+  "Recurrence at depths or durations outside the injection calibration."
+ ],
+ "recommended_action": "LOG_TO_KILL_LIST"
+}

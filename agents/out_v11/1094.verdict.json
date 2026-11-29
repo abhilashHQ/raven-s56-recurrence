@@ -1,0 +1,40 @@
+{
+ "tic_id": 1094,
+ "final_verdict": "REJECT_FP_EB",
+ "confidence": 0.97,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Odd/even and secondary flags are false. The clean odd/even difference is 0.26\u03c3 with a fractional difference of 0.074. Both parity stacks show dimming, and the phase-0.5 stack has SNR \u22122.58 across 19 covered epochs. The ingress fraction is 0.132."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004, and 4 of 19 epochs lie within 0.25 d of a dump or gap edge. The reported leave-one-out test drops epoch \u22123, while epoch \u221212 has the largest tabulated depth. I recomputed an inverse-variance stack excluding epoch \u221212 and obtained approximately 545 ppm at SNR 9.1."
+  },
+  "sector_depth_drift": {
+   "status": "KILL",
+   "evidence": "Sectors 71 and 72 have depths of 869.5 \u00b1 79.6 ppm and 264.5 \u00b1 85.5 ppm. The difference is 5.18\u03c3 using the reported white-noise errors and represents a 69.6% decrease from sector 71. The combined centroid offset of 51.95 arcsec at z = 3.67 meets the paired centroid threshold. The S56+/prior depth ratio is 0.652."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The combined offset of 51.95 arcsec at z = 3.67 triggers major_centroid_tension. The neighbour at 14.27 arcsec could mimic the signal with a 7.73% eclipse. Gate 2 passed, and the sector centroid diagnostics do not establish a consistent off-target shift across two clean epochs."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The discovery and recovery light curves both used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": "The 5.18\u03c3 depth drift between sectors 71 and 72 and the combined centroid displacement of 51.95 arcsec at z = 3.67 jointly meet the sector-depth rejection criterion.",
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing source within 5.25 arcsec remains untested and needs SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried. Astrometric evidence of multiplicity remains unknown.",
+  "The supplied photometry does not establish whether the catalogued neighbour at 14.27 arcsec is the dimming source.",
+  "Companion mass awaits radial-velocity confirmation. Close companions detectable by ground-based speckle imaging remain untested."
+ ],
+ "recommended_action": "REJECT_FP"
+}

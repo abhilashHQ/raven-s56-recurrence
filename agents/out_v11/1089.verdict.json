@@ -1,0 +1,40 @@
+{
+ "tic_id": 1089,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.97,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both odd-even and secondary flags are false. The 14 clean odd and 9 clean even transits differ by 0.73 sigma and 2.4%. Both parities show the transit, and the 23 covered half-phase epochs give SNR 1.55 against the P/2 alias. The ingress fraction is 0.295."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004, and 4 of 25 epochs are within 0.25 d of a dump or gap edge. The reported leave-one-out stack omits epoch 12. The deepest tabulated epoch is \u221244. Using inverse-variance weights, I estimate a remaining depth of about 6366 ppm at SNR 91 after dropping \u221244."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The largest difference is 788.9 ppm between Sectors 74 and 78, or 3.58 sigma using the reported white-noise errors. The fractional change is about 12% relative to the deeper sector, below the 25% CONCERN threshold. This falls between the rubric's explicit CLEAR and CONCERN criteria. I assigned CLEAR because the required fractional change is absent and the same-pipeline depth ratio is 0.80."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed. The only catalogued neighbour is 47.86 arcsec away and requires an eclipse depth fraction of 12.55, above the 0.50 blend threshold. The combined difference-image centroid has SNR 20.66 and an offset of 0.46 arcsec at z = 0.27."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Discovery and recovery both used TESS-SPOC. The recovered-to-prior depth ratio is 0.80."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The null-integrity check applies to non-recoveries."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An eclipsing blend from an unresolved companion or Gaia neighbour within 5.25 arcsec remains possible and needs SG1 localization.",
+  "Gaia RUWE and NSS were unqueried, leaving those indicators of unresolved multiplicity unevaluated.",
+  "Radial-velocity mass confirmation is unavailable in the supplied evidence.",
+  "Close companions detectable through ground-based speckle imaging remain untested."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

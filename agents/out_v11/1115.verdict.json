@@ -1,0 +1,39 @@
+{
+ "tic_id": 1115,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.99,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The grazing V-shape meets the concern threshold with f_ing = 0.835 and implied radius = 0.822 R_Jup. Both eclipse parity stacks show transits. Their unfiltered depth difference is 7.27 sigma, while the clean Gate 2 comparison gives 1.22 sigma. Both the odd-even and secondary flags are false."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted-transit FAP is 0.004. Dropping the deepest epoch leaves a positive depth of 1186.8 ppm at SNR 63.63. Of 142 epochs, 21.8% lie within 0.25 d of a dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "Sectors 62 and 64 give 997.3 \u00b1 59.8 ppm and 1331.2 \u00b1 44.7 ppm. This is the largest pairwise difference at 4.47 sigma and 28.7% of the mean depth. It falls below the 4.5-sigma major-drift threshold. The same-pipeline prior depth ratio is 1.174."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "A neighbour at 44.73 arcsec could reproduce the depth with an 11.14% eclipse. The combined difference image gives SNR 293.82 and an offset of 4.23 arcsec at 1.91 sigma. Gate 2 fired neither FAIL_NEB_BLEND nor FAIL_CENTROID."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the catalog prior and the recovery use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or a neighbour within 5.25 arcsec could produce or dilute the signal. SG1 photometry or ground-based speckle imaging could help resolve the source.",
+  "Gaia RUWE and NSS were unqueried, leaving astrometric evidence of multiplicity unevaluated.",
+  "Radial velocities are unavailable, leaving the transiting object's mass unconfirmed."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

@@ -1,0 +1,39 @@
+{
+ "tic_id": 1095,
+ "final_verdict": "REJECT_FP_EB",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "KILL",
+   "evidence": "The odd/even flag is true. Gate 2 measured an 8.6 sigma difference with a fractional difference of 0.478 across six clean epochs per parity. The separate phase stacks differ by 12.82 sigma, supporting an eclipsing binary at 2P (3.369918 d). The secondary flag is false."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inversion FAP is 0.004. Removing the deepest epoch, 0.015 d from a momentum dump, leaves a positive depth of 2265.2 ppm at SNR 30.97. Three of 12 epochs are within 0.25 d of a dump or gap."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 68 is the only out-of-sample sector, so pairwise depth drift is untestable. The recovered-to-prior depth ratio of 0.705 is within the same-pipeline bounds."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 reports zero Gaia neighbours within 63 arcsec and neither blend nor centroid failure. The Sector 68 difference image gives an offset of about 0.91 arcsec at peak SNR 75.03. The aggregate centroid offset is null."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both discovery and recovery used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": "The true odd/even flag triggers rejection. The depth alternation also persists after excluding all three epochs near a momentum dump or gap, with every remaining even epoch deeper than every remaining odd epoch.",
+ "unruled_out_scenarios": [
+  "An unresolved companion or contaminating eclipsing source within 5.25 arcsec remains possible. Ground-based SG1 follow-up and speckle imaging are absent.",
+  "Gaia RUWE and NSS were unqueried, so their multiplicity diagnostics are unavailable.",
+  "Radial-velocity measurements are absent, so the eclipsing companion's mass remains unconfirmed."
+ ],
+ "recommended_action": "REJECT_FP"
+}

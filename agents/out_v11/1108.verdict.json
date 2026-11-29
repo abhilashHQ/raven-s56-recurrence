@@ -1,0 +1,40 @@
+{
+ "tic_id": 1108,
+ "final_verdict": "REJECT_FP_EB",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "KILL",
+   "evidence": "Gate 2 set flag_secondary=true. The secondary at phase 0.4946 has SNR 19.28 and FAP 0.00826. The phase-0.5 stack independently measures 419.9 \u00b1 17.9 ppm at SNR 23.44. Both primary parities are detected, with a clean odd/even difference of 0.86 sigma."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004, and 17% of epochs lie within 0.25 d of a dump or gap. Dropping epoch 120, the deepest event and 0.012 d from a momentum dump, leaves a positive depth of 1447.5 ppm at SNR 79.97."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "S60 and S75 differ by 383.0 ppm, or 3.68 sigma using the quoted white errors in quadrature and 26.9% relative to their mean depth. The same-pipeline prior-depth ratio is 0.761. The drift falls below the major-drift threshold."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "A neighbour at 28.08 arcsec could mimic the depth with a 2.33% eclipse. The combined centroid is offset by 6.42 arcsec at z=3.70, which falls outside the stated CLEAR and CONCERN ranges. The S73 centroid meets the CONCERN criterion at 16.39 arcsec and z=3.07. Gate 2 fired neither FAIL_NEB_BLEND nor FAIL_CENTROID."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the catalog prior and recovery use TESS-SPOC. The out-of-sample coverage ends at S86."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal at red-noise SNR 67.27 and combined FAP 0.004."
+  }
+ },
+ "primary_kill_reason": "The flagged secondary eclipse triggers the period-alias KILL and supports Agent 1's astrophysical false-positive classification.",
+ "unruled_out_scenarios": [
+  "An unresolved companion or a neighbour within 5.25 arcsec could host the eclipses. This remains NEB_NOT_EXCLUDED and requires SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried, leaving astrometric evidence for multiplicity unknown.",
+  "Radial-velocity mass confirmation is unavailable.",
+  "Ground-based speckle imaging constraints are unavailable."
+ ],
+ "recommended_action": "REJECT_FP"
+}

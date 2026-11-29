@@ -1,0 +1,40 @@
+{
+ "tic_id": 1126,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The ingress fraction of 0.886 and implied radius of 0.276 Jupiter radii meet the grazing V-shape concern criterion. Both odd/even and secondary flags are false. Two clean epochs per parity give an odd/even stack difference of 0.84 sigma, all four covered primary epochs have positive depths, and the phase-0.5 stack has SNR -0.25 across five covered epochs."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted-search FAP is 0.004. Dropping the deepest epoch leaves a positive depth of 2550.9 ppm at SNR 6.32. Zero of four epochs fall within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sectors 61 and 65 differ by 685.7 ppm, or 0.96 sigma using the reported depth errors. The same-pipeline depth ratio to the discovery prior is 0.717, within [0.50, 1.80]. Sector 68 has no reported depth estimate."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "A neighbour at 42.51 arcsec could mimic the depth with a 4.82% eclipse, but Gate 2 passed and the difference image meets the on-target criterion. Its SNR is 4.82, its offset is 4.61 arcsec, and its offset significance is 1.20 sigma. Sector 61 supplies the only usable centroid."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the discovery and recovery used TESS-SPOC. The QLP Sector 94 boundary check is inapplicable."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The measured injection completeness of 0.70 applies to evaluating a non-recovery."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "Unresolved companions or Gaia neighbours within 5.25 arcsec could host the eclipse. SG1 follow-up is needed to localize the signal at that separation.",
+  "Gaia RUWE and NSS were unqueried and are null, leaving astrometric evidence for multiplicity unassessed.",
+  "Radial-velocity mass confirmation is unavailable.",
+  "Ground-based speckle imaging constraints on close companions are unavailable."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

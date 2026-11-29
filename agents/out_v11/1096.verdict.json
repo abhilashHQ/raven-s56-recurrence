@@ -1,0 +1,41 @@
+{
+ "tic_id": 1096,
+ "final_verdict": "CALIBRATED_KILL",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal."
+  },
+  "momentum_dumps_systematics": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal."
+  },
+  "sector_depth_drift": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal."
+  },
+  "neighbour_neb_contamination": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal."
+  },
+  "pipeline_mismatch": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal."
+  },
+  "completeness_null_integrity": {
+   "status": "CLEAR",
+   "evidence": "The protocol masked real-transit windows, injected off-primary and off-secondary, and sampled period and epoch from their priors. It met the 20-injection minimum and measured 0.95 completeness at the catalog depth, above the 0.90 threshold."
+  }
+ },
+ "primary_kill_reason": "Sector 82 failed Gate 1 with red-noise SNR 2.26, combined FAP 0.8645, and a depth ratio of 0.25. Valid injections recovered 95% of signals at the catalog depth and duration within the tested ephemeris window.",
+ "unruled_out_scenarios": [
+  "A shallower transit or recurrence outside the tested ephemeris window. Separate fits at P/2 and 2P were unreported.",
+  "An unresolved companion or eclipsing Gaia neighbour within 5.25 arcsec (NEB_NOT_EXCLUDED, requires SG1).",
+  "Other off-target sources of the original signal. Gaia dilution and difference-image centroid diagnostics were unreported.",
+  "Astrometric evidence of binarity from unreported Gaia RUWE or NSS fields.",
+  "Companion mass and close multiplicity requiring radial velocities or ground-based speckle imaging, respectively."
+ ],
+ "recommended_action": "LOG_TO_KILL_LIST"
+}

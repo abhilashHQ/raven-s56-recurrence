@@ -1,0 +1,40 @@
+{
+ "tic_id": 1093,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.98,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both odd/even and secondary flags are false. Gate 2 measured a 0.77 sigma odd/even difference and a fractional difference of 0.113. The independent stack detected positive depths in both parities across 9 odd and 8 even epochs, with a 2.03 sigma difference. The phase-0.5 stack had SNR -1.83 across 20 covered epochs, disfavoring P/2. Secondary SNR was 2.19, and the ingress fraction was 0.316."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inversion FAP was 0.004. Dropping the deepest transit left a positive stacked depth of 815.3 ppm at SNR 18.68. Zero of 17 epochs lay within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The largest pairwise depth difference was 1.39 sigma between Sectors 66 and 68 using the reported white-noise errors. The same-pipeline depth ratio was 1.115, within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "A Gaia neighbour at 42.07 arcsec could mimic the depth with a 5.9% eclipse. The combined difference image passed the localization criterion with SNR 10.42 and an offset of 2.12 arcsec at 0.92 sigma. Both Gate 2 contamination flags were false. Sector 66 alone showed a 6.57 arcsec offset at about 3.30 sigma, and the other sector records lack numerical offsets for comparison."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The discovery and recovery both used TESS-SPOC. Recovery used Sectors 66\u201368."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so the null-integrity rubric does not apply."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing Gaia neighbour within 5.25 arcsec remains possible and requires SG1 follow-up.",
+  "Gaia astrometric multiplicity indicators remain unassessed because RUWE and NSS were unqueried.",
+  "The transiting object's mass remains unconfirmed without radial velocities.",
+  "Close stellar companions remain untested by ground-based speckle imaging."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

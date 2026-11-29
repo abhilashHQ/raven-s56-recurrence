@@ -1,0 +1,41 @@
+{
+ "tic_id": 1123,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.9,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both eclipse flags are false. The 62 clean odd and 59 clean even epochs differ by 0.05 sigma and 1.3%, and both parity stacks show a dip. The phase-0.5 stack shows a brightening at SNR -9.4, which disfavors P/2. The secondary-search FAP is 0.826 and the ingress fraction is 0.155."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "The inversion FAP is 0.004. Removing the deepest epoch leaves a positive depth of 925.6 ppm at SNR 14.05. Within 0.25 d of a momentum dump or gap edge are 13 of 124 epochs (10.5%)."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "The largest pairwise difference is S90 versus S95, at 190.2 \u00b1 260.0 versus 1712.4 \u00b1 240.4 ppm. This is 4.30 sigma and 89% relative to the deeper sector, below the 4.5-sigma major-drift threshold. The cross-pipeline depth ratio is 0.807."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "A neighbour at 36.04 arcsec could reproduce the depth with a 1.10% eclipse. The combined difference-image peak has SNR 291.2 and lies 2.83 arcsec from the target at z = 1.06. Gate 2 passed without a blend or centroid failure."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The QLP-to-TESS-SPOC depth ratio is 0.807. Using sectors strictly before and after S94, the inverse-variance-weighted depths are about 896 \u00b1 95 and 1316 \u00b1 115 ppm, a 2.82-sigma shift. The adjacent S94-to-S95 change is 3.98 sigma."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so the 0.55 injection completeness does not enter the verdict."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An eclipsing binary at 2P with nearly equal-depth eclipses.",
+  "An unresolved companion or a nearby eclipsing binary within 5.25 arcsec. SG1 follow-up is needed to localize the source at that separation.",
+  "Astrometric multiplicity indicated by Gaia RUWE or NSS. Both fields are unqueried and null.",
+  "A stellar-mass companion that radial velocities could distinguish from a planet.",
+  "A close companion detectable by ground-based speckle imaging."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

@@ -1,0 +1,39 @@
+{
+ "tic_id": 1122,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "All four consecutive epochs show transits, with two clean events of each parity. The odd\u2013even difference is 0.17 sigma in Gate 2 and 0.35 sigma in the independent stacks. The four intervening half-period epochs give a stacked SNR of \u22120.76. The odd\u2013even, secondary, and V-shape flags are false."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "The inversion FAP is 0.004, and zero of four epochs lie within 0.25 d of a dump or gap edge. The reported leave-one-out calculation dropped epoch 2. Epoch \u22121 is deepest in the transit table. Dropping epoch \u22121 and inverse-variance weighting the three remaining depths gives about 8149 ppm with a formal SNR of 55.6."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 81 is the only out-of-sample sector, so no inter-sector comparison is possible. The recovered-to-prior depth ratio of 0.802 is within the cross-pipeline bounds of [0.35, 2.50]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 raised neither a blend nor a centroid flag. The minimum required Gaia-neighbour eclipse depth is 0.838, above the 0.50 threshold. The difference-image peak SNR is 15.62, and the Gate 2 centroid offset is 2.31 arcsec at 1.30 sigma."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The TESS-SPOC to QLP depth ratio is 0.802, within [0.50, 1.80]. QLP coverage is confined to Sector 81 and does not cross Sector 94."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal with red-noise SNR 38.44 and combined FAP 0.004."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or a neighbour within 5.25 arcsec could host the signal. SG1 follow-up and ground-based speckle imaging are absent.",
+  "Astrometric evidence of multiplicity remains unassessed because Gaia RUWE and NSS were not queried.",
+  "The transiting object's mass remains unconfirmed without radial-velocity measurements."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

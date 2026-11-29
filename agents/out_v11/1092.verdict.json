@@ -1,0 +1,39 @@
+{
+ "tic_id": 1092,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.98,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both eclipse flags are false. Five clean odd and five clean even epochs show depth differences of 0.35 sigma in Gate 2 and 0.95 sigma in the phase-coverage stacks, with no clean missing alternating transit at the recovered period. The phase-0.5 stack has SNR 1.0 across 11 covered epochs, disfavoring P/2. The secondary search peaks at SNR 1.75 with FAP 0.721, and the ingress fraction is 0.282."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. The reported leave-one-out stack has positive depth of 10029.9 ppm at SNR 56.44, but it drops epoch 1 while epoch 2 has the deepest tabulated fit. After omitting epoch 2 and the two-point epoch -44, all nine remaining rows retain positive depths at individual depth-to-error ratios above 17. The summary counts 10 epochs with 1 near a dump or gap, and the full table has 2 of 11 within 0.25 d. Both counts clear the 50% threshold."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sectors 75 and 82 each contain multiple clean transits. Their fitted depths differ by 35.6 ppm, or 0.10 sigma using the quoted white-noise errors. The same-pipeline depth ratio to the catalog prior is 1.214, within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed with both neighbour-blend and centroid flags false. The minimum required eclipse-depth fraction among screened Gaia neighbours is 1.496, above 0.50. The combined difference-image centroid has SNR 23.56, an offset of 1.60 arcsec, and z = 0.90."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The catalog prior and out-of-sample recovery both use TESS-SPOC. The QLP Sector 94 boundary check does not apply."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The raw evidence reports completeness of 1.0 from 20 injections."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved bound companion or a background eclipsing binary within 5.25 arcsec remains possible (NEB_NOT_EXCLUDED). SG1 localization and ground-based speckle imaging are absent.",
+  "Gaia astrometric evidence of multiplicity remains unassessed because RUWE and NSS were unqueried and are null.",
+  "The companion mass remains unconfirmed because radial-velocity measurements are absent. Its physical radius is undetermined because the stellar radius is unavailable."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

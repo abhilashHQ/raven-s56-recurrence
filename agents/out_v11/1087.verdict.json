@@ -1,0 +1,41 @@
+{
+ "tic_id": 1087,
+ "final_verdict": "REJECT_FP_EB",
+ "confidence": 0.98,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both flags are false. Four odd and three even clean epochs give an odd/even difference of 0.35 sigma and a fractional difference of 0.063. Both parity stacks detect the signal, and no clean primary non-detection is reported. The phase-0.5 stack has SNR 0.81 across 11 covered epochs. The ingress fraction is 0.60."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "The inversion FAP is 0.004. Dropping the deepest of seven epochs leaves a positive depth of 3279 ppm at SNR 11.59. Zero epochs fall within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sectors 71 and 72 differ by 35.2 ppm, or 0.07 sigma using the reported white-noise errors. The same-pipeline depth ratio to the discovery prior is 0.647, within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "KILL",
+   "evidence": "Gate 2 and its rerun both report FAIL_NEB_BLEND, with flag_neb_blend true. A Gaia neighbour at 16.59 arcsec could reproduce the signal with a 4.33% eclipse. The aggregate difference-image centroid has reported SNR 125.19 and is offset by 8.08 arcsec at z = 3.92, with one contributing sector."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The discovery prior and the out-of-sample photometry both use TESS-SPOC. The follow-up covers Sectors 71 and 72."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The null-integrity check applies only to non-recoveries."
+  }
+ },
+ "primary_kill_reason": "Gate 2 reproduced FAIL_NEB_BLEND. A Gaia neighbour at 16.59 arcsec can mimic the observed depth, and the difference-image centroid is displaced from the target.",
+ "unruled_out_scenarios": [
+  "An eclipse on an unresolved companion or a Gaia neighbour within 5.25 arcsec remains untested and needs SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried, leaving astrometric evidence for multiplicity unassessed.",
+  "Radial-velocity mass confirmation is unavailable.",
+  "Close companions remain untested by ground-based speckle imaging.",
+  "The specific source of the dimming remains unconfirmed."
+ ],
+ "recommended_action": "REJECT_FP"
+}

@@ -1,0 +1,41 @@
+{
+ "tic_id": 1103,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both parities show transits with 7 clean epochs each. The Gate 2 odd/even difference is 1.09 sigma and 2.2%. The phase 0.5 stack has SNR 0.9 across 15 covered epochs. Both eclipse flags are false and the ingress fraction is 0.281."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004 and 3 of 15 epochs (20%) lie within 0.25 d of a dump or gap edge. The reported leave-one-out run dropped epoch 3. I excluded epoch 8, the deepest listed event and 0.003 d from an edge, and obtained an inverse-variance weighted depth of about 11,425 +/- 63 ppm from the other 14 epochs (SNR about 180)."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 69 is the only out-of-sample sector, so no inter-sector comparison is available. The same-pipeline recovered-to-prior depth ratio is 0.867, within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "A Gaia neighbour at 6.08 arcsec could mimic the signal with a 3.75% eclipse. The Sector 69 difference-image peak has SNR 109.52 and the aggregate centroid offset is 2.415 arcsec at z = 1.35. Gate 2 raised neither a blend nor a centroid failure."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the discovery and Sector 69 recovery used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing neighbour within 5.25 arcsec remains possible and needs SG1 follow-up.",
+  "Astrometric binarity remains untested because Gaia RUWE and NSS were unqueried.",
+  "The companion mass is unconfirmed without radial velocities.",
+  "Close companions remain untested by ground-based speckle imaging.",
+  "The overall astrophysical false-positive probability is unquantified because TRICERATOPS was not run."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

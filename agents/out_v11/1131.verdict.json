@@ -1,0 +1,40 @@
+{
+ "tic_id": 1131,
+ "final_verdict": "CALIBRATED_KILL",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal."
+  },
+  "momentum_dumps_systematics": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal. Dropping epoch 4, which was 0.069 d from a momentum dump, leaves a stacked SNR of 2.41."
+  },
+  "sector_depth_drift": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal. Sector 69 is the only out-of-sample sector."
+  },
+  "neighbour_neb_contamination": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal. The JSON supplies no difference-image centroid result."
+  },
+  "pipeline_mismatch": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal. Both datasets used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "CLEAR",
+   "evidence": "Catalog-depth completeness is 0.90, meeting the inclusive threshold. The protocol used 20 injections, masked real-transit windows, placed injections away from primary and secondary phases, and sampled period and epoch from their priors."
+  }
+ },
+ "primary_kill_reason": "Sector 69 failed to recover the catalog-depth signal. Red-noise SNR was 2.7, combined FAP was 0.0599, and the depth ratio was 0.08. The injection test met the 0.90 completeness threshold at the catalog depth.",
+ "unruled_out_scenarios": [
+  "A shallower recurring signal below the depth calibrated by the injection test.",
+  "An unresolved companion or a Gaia neighbour within 5.25 arcsec remains a possible eclipse source pending SG1 follow-up.",
+  "Gaia RUWE and NSS constraints are absent from the supplied evidence.",
+  "Radial-velocity mass confirmation and ground-based speckle imaging constraints are unavailable."
+ ],
+ "recommended_action": "LOG_TO_KILL_LIST"
+}

@@ -1,0 +1,41 @@
+{
+ "tic_id": 1127,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both eclipse flags are false. The 8 clean odd and 9 clean even epochs differ by 0.12 sigma with a fractional depth difference of 0.039. Both parity stacks show positive depth, and the coverage shows no clean alternating nondetection. The phase-0.5 stack has SNR 0.29, the secondary search has SNR 1.96 and FAP 0.682, and the ingress fraction is 0.453."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Removing epoch 1, the deepest epoch, leaves a positive stacked depth of 244.7 ppm at SNR 6.83. Five of 18 epochs (27.8%) are within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 69 is the sole S56+ sector, so pairwise drift is unmeasurable. The same-pipeline depth ratio to the discovery prior is 0.817, within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 raised neither a blend nor a centroid failure. A neighbour at 34.79 arcsec could mimic the signal with a 1.39% eclipse. The difference image meets the numeric clearance criterion with peak SNR 48.76 and aggregate centroid z = 0.366. The 202.18 arcsec effective centroid uncertainty leaves the target and neighbour indistinguishable on centroid evidence alone."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Discovery and Sector 69 recurrence both used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The null-integrity check applies only to non-recoveries."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An eclipsing blend from the Gaia neighbour at 34.79 arcsec remains possible given the centroid precision.",
+  "Unresolved companions or eclipsing neighbours within 5.25 arcsec require SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried, leaving astrometric evidence of multiplicity unassessed.",
+  "Radial-velocity mass confirmation remains untested.",
+  "Close companions detectable by ground-based speckle imaging remain untested."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

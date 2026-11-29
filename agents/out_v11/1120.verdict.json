@@ -1,0 +1,41 @@
+{
+ "tic_id": 1120,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "All five expected primary epochs show transits, with two clean odd and three clean even epochs. The odd/even difference is 0.50 sigma and 3%. Both eclipse flags are false, the phase-0.5 stack has SNR 0.84, and the ingress fraction is 0.704."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inversion FAP is 0.004. Dropping the deepest epoch leaves a positive depth of 4390.4 ppm at SNR 39.34. One of five epochs is within 0.25 d of a dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 57 is the only S56+ sector, meeting the single-sector provision. The same-pipeline recovered-to-prior depth ratio is 0.643, within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed. The five-transit Sector 57 difference image has peak SNR 16.1, a derived target offset of 0.54 arcsec, and z of approximately 0.75. This satisfies the on-target centroid criterion."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Discovery and recovery both used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "Unresolved companion or eclipsing blend within 5.25 arcsec (NEB_NOT_EXCLUDED, needs SG1). Speckle imaging evidence was unavailable.",
+  "Gaia neighbour dilution remains unquantified. The neighbour and required eclipse depth fields are null, and TRICERATOPS was unrun.",
+  "Gaia RUWE and NSS were unqueried, leaving those indicators of multiplicity unevaluated.",
+  "Radial-velocity mass confirmation remains open.",
+  "Inter-sector depth variation remains untested with only one S56+ sector."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

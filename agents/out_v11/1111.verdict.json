@@ -1,0 +1,40 @@
+{
+ "tic_id": 1111,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.98,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both Gate 2 flags are false. Six clean epochs per parity give a Gate 2 odd/even difference of 1.54 sigma and a fractional difference of 0.094. The separate 3.33-sigma parity stack differs in depth by about 9%, below the 20% concern threshold. The phase-0.5 stack has SNR 6.08. The Gate 2 secondary search has SNR 2.31 and FAP 0.248. Ingress fraction is 0.094, and no clean alternating-epoch nondetection is documented."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Dropping the deepest epoch leaves a positive depth of 2279.4 ppm at SNR 67.12. One of 12 epochs is within 0.25 d of a dump or gap."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 61 is the only out-of-sample sector. The same-pipeline depth ratio to the discovery prior is 0.73, within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 triggered neither blend nor centroid failure. The difference-image peak SNR is 284.77, with an aggregate centroid offset of 4.57 arcsec and z of 2.30."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Discovery and recovery both used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An eclipse from the Gaia neighbour at 4.07 arcsec or from another unresolved companion within 5.25 arcsec. SG1 follow-up is needed.",
+  "Astrometric evidence of multiplicity in the unqueried Gaia RUWE and NSS fields.",
+  "A stellar or substellar companion mass requiring radial-velocity measurements.",
+  "A close companion detectable with ground-based speckle imaging."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

@@ -1,0 +1,41 @@
+{
+ "tic_id": 1109,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.99,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The grazing V shape meets the concern threshold with an ingress fraction of 0.766 and an implied radius of 0.889 Jupiter radii. Odd/even and secondary flags are false. Alternating-epoch coverage is N/A with two covered transits."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CONCERN",
+   "evidence": "One of two epochs is 0.156 d from a momentum dump, so the fraction within 0.25 d is exactly 0.50 and meets the concern threshold. Both epochs lie outside 0.15 d, the inversion FAP is 0.004, and dropping the deepest epoch leaves a positive depth at SNR 29.9."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Only Sector 66 has transit coverage, so no inter-sector comparison is available. The recovered-to-prior depth ratio of 0.696 is within the same-pipeline bounds of 0.50 to 1.80."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "A neighbour at 23.02 arcsec could mimic the signal with a 29.9% eclipse. The difference image has peak SNR 13.67 and Gate 2 reports a 1.26 arcsec centroid offset at z = 0.69. Neither Gate 2 contamination failure fired."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The discovery prior and out-of-sample recovery both use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. Injection completeness applies to the non-recovery branch."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An on-target grazing eclipsing binary remains possible.",
+  "An unresolved companion or a Gaia neighbour within 5.25 arcsec could be the eclipse source. SG1 follow-up is needed to test this.",
+  "Gaia RUWE and NSS were unqueried, leaving astrometric evidence of multiplicity unassessed.",
+  "The transiting object's mass remains unconfirmed by radial velocities.",
+  "Close companions remain untested by ground-based speckle imaging."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

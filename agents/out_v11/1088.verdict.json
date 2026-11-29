@@ -1,0 +1,40 @@
+{
+ "tic_id": 1088,
+ "final_verdict": "CALIBRATED_KILL",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover. The reported 5.52\u03c3 odd/even difference has no rerun excluding epoch 19."
+  },
+  "momentum_dumps_systematics": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover. Removing epoch 19 lowered the stacked SNR from 7.24 to 2.31. That epoch was 1.112 d from the nearest momentum dump."
+  },
+  "sector_depth_drift": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover. QLP depths ranged from \u2212945.1 ppm in Sector 74 to 5883.1 ppm in Sector 84."
+  },
+  "neighbour_neb_contamination": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover. The supplied JSON contains no Gate 2 centroid or neighbour dilution result."
+  },
+  "pipeline_mismatch": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover. The TESS-SPOC to QLP depth ratio was 0.368, and QLP coverage ended at Sector 86."
+  },
+  "completeness_null_integrity": {
+   "status": "CLEAR",
+   "evidence": "Prior-depth completeness was 0.95, above the 0.90 threshold. The 20 injections masked the reported transit windows, avoided primary and secondary phases, and sampled P and T0 from their priors."
+  }
+ },
+ "primary_kill_reason": "Gate 1 failed because the combined FAP of 0.0739 exceeded 0.01. The valid injection protocol achieved 95% completeness at the catalog depth of 2446.1 ppm, calibrating the non-recovery at that depth.",
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing Gaia neighbour within 5.25 arcsec remains possible and requires SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried.",
+  "Radial-velocity mass confirmation and ground-based speckle imaging remain untested.",
+  "Recurrence at a shallower depth remains possible because completeness was measured at the catalog depth."
+ ],
+ "recommended_action": "LOG_TO_KILL_LIST"
+}

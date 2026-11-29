@@ -91,3 +91,24 @@ For agent audit: TIC 171398153 (centroid offset 52", z=3.7, below the kill bar) 
   - Gate 2 FAIL negatives: 9/9 REJECT_FP_EB.
   - Unfollowed: 100519629 and 69369434 are REJECT_SYSTEMATIC (single-epoch recoveries, LOO SNR 0.57 and ~0). 166077852, 129490242, 270984673 and 313303774 are PROMOTE. 398829215 and 21435135 are HOLD.
   - KILLED unfollowed: 5/5 CALIBRATED_KILL.
+
+## 17. Agent prompts v1.1, full run 131/131, 2026-11-29
+- Finished after the Codex quota reset. All 131 verdicts written with no errors (results/agent_layer_v11.csv).
+- Benchmark (111 targets): TP 48, FP 19, FN 1, TN 25, HOLD 9 positive and 9 negative. Strict recall 82.8%, strict FPR 35.8%, precision 71.6%, abstention 16.2%.
+- Controls (58):
+  - Gate 2 PASS (56): 48 PROMOTE, 7 HOLD, 1 REJECT_SYSTEMATIC (53498154).
+  - Gate 2 FAIL (2): both HOLD. The agent did not echo Gate 2 on true planets.
+- Negatives:
+  - Gate 2 PASS (28): 19 PROMOTE, 9 HOLD, 0 rejected.
+  - Gate 2 FAIL (17): 17/17 REJECT_FP_EB.
+  - KILLED: 3/3 CALIBRATED_KILL. UNCONSTRAINED: 5/5 UNCONSTRAINED.
+- Gate 2 PASS precision is 48/67 = 71.6%, close to the Gate 2 PASS base rate of 56/84 = 66.7%. Among Gate 2 survivors the agent layer does not separate astrophysical false positives from planets.
+- Its value is as a systematics and consistency auditor:
+  - It rejects single-epoch recoveries no gate tests (69369434, 100519629).
+  - It catches the sector depth drift plus centroid combination on 171398153, which is now REJECT_FP_EB.
+- Unfollowed (20):
+  - PROMOTE (5): 32152429, 129490242, 166077852, 270984673, 313303774.
+  - HOLD (2): 21435135, 398829215.
+  - REJECT_SYSTEMATIC (2): 69369434, 100519629.
+  - REJECT_FP_EB (2): 147285336 (Gate 2 FAIL), 171398153.
+  - CALIBRATED_KILL: 9/9 KILLED.

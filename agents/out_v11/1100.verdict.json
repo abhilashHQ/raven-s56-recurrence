@@ -1,0 +1,41 @@
+{
+ "tic_id": 1100,
+ "final_verdict": "UNCONSTRAINED",
+ "confidence": 1.0,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover. The odd/even difference was 1.01 sigma, and the phase-0.5 feature had SNR 6.73."
+  },
+  "momentum_dumps_systematics": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover. The combined FAP of 0.0459 exceeded the 0.01 ceiling. Removing epoch 171, which was 0.194 d from a gap or sector edge, left a positive stacked depth and SNR 15.31. No leave-one-out FAP was supplied."
+  },
+  "sector_depth_drift": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover. The reported depths were 8828.8, 11797.9, and 21280.8 ppm in Sectors 66, 93, and 104, respectively."
+  },
+  "neighbour_neb_contamination": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover. The JSON contains no Gate 2 centroid or neighbour dilution result."
+  },
+  "pipeline_mismatch": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover. The TESS-SPOC to QLP depth ratio was 0.843, and QLP sampled sectors on both sides of Sector 94."
+  },
+  "completeness_null_integrity": {
+   "status": "KILL",
+   "evidence": "Completeness at the prior depth was 0.25, below the 0.80 KILL threshold for this check. The protocol used 20 injections, masked real transits, injected away from primary and secondary phases, and sampled P and T0 from the priors. Case B therefore yields UNCONSTRAINED."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A recurring transit at the prior depth remains possible given the 0.25 injection completeness.",
+  "An unresolved eclipsing companion or Gaia neighbour within 5.25 arcseconds remains possible and needs SG1 follow-up.",
+  "Gaia RUWE and NSS values are absent, leaving Gaia multiplicity diagnostics unassessed.",
+  "The transiting object's mass remains unconfirmed by radial velocities.",
+  "Close companions remain untested by ground-based speckle imaging."
+ ],
+ "recommended_action": "LOG_UNCONSTRAINED"
+}

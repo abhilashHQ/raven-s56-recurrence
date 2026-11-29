@@ -1,0 +1,41 @@
+{
+ "tic_id": 1101,
+ "final_verdict": "REJECT_FP_EB",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both flags are false. The clean odd/even comparison gives 0.11 sigma and a 1.2% depth difference across 13 odd and 15 even transits. Both alternating stacks show transits, with a 1.72-sigma difference. The phase-0.5 stack has SNR 1.96 across 29 covered epochs, and the ingress fraction is 0.402."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Dropping the deepest of 30 epochs leaves a positive depth of 2441.8 ppm at SNR 40.79. Five epochs (16.7%) lie within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "Sectors 76 and 81 differ by 1125.1 ppm, or 4.29 sigma using the reported white-noise errors in quadrature. The drop is 39.3% relative to sector 76. This meets the concern threshold and falls below the 4.5-sigma threshold for major drift. The same-pipeline depth ratio is 0.799."
+  },
+  "neighbour_neb_contamination": {
+   "status": "KILL",
+   "evidence": "Gate 2 returned FAIL_NEB_BLEND with the blend flag true. A Gaia neighbour at 15.63 arcsec requires only a 3.96% eclipse to explain the signal. The difference-image stack has SNR 31.75 and an offset of 16.82 arcsec at z = 9.60. All seven usable sector centroids shift east and south."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Discovery and recovery both used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": "Gate 2 flagged a viable Gaia neighbour blend, supported by a repeated off-target difference-image shift across seven sectors.",
+ "unruled_out_scenarios": [
+  "Unresolved companions or Gaia neighbours within 5.25 arcsec remain untested by TESS photometry and would need SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried and are null.",
+  "Companion mass remains untested without radial velocities.",
+  "Close companions remain untested by ground-based speckle imaging.",
+  "The exact identity of the dimming source remains unresolved."
+ ],
+ "recommended_action": "REJECT_FP"
+}

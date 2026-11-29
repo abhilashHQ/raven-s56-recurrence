@@ -1,0 +1,40 @@
+{
+ "tic_id": 1091,
+ "final_verdict": "REJECT_FP_EB",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "All 11 consecutive primary epochs show positive depths. The 6 odd and 5 even epochs differ by 0.57 sigma in the phase-coverage stacks. Both flags are false, the phase-0.5 stack has SNR 0.63, and the ingress fraction is 0.679."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Dropping the deepest epoch leaves a positive depth of 1560.7 ppm at SNR 12.85. One of 11 epochs (9.1%) is within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sectors 62 and 63 differ by 523 ppm, or 2.28 sigma using the reported white-noise errors in quadrature. The same-pipeline depth ratio of 0.507 is within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "KILL",
+   "evidence": "Gate 2 and its rerun both report FAIL_NEB_BLEND. The Gaia neighbour at 25.03 arcsec requires a 2.47% eclipse, below the 50% dilution threshold. The aggregate difference image places the dimming 21.86 arcsec off-target at z = 10.51 and SNR 20.16. The two sector images show shifts in similar directions. The aggregate reports one contributing sector, and the specific contaminant remains unidentified."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The discovery and recovery both use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": "Gate 2 recorded FAIL_NEB_BLEND for a dilution-capable Gaia neighbour, with difference imaging placing the dimming off-target.",
+ "unruled_out_scenarios": [
+  "Blends from unresolved companions or Gaia neighbours closer than 5.25 arcsec remain possible and require SG1 follow-up.",
+  "Unqueried Gaia RUWE and NSS fields leave astrometric evidence of multiplicity unresolved.",
+  "Radial-velocity mass confirmation and ground-based speckle constraints are unavailable.",
+  "The identity of the off-target eclipsing source remains unresolved."
+ ],
+ "recommended_action": "REJECT_FP"
+}

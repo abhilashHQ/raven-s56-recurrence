@@ -1,0 +1,41 @@
+{
+ "tic_id": 1107,
+ "final_verdict": "REJECT_FP_EB",
+ "confidence": 0.95,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both eclipse flags are false. The clean odd/even difference is 1.85 sigma and the separate parity stacks differ by 2.8 sigma, with signal in both. The phase-0.5 stack has SNR 1.09 and supplies no evidence for P/2. The ingress fraction of 0.702 is below the grazing threshold."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Removing the deepest epoch leaves a positive depth of 297.6 ppm at SNR 6.96. The fraction within 0.25 d of a dump or gap is 0.202."
+  },
+  "sector_depth_drift": {
+   "status": "CONCERN",
+   "evidence": "S74 and S59 differ by 1,037.4 ppm, about 4.36 sigma using the quoted white-noise errors in quadrature. The difference exceeds 25% of the S74 depth and falls below the 4.5-sigma major-drift threshold. The same-pipeline depth ratio of 0.364 is below 0.50."
+  },
+  "neighbour_neb_contamination": {
+   "status": "KILL",
+   "evidence": "Gate 2 and its rerun both report FAIL_NEB_BLEND, with flag_neb_blend true. The aggregate centroid offset is 33.01 arcsec at z = 16.58, and multiple sectors independently show northwest offsets. The JSON records the gate outcome but lacks the neighbour-level diagnostics needed to verify all four blend criteria independently or identify the source."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both datasets use TESS-SPOC. The QLP Sector 94 boundary test does not apply."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so the completeness rubric for a null detection does not apply."
+  }
+ },
+ "primary_kill_reason": "Gate 2 FAIL_NEB_BLEND, supported by repeated off-target centroid offsets.",
+ "unruled_out_scenarios": [
+  "NEB_NOT_EXCLUDED for the Gaia neighbour at 1.033 arcsec and for other unresolved companions within 5.25 arcsec. Ground-based SG1 follow-up is needed.",
+  "The association of the off-target dimming with a specific Gaia source remains unresolved.",
+  "Astrometric evidence of binarity remains untested because Gaia RUWE and NSS were unqueried.",
+  "Radial-velocity mass confirmation remains unavailable.",
+  "Close companions detectable by ground-based speckle imaging remain untested."
+ ],
+ "recommended_action": "REJECT_FP"
+}

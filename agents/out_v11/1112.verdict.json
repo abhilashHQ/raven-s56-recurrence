@@ -1,0 +1,42 @@
+{
+ "tic_id": 1112,
+ "final_verdict": "REJECT_FP_EB",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The grazing V-shape meets the concern threshold with an ingress fraction of 0.803 and an implied radius of 1.153 R_Jup. Both eclipse flags are false. The clean odd/even difference is 1.22 sigma with a fractional difference of 0.071. No clean alternating non-detection is reported, and the phase-0.5 stack shows no dimming."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "The inversion FAP is 0.004. Dropping epoch 97 leaves a positive depth of 10607.5 ppm at SNR 75.46. The fraction of epochs within 0.25 d of a dump or gap is 0.188."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sectors 90 and 99 give the largest pairwise difference at 3.21 sigma using the supplied white-noise errors, with a fractional change of about 13%. This misses both the strict CLEAR cutoff and the 25% CONCERN threshold. I assign CLEAR as the fallback for this rubric gap. The cross-pipeline depth ratio is 0.592."
+  },
+  "neighbour_neb_contamination": {
+   "status": "KILL",
+   "evidence": "Gate 2 and its rerun report FAIL_NEB_BLEND, with the blend flag set. A Gaia neighbour at 10.65 arcsec can reproduce the depth with a 7.10% eclipse. The difference-image peak has SNR 94.34, and the centroid is offset by 10.03 arcsec at z = 5.78. Three sectors independently show southwest offsets. The supplied Gaia data lack the neighbour's position angle, so I cannot confirm its alignment with the measured shift."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The TESS-SPOC to QLP depth ratio is 0.592. Inverse-variance pooling of the supplied sector depths gives a pre- versus post-Sector 94 difference of 2.63 sigma using the white-noise errors."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so the null-integrity check does not apply."
+  }
+ },
+ "primary_kill_reason": "Gate 2 reports FAIL_NEB_BLEND. A dilution-capable Gaia neighbour lies within the testable separation range, and the difference images show a significant, repeated off-target shift.",
+ "unruled_out_scenarios": [
+  "An unresolved companion or Gaia neighbour within 5.25 arcsec remains a possible blend source and needs SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried, leaving possible astrometric evidence of multiplicity unassessed.",
+  "No radial-velocity mass measurement is available.",
+  "No ground-based speckle imaging is available to test for close companions.",
+  "The identity of the dimming source remains unresolved, including whether it is the Gaia neighbour at 10.65 arcsec.",
+  "An eclipsing binary at twice the recovered period with nearly equal primary and secondary eclipse depths remains possible."
+ ],
+ "recommended_action": "REJECT_FP"
+}

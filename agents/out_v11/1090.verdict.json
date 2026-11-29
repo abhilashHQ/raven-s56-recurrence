@@ -1,0 +1,40 @@
+{
+ "tic_id": 1090,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.97,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both flags are false. The clean odd/even difference is 0.52 sigma with a 0.7% fractional difference across 7 odd and 4 even epochs. Both parity stacks show transits, with no reported clean non-detection at an alternating epoch. The phase-0.5 stack has SNR 3.87 with no supplied FAP for that stack. The separate Gate 2 secondary search has SNR 2.25 and FAP 0.393. The ingress fraction is 0.187."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inversion FAP is 0.004. Dropping the deepest of 13 epochs leaves a positive stacked depth of 2514.4 ppm at SNR 248.27. Only 1 of 13 epochs is within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sectors 78 and 79 differ by 4.1 ppm, or 0.17 sigma using the quoted white-noise errors. The recovered-to-prior depth ratio is 0.921."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed the blend and centroid checks, and Gaia returned zero neighbours within 63 arcsec. I applied the centroid thresholds to the combined Gate 2 fit. Its offset is 9.87 arcsec at z = 5.23, below the 10.5 arcsec threshold for major centroid tension. The sector offsets are 11.52 arcsec in Sector 78 and 7.30 arcsec in Sector 79."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The discovery and recovery both used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The injection completeness criterion applies to non-recoveries."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing neighbour within 5.25 arcsec remains possible and requires SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried, leaving astrometric evidence of multiplicity unassessed.",
+  "Radial-velocity mass confirmation is unavailable.",
+  "Ground-based speckle constraints on close companions are unavailable."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

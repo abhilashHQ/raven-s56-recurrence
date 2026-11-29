@@ -1,0 +1,40 @@
+{
+ "tic_id": 1106,
+ "final_verdict": "REJECT_FP_EB",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Odd/even and secondary flags are false. The clean odd/even difference is 0.58 sigma with a fractional difference of 0.055 across 48 odd and 47 even epochs. Both parity stacks recover the dip across 50 epochs each. The phase-0.5 stack has SNR 0.09 across 99 epochs. The secondary peak has SNR 3.715 and FAP 0.0413, and the ingress fraction is 0.61."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Dropping the deepest epoch leaves a positive stacked depth of 1801.1 ppm at SNR 31.81. Of 100 diagnostic epochs, 11 fall within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "The largest pairwise difference is 397.6 ppm between S82 and S83, or 2.06 sigma using the reported white-noise errors. The cross-pipeline depth ratio of 0.829 is within [0.35, 2.50]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "KILL",
+   "evidence": "Gate 2 and its rerun both return FAIL_NEB_BLEND, with the blend flag true. A Gaia neighbour at 32.00 arcsec could reproduce the dip with a 2.02% intrinsic eclipse. The aggregate difference-image peak has SNR 20.71 and is offset by 8.03 arcsec at z = 4.55. All five sector centroids shift southeast. The specific source of the dimming remains unidentified."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The TESS-SPOC to QLP depth ratio is 0.829, within [0.50, 1.80]. QLP coverage ends at S83 and does not cross the S94 boundary."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The reported 0.95 injection completeness does not enter the recovered-case decision."
+  }
+ },
+ "primary_kill_reason": "Gate 2 returned FAIL_NEB_BLEND on both runs. A dilution-capable Gaia neighbour and a significant, repeatable difference-image offset support the blend rejection.",
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing neighbour within 5.25 arcsec could contribute the signal. This requires SG1 or other higher-resolution follow-up.",
+  "Gaia RUWE and NSS were unqueried and provide no constraint on multiplicity.",
+  "The specific source of the recurring dimming remains unidentified.",
+  "Radial-velocity mass confirmation and speckle imaging are outside the supplied evidence."
+ ],
+ "recommended_action": "REJECT_FP"
+}

@@ -1,0 +1,40 @@
+{
+ "tic_id": 1124,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.97,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both eclipse flags are false. The clean comparison across 4 odd and 6 even epochs gives 0.65 sigma and a 1.7% depth difference. The full stack gives 6.1 sigma, but both parities show transits. The phase-0.5 stack gives SNR \u22121.58 across 10 covered epochs."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inversion FAP is 0.004. Five of 11 epochs (45.5%) lie within 0.25 d of a dump or gap edge. The reported leave-one-out test drops epoch 142. Dropping epoch 141, the deepest listed transit, and inverse-variance weighting the other 10 reported depths gives approximately 4,805 ppm at SNR 114."
+  },
+  "sector_depth_drift": {
+   "status": "N/A",
+   "evidence": "The S57 and S84 depths differ by 314.2 ppm, or 3.77 sigma using the quoted white-noise errors and 6.7% relative to S57. The same-pipeline depth ratio is 0.78. The rubric leaves this combination unclassified because the difference exceeds the CLEAR threshold of 3 sigma and falls below the CONCERN threshold of 25% fractional change."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed and the Gaia query returned zero neighbours within 63 arcsec. The combined difference-image peak SNR is 33.35 and the centroid offset is 2.80 arcsec at 1.56 sigma."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "TESS-SPOC supplied both the discovery and recovery photometry."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "Unresolved companions or blended eclipsing sources within 5.25 arcsec remain possible (NEB_NOT_EXCLUDED, needs SG1).",
+  "Gaia RUWE and NSS were unqueried, leaving astrometric evidence for multiplicity unassessed.",
+  "The supplied evidence contains no radial-velocity mass measurement.",
+  "The supplied evidence contains no ground-based speckle imaging constraints."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

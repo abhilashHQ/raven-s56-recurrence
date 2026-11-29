@@ -1,0 +1,40 @@
+{
+ "tic_id": 1097,
+ "final_verdict": "CALIBRATED_KILL",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal."
+  },
+  "momentum_dumps_systematics": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal."
+  },
+  "sector_depth_drift": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal."
+  },
+  "neighbour_neb_contamination": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal."
+  },
+  "pipeline_mismatch": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal."
+  },
+  "completeness_null_integrity": {
+   "status": "CLEAR",
+   "evidence": "The protocol reports masking real transit windows, injecting away from primary and secondary phases, and sampling period and epoch from their priors. The 20 injections yielded 0.90 completeness at the discovery depth, meeting both inclusive thresholds."
+  }
+ },
+ "primary_kill_reason": "Sector 68 failed to recover the discovery-depth signal. Red-noise SNR was 2.3 against a minimum of 5.0, combined FAP was 0.8144 against a maximum of 0.01, and the depth ratio was 0.083 against a minimum of 0.35. The valid injection test met the 0.90 completeness threshold.",
+ "unruled_out_scenarios": [
+  "Unresolved companions or nearby eclipsing binaries within 5.25 arcseconds remain untested and require SG1 follow-up.",
+  "Gaia RUWE and NSS diagnostics were unavailable in the supplied evidence.",
+  "Radial-velocity mass confirmation and ground-based speckle imaging remain untested.",
+  "Recurrence at substantially shallower depths or outside the searched ephemeris window remains possible."
+ ],
+ "recommended_action": "LOG_TO_KILL_LIST"
+}

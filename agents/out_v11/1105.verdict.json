@@ -1,0 +1,41 @@
+{
+ "tic_id": 1105,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.99,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "Both flags are false, the odd/even difference is 0.09 sigma, and the five-epoch phase-0.5 stack has SNR -1.29. The separate secondary search at phase 0.459 reached SNR 3.94 with FAP 0.00995. The grazing shape also meets the concern threshold with ingress fraction 0.847 and implied radius 0.358 R_Jup. Both findings count within this one rubric item."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004, and 1 of 5 epochs lies within 0.25 d of a dump or gap. The reported leave-one-out summary dropped epoch 2. I used the tabulated depths and errors to exclude epoch 1, which has the largest measured depth. The remaining inverse-variance weighted stack is approximately 4635 \u00b1 294 ppm at SNR 15.8."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sectors 71 and 72 differ by 519.3 ppm, equivalent to 0.96 sigma using the reported errors in quadrature. The same-pipeline depth ratio to the prior is 0.742."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "A neighbour at 17.42 arcsec could reproduce the signal with an eclipse depth of 0.158. The aggregate centroid offset is 28.68 arcsec at z = 3.378, which meets the concern threshold and falls below the major-tension threshold. Both sector centroids have southward offsets. Gate 2 returned neither FAIL_NEB_BLEND nor FAIL_CENTROID."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the catalog prior and the Sectors 71\u201372 recovery use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "A grazing eclipsing binary or a diluted eclipse on a resolved neighbour.",
+  "An unresolved companion or an eclipsing neighbour within 5.25 arcsec. On-target localization at this separation needs SG1 follow-up.",
+  "Astrometric evidence of multiplicity remains unassessed because Gaia RUWE and NSS were unqueried.",
+  "The companion mass remains unmeasured by radial velocities.",
+  "Close companions remain untested by ground-based speckle imaging. TRICERATOPS was not run."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

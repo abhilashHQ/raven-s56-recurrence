@@ -1,0 +1,41 @@
+{
+ "tic_id": 1085,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "All 12 primary epochs show positive depths, with six clean epochs per parity. The odd/even difference is 0.14 sigma and 0.7% in Gate 2 and 0.4 sigma in the phase-coverage stacks. Phase 0.5 was covered at 12 epochs and showed no dimming. The odd/even, secondary, and V-shape flags are false."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Dropping the deepest epoch leaves a positive depth of 9203.3 ppm at SNR 98.45. Zero of 12 epochs fall within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 98 is the only out-of-sample sector, so there is no inter-sector pair to compare. The depth ratio to the discovery prior is 0.725, within the allowed cross-pipeline range of 0.35 to 2.50."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed both blend and centroid checks. The minimum required neighbour eclipse depth is 83.76%, above the 50% threshold. The Sector 98 difference-image peak SNR is 82.3, and the Gate 2 centroid offset is 2.00 arcsec at 1.14 sigma."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The TESS-SPOC to QLP depth ratio is 0.725, within 0.50 to 1.80. QLP coverage is confined to Sector 98 and does not cross the Sector 94 boundary."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal. The completeness criterion applies to non-recoveries."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or a contaminating Gaia neighbour within 5.25 arcsec remains possible and requires SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried and are null in the JSON, leaving astrometric evidence for binarity unassessed.",
+  "A sufficiently deep eclipse on a queried neighbour remains possible under the dilution model. The lowest required depth is 83.76%.",
+  "The companion mass remains unconfirmed by radial velocities.",
+  "Speckle imaging constraints on close companions are unavailable."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

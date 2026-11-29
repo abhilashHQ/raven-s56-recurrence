@@ -1,0 +1,42 @@
+{
+ "tic_id": 1084,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.91,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The clean odd/even difference is 3.24 sigma with a fractional difference of 0.438 across 22 odd and 21 even epochs, meeting the CONCERN threshold. The separate phase-coverage stacks differ by a reported 14.6 sigma. Both eclipse flags are false and the ingress fraction is 0.716."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inversion FAP is 0.004. Removing the deepest epoch leaves a positive depth of 1759 ppm at SNR 46.45. Nine of 45 epochs lie within 0.25 d of a dump or gap."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sectors 63 and 64 differ by 322.2 ppm, or 2.50 sigma using the supplied white-noise errors. The same-pipeline depth ratio to the discovery prior is 0.64."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "A neighbour at 5.72 arcsec could reproduce the signal with an eclipse depth of 0.00388. Both sector centroids shift east. The aggregate offset of 7.37 arcsec at z = 3.88 fails the CLEAR test and falls between the rubric's explicit centroid concern bands. I assign CONCERN to that gap. Gate 2 passed, and the offset is below the 10.5 arcsec major-tension threshold."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Discovery and recovery both used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so this check is inapplicable."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An eclipsing binary at twice the recovered period.",
+  "Contamination from the Gaia neighbour at 5.72 arcsec. Its position angle is missing from the supplied evidence.",
+  "An unresolved companion or eclipsing neighbour within 5.25 arcsec, which remains NEB_NOT_EXCLUDED and needs SG1 follow-up.",
+  "Astrometric multiplicity that could be indicated by Gaia RUWE or NSS. Both fields were unqueried and are null.",
+  "A stellar or substellar companion whose mass would require radial-velocity measurements to determine.",
+  "Close companions that ground-based speckle imaging could resolve."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

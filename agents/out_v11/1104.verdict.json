@@ -1,0 +1,41 @@
+{
+ "tic_id": 1104,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.89,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The ingress fraction is 0.815 and the implied radius is 1.125 R_Jup, meeting the grazing V-shape concern threshold. Both eclipse flags are false, the odd/even stacks differ by 0.95 sigma, and the phase-0.5 stack has SNR -2.05 across 19 covered epochs."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. Dropping the deepest epoch leaves a positive depth of 2420.3 ppm at SNR 21.87. Three of 19 epochs (15.8%) are within 0.25 d of a momentum dump or gap edge."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 61 is the only out-of-sample sector. The recovered-to-prior depth ratio is 0.927, within the same-pipeline bounds of 0.50 to 1.80."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The Gaia neighbour at 38.35 arcsec needs an eclipse depth of 0.213, below the 0.50 plausibility threshold. The difference-image peak SNR is 3.94, below the 4.0 clearance threshold, and the offset is null. Neither clearance pathway is met. The rubric leaves this combination unclassified, so I count it as a concern. Gate 2 passed."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Discovery and recovery both used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An eclipsing binary at the Gaia neighbour 38.35 arcsec away.",
+  "Contamination from an unresolved companion or neighbour within 5.25 arcsec, which requires SG1 follow-up.",
+  "Unresolved multiplicity that Gaia RUWE or NSS might flag. Both fields were unqueried.",
+  "A grazing stellar eclipsing binary at the target. Radial-velocity mass confirmation is unavailable.",
+  "Close companions detectable with ground-based speckle imaging. No speckle results were supplied."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

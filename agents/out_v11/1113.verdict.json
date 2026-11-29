@@ -1,0 +1,41 @@
+{
+ "tic_id": 1113,
+ "final_verdict": "CALIBRATED_KILL",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal. The odd/even depth difference was 1.64 sigma, with only one even epoch."
+  },
+  "momentum_dumps_systematics": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal. Dropping epoch 69, which was 0.103 d from a gap or sector edge, reduced the stacked SNR from 6.55 to 2.09."
+  },
+  "sector_depth_drift": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal. The fitted depths were 268.5 \u00b1 176.5 ppm in sector 58 and 1545.2 \u00b1 178.0 ppm in sector 85, using white-noise uncertainties."
+  },
+  "neighbour_neb_contamination": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal. The JSON supplies no Gate 2 result or difference-image centroid measurements."
+  },
+  "pipeline_mismatch": {
+   "status": "N/A",
+   "evidence": "Gate 1 did not recover the signal. Both datasets used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "CLEAR",
+   "evidence": "The reported completeness was 1.00 at the catalog depth, above the 0.90 threshold. The protocol used 20 injections on the observed cadences, masked the best-fit transit windows, sampled period and epoch from their priors, and placed injections away from primary and secondary phases."
+  }
+ },
+ "primary_kill_reason": "Gate 1 red-noise SNR was 4.94, below the 5.0 recovery threshold. The valid injection protocol yielded 1.00 completeness at the 2117.6 ppm catalog depth.",
+ "unruled_out_scenarios": [
+  "A shallower recurring signal remains possible because completeness was measured at the catalog depth.",
+  "An unresolved companion or a contaminating neighbour within 5.25 arcsec remains possible and would require SG1 follow-up to assess.",
+  "Astrometric evidence of multiplicity remains unassessed because Gaia RUWE and NSS values were not supplied.",
+  "Companion mass remains unconfirmed by radial velocities.",
+  "Close companions remain untested by ground-based speckle imaging."
+ ],
+ "recommended_action": "LOG_TO_KILL_LIST"
+}

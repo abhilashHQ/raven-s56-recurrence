@@ -1,0 +1,40 @@
+{
+ "tic_id": 1119,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.97,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Odd/even and secondary flags are false. The clean odd/even difference is 0.02\u03c3 with a fractional difference of 0.001. Both alternating stacks show transits, with 5 covered epochs each and a depth difference of 1.55\u03c3. Secondary SNR is 2.85 and the ingress fraction is 0.306."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004 and 2 of 10 epochs lie within 0.25 d of a dump or gap. The supplied leave-one-out statistic drops epoch 67. I excluded the deepest listed epoch, \u22122, and obtained an inverse-variance weighted depth of approximately 8,187 \u00b1 80 ppm (SNR about 102), assuming independent quoted errors."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sectors 90 and 101 differ by 900.7 ppm, or 6.20\u03c3 using the quoted white-noise errors. The depth fell by 10.3% relative to Sector 90 and the depth ratio to the discovery prior is 0.749. The rubric leaves this high-significance, low-fractional-drift case unspecified. I assigned CLEAR because the change falls below the 25% concern and 35% major-drift thresholds."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed. The most favorable catalogued neighbour would require a fractional eclipse depth of 1.206. The combined difference-image centroid has SNR 74.45 and lies 0.96\u2033 from the target at 0.55\u03c3."
+  },
+  "pipeline_mismatch": {
+   "status": "CONCERN",
+   "evidence": "The TESS-SPOC to QLP depth ratio is 0.749. QLP Sectors 90 and 101 straddle Sector 94 and differ by 6.20\u03c3 using the quoted white-noise errors, exceeding the 3.0\u03c3 pre/post threshold."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or eclipsing blend within 5.25\u2033 remains possible and needs SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried, leaving astrometric evidence for multiplicity unassessed.",
+  "The companion's mass remains unconstrained by radial velocities.",
+  "Close companions detectable by ground-based speckle imaging remain untested."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

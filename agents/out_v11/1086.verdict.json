@@ -1,0 +1,41 @@
+{
+ "tic_id": 1086,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.92,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both Gate 2 flags are false. The separate 4.65 sigma odd/even difference relies on one odd epoch near a momentum dump and is 21.2% relative to the mean depth, below the 30% low-count threshold. The four half-phase windows give a stacked SNR of -1.17, and the JSON identifies no clean missing transit on the recovered ephemeris."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004. One of three epochs is within 0.25 d of a dump or gap. Dropping the deepest epoch leaves a positive depth of 2688.7 ppm at SNR 42.35."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector 85 is the only out-of-sample sector. The same-pipeline depth ratio is 0.744, within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The Gaia neighbour at 16.13 arcsec could reproduce the signal with a 43.2% eclipse. The difference-image peak SNR is -181.1 and the centroid offset and significance are null. Gate 2 passed. I assign one concern because this neighbour lies in the testable separation range and neither CLEAR condition is met."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the discovery and Sector 85 recurrence photometry use TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal, so the completeness check for non-recovery does not apply."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An eclipsing blend from the Gaia neighbour at 16.13 arcsec remains possible pending SG1 localization.",
+  "Unresolved companions or blends within 5.25 arcsec remain possible pending higher-resolution follow-up such as speckle imaging.",
+  "Gaia RUWE and NSS were unqueried, leaving those astrometric multiplicity diagnostics unevaluated.",
+  "An intrinsic odd/even depth difference at twice the recovered period remains possible given zero clean odd epochs.",
+  "The companion mass remains unconfirmed by radial velocities."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

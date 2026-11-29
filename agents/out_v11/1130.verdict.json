@@ -1,0 +1,40 @@
+{
+ "tic_id": 1130,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.99,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Both odd-even and secondary flags are false. The 8 clean odd and 4 clean even epochs differ by 0.76 sigma in Gate 2 and 0.82 sigma in the phase stack. The phase-0.5 stack covers 12 epochs at SNR -0.91, and no clean alternating non-detection is reported. The ingress fraction is 0.36."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inversion FAP is 0.004, and 1 of 12 epochs lies within 0.25 d of a dump or gap. The reported leave-one-out run dropped epoch -6. Dropping the actual deepest epoch (-5, 0.047 d from a dump) leaves a mean depth of 5263 ppm at approximately 103 SNR, assuming independent per-epoch errors."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Sector depths are 5289.6 \u00b1 70.3 ppm and 5268.4 \u00b1 66.8 ppm, a difference of 0.22 sigma using the reported white-noise errors. The depth ratio to the catalog prior is 0.792, within [0.50, 1.80]."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "Gate 2 passed both blend and centroid checks. The minimum required neighbour eclipse depth is 0.548, above the 0.50 cutoff. The aggregate centroid offset is 0.612 arcsec at 0.35 sigma with SNR 68.39."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both discovery and recovery used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or possible eclipsing neighbour within 5.25 arcsec remains unexcluded (NEB_NOT_EXCLUDED, needs SG1).",
+  "Gaia astrometric evidence of multiplicity remains untested because RUWE and NSS were unqueried and both fields are null.",
+  "The companion mass remains unconfirmed by radial velocities.",
+  "Close companions remain untested by ground-based speckle imaging."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}

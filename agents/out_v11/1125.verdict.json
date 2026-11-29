@@ -1,0 +1,39 @@
+{
+ "tic_id": 1125,
+ "final_verdict": "HOLD_NEEDS_HUMAN",
+ "confidence": 0.99,
+ "agrees_with_agent1": false,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CONCERN",
+   "evidence": "The secondary peak at phase 0.6375 has SNR 3.742 and FAP 0.02479, meeting the concern threshold despite the false secondary flag. Both parity stacks show transits, the clean odd-even difference is 1.11 sigma, and the phase-0.5 stack has SNR -0.9."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inverted FAP is 0.004 and 8 of 36 epochs (22.2%) fall within 0.25 d of a dump or gap. The reported leave-one-out SNR is 22.71 after dropping epoch -51. Dropping the largest measured depth at epoch -5 instead gives an inverse-variance weighted estimate of about 3517 ppm at SNR 23.45."
+  },
+  "sector_depth_drift": {
+   "status": "CLEAR",
+   "evidence": "Using the quoted white-noise errors in quadrature, the largest difference across all supplied sector pairs is 2.28 sigma between Sectors 56 and 82. The recovered-to-prior depth ratio is 0.893, within the same-pipeline bounds."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CONCERN",
+   "evidence": "The combined difference-image centroid is offset by 7.41 arcsec at z = 3.281, meeting the centroid concern threshold. Gate 2 passed without a centroid or blend failure."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "The discovery and recovery both used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An eclipse on the Gaia neighbour 3.19 arcsec away could mimic the signal with a fractional eclipse depth of about 0.00915. This remains NEB_NOT_EXCLUDED pending SG1.",
+  "An unresolved stellar companion could dilute or produce the transit signal. Gaia RUWE and NSS were unqueried, and ground-based speckle imaging is unavailable.",
+  "The transiting body's mass remains unconfirmed without radial-velocity measurements."
+ ],
+ "recommended_action": "HUMAN_REVIEW"
+}

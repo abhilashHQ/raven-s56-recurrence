@@ -1,0 +1,40 @@
+{
+ "tic_id": 1117,
+ "final_verdict": "PROMOTE_CTOI",
+ "confidence": 0.98,
+ "agrees_with_agent1": true,
+ "rubric_checks": {
+  "period_alias_p2_2p": {
+   "status": "CLEAR",
+   "evidence": "Odd/even and secondary flags are false. The clean odd/even stacks differ by 0.85 sigma and 1.3% across 43 odd and 48 even epochs. The supplied coverage shows no clean missing alternating transit. The phase-0.5 stack has SNR -0.45 across 95 covered epochs, and the ingress fraction is 0.403."
+  },
+  "momentum_dumps_systematics": {
+   "status": "CLEAR",
+   "evidence": "Inversion FAP is 0.004. The summary reports LOO SNR 192.05 after dropping epoch 117. Epoch -11 is the deepest listed epoch at 19375.1 ppm. Dropping it still gives an inverse-variance stacked SNR above 10 using a conservative bound from the listed depths and errors. The summary reports 17% of epochs within 0.25 d of a dump or gap, below the 50% threshold."
+  },
+  "sector_depth_drift": {
+   "status": "N/A",
+   "evidence": "The largest difference is S57 versus S77 at 978.1 ppm, or 3.01 sigma using the quoted white-noise errors, with a fractional change of about 6%. That falls between the stated CLEAR and CONCERN criteria, so the rubric assigns no grade for this pair. The same-pipeline prior-depth ratio is 0.787, and no major drift or centroid-supported kill criterion is met."
+  },
+  "neighbour_neb_contamination": {
+   "status": "CLEAR",
+   "evidence": "The neighbour at 45.25 arcsec would need a 41.2% eclipse to mimic the signal. The combined difference image has SNR 74.51, a centroid offset of 0.895 arcsec, and z = 0.524. Gate 2 fired neither blend nor centroid failure."
+  },
+  "pipeline_mismatch": {
+   "status": "CLEAR",
+   "evidence": "Both the discovery prior and the recovery used TESS-SPOC."
+  },
+  "completeness_null_integrity": {
+   "status": "N/A",
+   "evidence": "Gate 1 recovered the signal at 1.48225 d with red-noise SNR 169.34 and combined FAP 0.004."
+  }
+ },
+ "primary_kill_reason": null,
+ "unruled_out_scenarios": [
+  "An unresolved companion or contaminating eclipsing source within 5.25 arcsec remains possible and needs SG1 follow-up.",
+  "Gaia RUWE and NSS were unqueried and both fields are null.",
+  "An eclipsing binary with nearly equal alternating eclipse depths remains possible.",
+  "Radial-velocity mass confirmation and ground-based speckle imaging are absent from the supplied evidence."
+ ],
+ "recommended_action": "SUBMIT_CTOI"
+}
